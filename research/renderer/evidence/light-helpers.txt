@@ -1,0 +1,248 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x10758340 ---
+Function: FUN_10758340 entry=10758340 body=[[10758340, 10758346]]
+References to entry (max 30):
+10717cc5 UNCONDITIONAL_CALL
+10717cd6 UNCONDITIONAL_CALL
+10717ce8 UNCONDITIONAL_CALL
+10718cda UNCONDITIONAL_CALL
+1074f72c UNCONDITIONAL_CALL
+1075bfa0 UNCONDITIONAL_CALL
+1076b9c2 UNCONDITIONAL_CALL
+1076b9d3 UNCONDITIONAL_CALL
+1076b9e5 UNCONDITIONAL_CALL
+107a7581 UNCONDITIONAL_CALL
+107a79e2 UNCONDITIONAL_CALL
+107a6eeb UNCONDITIONAL_CALL
+107a71b4 UNCONDITIONAL_CALL
+1076b057 UNCONDITIONAL_CALL
+1076b068 UNCONDITIONAL_CALL
+1076b07a UNCONDITIONAL_CALL
+1076c1fe UNCONDITIONAL_CALL
+1077c807 UNCONDITIONAL_CALL
+1077d120 UNCONDITIONAL_CALL
+1077d1a2 UNCONDITIONAL_CALL
+1077d1c5 UNCONDITIONAL_CALL
+1077d206 UNCONDITIONAL_CALL
+1077d242 UNCONDITIONAL_CALL
+1077d374 UNCONDITIONAL_CALL
+1077d3c0 UNCONDITIONAL_CALL
+1077d403 UNCONDITIONAL_CALL
+1077e856 UNCONDITIONAL_CALL
+1077eaa0 UNCONDITIONAL_CALL
+1077ead9 UNCONDITIONAL_CALL
+107a804b UNCONDITIONAL_CALL
+... truncated
+
+int __fastcall FUN_10758340(int param_1)
+
+{
+  return param_1 + 0xd8;
+}
+
+
+
+--- requested 0x107582a0 ---
+Function: FUN_107582a0 entry=107582a0 body=[[107582a0, 107582a6]]
+References to entry (max 30):
+107179e6 UNCONDITIONAL_CALL
+107179f1 UNCONDITIONAL_CALL
+10718c4e UNCONDITIONAL_CALL
+1076ce73 UNCONDITIONAL_CALL
+107179a6 UNCONDITIONAL_CALL
+107179b1 UNCONDITIONAL_CALL
+
+undefined4 __fastcall FUN_107582a0(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0x210);
+}
+
+
+
+--- requested 0x10758b10 ---
+Function: FUN_10758b10 entry=10758b10 body=[[10758b10, 10758b12]]
+References to entry (max 30):
+10717d0f UNCONDITIONAL_CALL
+10718b9a UNCONDITIONAL_CALL
+10759017 UNCONDITIONAL_CALL
+10759da5 UNCONDITIONAL_CALL
+10759e10 UNCONDITIONAL_CALL
+107568b3 UNCONDITIONAL_CALL
+10756a64 UNCONDITIONAL_CALL
+1075b3c2 UNCONDITIONAL_CALL
+1076ba0c UNCONDITIONAL_CALL
+107a7efb UNCONDITIONAL_CALL
+1076b1ea UNCONDITIONAL_CALL
+1082a7b2 UNCONDITIONAL_CALL
+
+undefined4 __fastcall FUN_10758b10(undefined4 *param_1)
+
+{
+  return *param_1;
+}
+
+
+
+--- requested 0x10718af0 ---
+Function: FUN_10718af0 entry=10718af0 body=[[10718af0, 10718b0a]]
+References to entry (max 30):
+10718d57 UNCONDITIONAL_CALL
+
+void FUN_10718af0(int param_1,int param_2)
+
+{
+  FUN_10718a00(param_1,param_2,param_2 - param_1 >> 3);
+  return;
+}
+
+
+
+--- requested 0x1076e5d0 ---
+Function: FUN_1076e5c0 entry=1076e5c0 body=[[1076e5c0, 1076e5f6]]
+References to entry (max 30):
+10e5f89c DATA
+
+void FUN_1076e5c0(undefined4 param_1)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+
+  uVar2 = param_1;
+  FUN_10717920(param_1);
+  FUN_10718b30(uVar2);
+  cVar1 = FUN_107545e0(0);
+  if (cVar1 != '\0') {
+    FUN_1076e5a0(param_1);
+  }
+  FUN_10754690(param_1);
+  return;
+}
+
+
+
+--- requested 0x10710b10 ---
+Function: FUN_10710b10 entry=10710b10 body=[[10710b10, 10710b16]]
+References to entry (max 30):
+10718b60 UNCONDITIONAL_CALL
+107664fb UNCONDITIONAL_CALL
+1076e471 UNCONDITIONAL_CALL
+1082a7cb UNCONDITIONAL_CALL
+
+undefined4 __fastcall FUN_10710b10(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0xe0);
+}
+
+
+
+--- requested 0x10756630 ---
+Function: FUN_10756630 entry=10756630 body=[[10756630, 10756698]]
+References to entry (max 30):
+10718b67 UNCONDITIONAL_CALL
+10766507 UNCONDITIONAL_CALL
+1076e491 UNCONDITIONAL_CALL
+
+int __thiscall FUN_10756630(int param_1,int *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  char cVar4;
+  undefined4 *puVar5;
+
+  piVar3 = param_2;
+  FUN_107565c0(param_2);
+  puVar5 = *(undefined4 **)(param_1 + 8);
+  param_2 = (int *)0x0;
+  if (puVar5 != *(undefined4 **)(param_1 + 0xc)) {
+    do {
+      uVar1 = *puVar5;
+      cVar4 = FUN_107582c0();
+      if (cVar4 != '\0') {
+        puVar2 = (undefined4 *)piVar3[1];
+        if (puVar2 == (undefined4 *)piVar3[2]) {
+          return (int)puVar2 - *piVar3 >> 2;
+        }
+        if ((puVar2 < (undefined4 *)piVar3[2]) &&
+           (piVar3[1] = (int)(puVar2 + 1), puVar2 != (undefined4 *)0x0)) {
+          *puVar2 = uVar1;
+        }
+        param_2 = (int *)((int)param_2 + 1);
+      }
+      puVar5 = puVar5 + 1;
+    } while (puVar5 != *(undefined4 **)(param_1 + 0xc));
+  }
+  return (int)param_2;
+}
+
+
+
+--- requested 0x107584d0 ---
+Function: FUN_107584d0 entry=107584d0 body=[[107584d0, 107584d6]]
+References to entry (max 30):
+10717d08 UNCONDITIONAL_CALL
+10717d1a UNCONDITIONAL_CALL
+10717d2c UNCONDITIONAL_CALL
+10718b93 UNCONDITIONAL_CALL
+1074f75e UNCONDITIONAL_CALL
+107568ac UNCONDITIONAL_CALL
+1075bf64 UNCONDITIONAL_CALL
+1076ba05 UNCONDITIONAL_CALL
+1076ba17 UNCONDITIONAL_CALL
+1076ba29 UNCONDITIONAL_CALL
+107a796b UNCONDITIONAL_CALL
+107a797d UNCONDITIONAL_CALL
+107a7ef2 UNCONDITIONAL_CALL
+1076b1e3 UNCONDITIONAL_CALL
+1076b1f5 UNCONDITIONAL_CALL
+1076b205 UNCONDITIONAL_CALL
+1076c380 UNCONDITIONAL_CALL
+1082a7ab UNCONDITIONAL_CALL
+
+int __fastcall FUN_107584d0(int param_1)
+
+{
+  return param_1 + 0x108;
+}
+
+
+
+--- requested 0x10758d10 ---
+Function: FUN_10758d10 entry=10758d10 body=[[10758d10, 10758dc5]]
+References to entry (max 30):
+1076b04e UNCONDITIONAL_CALL
+1076c26d UNCONDITIONAL_CALL
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int __fastcall FUN_10758d10(int param_1)
+
+{
+  float fVar1;
+  float10 fVar2;
+  float10 fVar3;
+  float10 extraout_ST0;
+  float fVar4;
+
+  if ((*(byte *)(param_1 + 0x174) & 0x20) != 0) {
+    fVar2 = (float10)*(float *)(param_1 + 0x120) * (float10)DAT_10d94cc4;
+    fVar3 = (float10)fcos(fVar2);
+    fVar2 = (float10)fcos((float10)*(float *)(param_1 + 0x124) + fVar2 + (float10)_DAT_10e5e7b4);
+    fVar1 = (float)((float10)DAT_10d94ff8 / (fVar2 - fVar3));
+    fVar2 = (float10)FUN_10758b20();
+    param_1 = FUN_10758b50();
+    *(float *)(param_1 + 0x218) = fVar1;
+    fVar4 = DAT_10d946e0 / ((float)extraout_ST0 - (float)fVar2);
+    *(float *)(param_1 + 0x220) = fVar4;
+    *(float *)(param_1 + 0x224) = fVar4 * (float)fVar2;
+    *(float *)(param_1 + 0x21c) = 1.0 - fVar1 * (float)fVar3;
+    *(uint *)(param_1 + 0x174) = *(uint *)(param_1 + 0x174) & 0xffffffdf;
+  }
+  return param_1 + 0x218;
+}

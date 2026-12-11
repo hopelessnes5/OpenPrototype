@@ -1,0 +1,47 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+Range: 10700000..10800000
+Text: 0x158
+107023b3  LEA ECX,[ESP + 0x158]  function=106fca40
+107073a4  FLD float ptr [ECX + 0x158]  function=107073a0
+107073e7  FSTP float ptr [ECX + 0x158]  function=107073e0
+10710157  MOV dword ptr [ESI + 0x158],EAX  function=10710120
+10719e9a  PUSH 0x158  function=10719e80
+10723f90  SUB ESP,0x158  function=10723f90
+107245e8  ADD ESP,0x158  function=10723f90
+1072dfc6  FLD float ptr [ECX + 0x158]  function=1072dfb0
+1072e009  FSTP float ptr [ECX + 0x158]  function=1072dff0
+10733216  MOV dword ptr [ESI + 0x158],EDX  function=107330a0
+107503c2  MOVSS dword ptr [ESP + 0x158],XMM0  function=1074ff70
+107518be  LEA ECX,[ESP + 0x158]  function=107517e0
+107582b4  MOV byte ptr [ECX + 0x158],AL  function=107582b0
+107582c0  MOV AL,byte ptr [ECX + 0x158]  function=107582c0
+1075aa86  MOV byte ptr [ESI + 0x158],DL  function=1075a900
+1075ada0  MOV AL,byte ptr [EDI + 0x158]  function=1075ac10
+1075ada6  MOV byte ptr [ESI + 0x158],AL  function=1075ac10
+1075b116  MOV byte ptr [ESI + 0x158],0x1  function=1075afb0
+107666c7  MOV EAX,dword ptr [ESP + 0x158]  function=10766470
+1077de9c  MOVSS dword ptr [ESP + 0x158],XMM2  function=1077dae0
+1077fead  MOV EBX,dword ptr [ESP + 0x158]  function=1077fc70
+107862d6  MOVSS dword ptr [ESP + 0x158],XMM1  function=10785d90
+10786336  MOVSS dword ptr [ESP + 0x158],XMM1  function=10785d90
+10786960  MOVSS dword ptr [ESP + 0x158],XMM3  function=10785d90
+107869b5  MOVSS dword ptr [ESP + 0x158],XMM4  function=10785d90
+107898ed  FLD float ptr [ESP + 0x158]  function=107895c0
+1078a438  FLD float ptr [ESP + 0x158]  function=107895c0
+10794d15  SUB ECX,dword ptr [EBX + 0x158]  function=10794c00
+10794d68  SUB ECX,dword ptr [EBX + 0x158]  function=10794c00
+10794db8  SUB ECX,dword ptr [EBX + 0x158]  function=10794c00
+107972ba  MOVZX ECX,word ptr [EAX + 0x158]  function=10797090
+107975d8  MOVZX ECX,word ptr [EAX + 0x158]  function=10797090
+10799640  MOV dword ptr [ESI + 0x158],ECX  function=107993a0
+1079a979  MOV EDX,dword ptr [ESI + 0x158]  function=1079a7f0
+1079aa02  MOV EDX,dword ptr [ESI + 0x158]  function=1079a7f0
+107a6097  MOVSS dword ptr [ESP + 0x158],XMM1  function=107a5ed0
+107a6298  MOVSS dword ptr [ESP + 0x158],XMM0  function=107a5ed0
+107a62b6  LEA EDX,[ESP + 0x158]  function=107a5ed0
+107ac95d  LEA ECX,[ESP + 0x158]  function=107ac550
+107acd3e  LEA ECX,[ESP + 0x158]  function=107ac550
+107c0c44  LEA ECX,[ESP + 0x158]  function=107c0c30
+107c9c61  MOV dword ptr [ESI + 0x158],ESI  function=107c9a30
+Matches: 42

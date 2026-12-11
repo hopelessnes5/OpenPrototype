@@ -1,0 +1,529 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x107582b0 ---
+Function: FUN_107582b0 entry=107582b0 body=[[107582b0, 107582bc]]
+References to entry (max 30):
+107b3310 UNCONDITIONAL_CALL
+107b395a UNCONDITIONAL_CALL
+107b3970 UNCONDITIONAL_CALL
+10b9aece UNCONDITIONAL_CALL
+
+void __thiscall FUN_107582b0(int param_1,undefined1 param_2)
+
+{
+  *(undefined1 *)(param_1 + 0x158) = param_2;
+  return;
+}
+
+
+
+--- requested 0x1075a900 ---
+Function: FUN_1075a900 entry=1075a900 body=[[1075a900, 1075ac07]]
+References to entry (max 30):
+
+undefined4 * __fastcall FUN_1075a900(undefined4 *param_1)
+
+{
+  float fVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+
+  FUN_1072d4b0();
+  fVar1 = DAT_10d98924;
+  uVar3 = 0;
+  *param_1 = pure3d::Light::vftable;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[0x32] = (float)(DAT_111bba24 >> 0x10 & 0xff) * fVar1;
+  param_1[0x33] = (float)(DAT_111bba24 >> 8 & 0xff) * fVar1;
+  param_1[0x34] = (float)(DAT_111bba24 & 0xff) * fVar1;
+  param_1[0x35] = (float)(DAT_111bba24 >> 0x18) * fVar1;
+  uVar4 = DAT_10d946e0;
+  param_1[0x36] = 0;
+  param_1[0x37] = 0;
+  param_1[0x38] = 0;
+  param_1[0x39] = 0;
+  param_1[0x3a] = 0;
+  param_1[0x3b] = uVar4;
+  param_1[0x3c] = 0;
+  param_1[0x3d] = uVar4;
+  param_1[0x3e] = 0;
+  param_1[0x3f] = uVar4;
+  param_1[0x40] = 0;
+  param_1[0x41] = 0;
+  FUN_10758ac0();
+  param_1[0x48] = DAT_10e5e7a8;
+  param_1[0x4b] = DAT_10d94cc4;
+  uVar2 = DAT_10da442c;
+  param_1[0x47] = uVar3;
+  param_1[0x49] = uVar3;
+  param_1[0x4a] = uVar3;
+  param_1[0x4f] = uVar3;
+  param_1[0x4d] = 0;
+  param_1[0x4e] = 0;
+  *(undefined1 *)(param_1 + 0x4c) = 1;
+  param_1[0x50] = uVar3;
+  param_1[0x51] = uVar3;
+  param_1[0x52] = uVar4;
+  param_1[0x53] = uVar4;
+  param_1[0x54] = 0;
+  param_1[0x55] = 0;
+  *(undefined1 *)(param_1 + 0x56) = 1;
+  *(undefined1 *)(param_1 + 0x58) = 0;
+  param_1[0x59] = 0x400;
+  param_1[0x5a] = uVar3;
+  param_1[0x5b] = uVar2;
+  *(undefined1 *)(param_1 + 0x5c) = 0;
+  param_1[0x5d] = 0xffffffff;
+  param_1[0x5e] = 0;
+  param_1[0x60] = uVar4;
+  param_1[0x61] = uVar4;
+  param_1[99] = 3;
+  *(undefined1 *)(param_1 + 100) = 1;
+  param_1[0x65] = uVar4;
+  param_1[0x66] = uVar3;
+  param_1[0x67] = uVar3;
+  param_1[0x70] = uVar3;
+  param_1[0x6f] = uVar3;
+  param_1[0x6e] = uVar3;
+  param_1[0x6d] = uVar3;
+  param_1[0x6c] = uVar3;
+  param_1[0x6b] = uVar3;
+  param_1[0x6a] = uVar3;
+  param_1[0x69] = uVar3;
+  param_1[0x68] = uVar3;
+  param_1[0x79] = uVar3;
+  param_1[0x78] = uVar3;
+  param_1[0x77] = uVar3;
+  param_1[0x76] = uVar3;
+  param_1[0x75] = uVar3;
+  param_1[0x74] = uVar3;
+  param_1[0x73] = uVar3;
+  param_1[0x72] = uVar3;
+  param_1[0x71] = uVar3;
+  param_1[0x82] = uVar3;
+  param_1[0x81] = uVar3;
+  param_1[0x80] = uVar3;
+  param_1[0x7f] = uVar3;
+  param_1[0x7e] = uVar3;
+  param_1[0x7d] = uVar3;
+  param_1[0x7c] = uVar3;
+  param_1[0x7b] = uVar3;
+  param_1[0x7a] = uVar3;
+  param_1[0x83] = 0xffffffff;
+  param_1[0x84] = 0;
+  *(undefined2 *)(param_1 + 0x85) = 0xffff;
+  *(undefined1 *)((int)param_1 + 0x216) = 0;
+  param_1[0x57] = 0;
+  FUN_10758b00(0);
+  FUN_10758a40();
+  return param_1;
+}
+
+
+
+--- requested 0x1075ac10 ---
+Function: FUN_1075ac10 entry=1075ac10 body=[[1075ac10, 1075afa3]]
+References to entry (max 30):
+
+undefined4 * __thiscall FUN_1075ac10(undefined4 *param_1,int param_2)
+
+{
+  undefined4 uVar1;
+
+  FUN_1072d4b0();
+  *param_1 = pure3d::Light::vftable;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[0x32] = *(undefined4 *)(param_2 + 200);
+  param_1[0x33] = *(undefined4 *)(param_2 + 0xcc);
+  param_1[0x34] = *(undefined4 *)(param_2 + 0xd0);
+  param_1[0x35] = *(undefined4 *)(param_2 + 0xd4);
+  param_1[0x36] = *(undefined4 *)(param_2 + 0xd8);
+  param_1[0x37] = *(undefined4 *)(param_2 + 0xdc);
+  param_1[0x38] = *(undefined4 *)(param_2 + 0xe0);
+  param_1[0x39] = *(undefined4 *)(param_2 + 0xe4);
+  param_1[0x3a] = *(undefined4 *)(param_2 + 0xe8);
+  param_1[0x3b] = *(undefined4 *)(param_2 + 0xec);
+  param_1[0x3c] = *(undefined4 *)(param_2 + 0xf0);
+  param_1[0x3d] = *(undefined4 *)(param_2 + 0xf4);
+  param_1[0x3e] = *(undefined4 *)(param_2 + 0xf8);
+  param_1[0x3f] = *(undefined4 *)(param_2 + 0xfc);
+  param_1[0x40] = *(undefined4 *)(param_2 + 0x100);
+  param_1[0x41] = *(undefined4 *)(param_2 + 0x104);
+  FUN_1075a7a0(param_2 + 0x108);
+  param_1[0x47] = *(undefined4 *)(param_2 + 0x11c);
+  param_1[0x48] = *(undefined4 *)(param_2 + 0x120);
+  param_1[0x49] = *(undefined4 *)(param_2 + 0x124);
+  uVar1 = *(undefined4 *)(param_2 + 0x128);
+  param_1[0x4d] = 0;
+  param_1[0x4a] = uVar1;
+  param_1[0x4e] = 0;
+  param_1[0x4f] = *(undefined4 *)(param_2 + 0x13c);
+  param_1[0x50] = *(undefined4 *)(param_2 + 0x140);
+  param_1[0x51] = *(undefined4 *)(param_2 + 0x144);
+  param_1[0x52] = *(undefined4 *)(param_2 + 0x148);
+  param_1[0x53] = *(undefined4 *)(param_2 + 0x14c);
+  param_1[0x54] = *(undefined4 *)(param_2 + 0x150);
+  param_1[0x55] = *(undefined4 *)(param_2 + 0x154);
+  *(undefined1 *)(param_1 + 0x56) = *(undefined1 *)(param_2 + 0x158);
+  param_1[0x57] = 0;
+  *(undefined1 *)(param_1 + 0x58) = *(undefined1 *)(param_2 + 0x160);
+  param_1[0x59] = 0x400;
+  param_1[0x5a] = 0;
+  param_1[0x5b] = DAT_10da442c;
+  *(undefined1 *)(param_1 + 0x5c) = *(undefined1 *)(param_2 + 0x170);
+  param_1[0x5d] = *(undefined4 *)(param_2 + 0x174);
+  param_1[0x5e] = 0;
+  param_1[0x60] = *(undefined4 *)(param_2 + 0x180);
+  param_1[0x61] = *(undefined4 *)(param_2 + 0x184);
+  param_1[99] = *(undefined4 *)(param_2 + 0x18c);
+  *(undefined1 *)(param_1 + 100) = *(undefined1 *)(param_2 + 400);
+  param_1[0x65] = *(undefined4 *)(param_2 + 0x194);
+  param_1[0x66] = *(undefined4 *)(param_2 + 0x198);
+  param_1[0x67] = *(undefined4 *)(param_2 + 0x19c);
+  param_1[0x70] = 0;
+  param_1[0x6f] = 0;
+  param_1[0x6e] = 0;
+  param_1[0x6d] = 0;
+  param_1[0x6c] = 0;
+  param_1[0x6b] = 0;
+  param_1[0x6a] = 0;
+  param_1[0x69] = 0;
+  param_1[0x68] = 0;
+  param_1[0x79] = 0;
+  param_1[0x78] = 0;
+  param_1[0x77] = 0;
+  param_1[0x76] = 0;
+  param_1[0x75] = 0;
+  param_1[0x74] = 0;
+  param_1[0x73] = 0;
+  param_1[0x72] = 0;
+  param_1[0x71] = 0;
+  param_1[0x82] = 0;
+  param_1[0x81] = 0;
+  param_1[0x80] = 0;
+  param_1[0x7f] = 0;
+  param_1[0x7e] = 0;
+  param_1[0x7d] = 0;
+  param_1[0x7c] = 0;
+  param_1[0x7b] = 0;
+  param_1[0x7a] = 0;
+  param_1[0x83] = *(undefined4 *)(param_2 + 0x20c);
+  param_1[0x84] = 0;
+  *(undefined2 *)(param_1 + 0x85) = 0xffff;
+  *(undefined1 *)((int)param_1 + 0x216) = *(undefined1 *)(param_2 + 0x216);
+  param_1[0x57] = 0;
+  FUN_10758be0(param_1 + 0x84,*(undefined4 *)(param_2 + 0x210));
+  FUN_10758ea0(*(undefined4 *)(param_2 + 0x134),*(undefined4 *)(param_2 + 300));
+  FUN_10715b70(param_1 + 0x4e,*(undefined4 *)(param_2 + 0x138));
+  FUN_10758a40();
+  return param_1;
+}
+
+
+
+--- requested 0x1075afb0 ---
+Function: FUN_1075afb0 entry=1075afb0 body=[[1075afb0, 1075b30c]]
+References to entry (max 30):
+10b9ada9 UNCONDITIONAL_CALL
+
+undefined4 * __thiscall FUN_1075afb0(undefined4 *param_1,int param_2)
+
+{
+  float fVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+
+  FUN_1072d4b0();
+  fVar1 = DAT_10d98924;
+  uVar3 = 0;
+  *param_1 = pure3d::Light::vftable;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[0x32] = (float)(DAT_111bba24 >> 0x10 & 0xff) * fVar1;
+  param_1[0x33] = (float)(DAT_111bba24 >> 8 & 0xff) * fVar1;
+  param_1[0x34] = (float)(DAT_111bba24 & 0xff) * fVar1;
+  param_1[0x35] = (float)(DAT_111bba24 >> 0x18) * fVar1;
+  uVar4 = DAT_10d946e0;
+  param_1[0x36] = 0;
+  param_1[0x37] = 0;
+  param_1[0x38] = 0;
+  param_1[0x39] = 0;
+  param_1[0x3a] = 0;
+  param_1[0x3b] = uVar4;
+  param_1[0x3c] = 0;
+  param_1[0x3d] = uVar4;
+  param_1[0x3e] = 0;
+  param_1[0x3f] = uVar4;
+  param_1[0x40] = 0;
+  param_1[0x41] = 0;
+  FUN_10758ac0();
+  param_1[0x4b] = DAT_10d94cc4;
+  uVar2 = DAT_10da442c;
+  param_1[0x47] = uVar3;
+  param_1[0x4a] = uVar3;
+  param_1[0x4f] = uVar3;
+  param_1[0x4d] = 0;
+  param_1[0x4e] = 0;
+  param_1[0x50] = uVar3;
+  param_1[0x51] = uVar3;
+  param_1[0x52] = uVar4;
+  param_1[0x53] = uVar4;
+  param_1[0x54] = 0;
+  param_1[0x55] = 0;
+  *(undefined1 *)(param_1 + 0x56) = 1;
+  *(undefined1 *)(param_1 + 0x58) = 0;
+  param_1[0x59] = 0x400;
+  param_1[0x5a] = uVar3;
+  param_1[0x5b] = uVar2;
+  *(undefined1 *)(param_1 + 0x5c) = 0;
+  param_1[0x5e] = 0;
+  param_1[0x60] = uVar4;
+  param_1[0x61] = uVar4;
+  *(undefined1 *)(param_1 + 100) = 1;
+  param_1[0x5d] = 0xffffffff;
+  param_1[0x65] = uVar4;
+  param_1[0x66] = uVar3;
+  param_1[0x67] = uVar3;
+  param_1[0x70] = uVar3;
+  param_1[0x6f] = uVar3;
+  param_1[0x6e] = uVar3;
+  param_1[0x6d] = uVar3;
+  param_1[0x6c] = uVar3;
+  param_1[0x6b] = uVar3;
+  param_1[0x6a] = uVar3;
+  param_1[0x69] = uVar3;
+  param_1[0x68] = uVar3;
+  param_1[0x79] = uVar3;
+  param_1[0x78] = uVar3;
+  param_1[0x77] = uVar3;
+  param_1[0x76] = uVar3;
+  param_1[0x75] = uVar3;
+  param_1[0x74] = uVar3;
+  param_1[0x73] = uVar3;
+  param_1[0x72] = uVar3;
+  param_1[0x71] = uVar3;
+  param_1[0x82] = uVar3;
+  param_1[0x81] = uVar3;
+  param_1[0x80] = uVar3;
+  param_1[0x7f] = uVar3;
+  param_1[0x7e] = uVar3;
+  param_1[0x7d] = uVar3;
+  param_1[0x7c] = uVar3;
+  param_1[0x7b] = uVar3;
+  param_1[0x7a] = uVar3;
+  param_1[0x83] = 0xffffffff;
+  param_1[99] = param_2;
+  param_1[0x84] = 0;
+  *(undefined2 *)(param_1 + 0x85) = 0xffff;
+  *(undefined1 *)((int)param_1 + 0x216) = 0;
+  param_1[0x57] = 0;
+  uVar2 = DAT_10e5e7a8;
+  if (param_2 == 2) {
+    uVar2 = DAT_10d94ff8;
+  }
+  else if (param_2 == 3) {
+  }
+  else {
+    if (param_2 == 4) {
+      param_1[0x48] = DAT_10db8218;
+      param_1[0x49] = DAT_10dc240c;
+      FUN_10758b00(0);
+      FUN_10758a40();
+      return param_1;
+    }
+    param_1[0x4a] = uVar4;
+  }
+  param_1[0x48] = uVar2;
+  param_1[0x49] = uVar3;
+  FUN_10758b00(0);
+  FUN_10758a40();
+  return param_1;
+}
+
+
+
+--- requested 0x1076e5a0 ---
+Function: FUN_1076e5a0 entry=1076e5a0 body=[[1076e5a0, 1076e5ba]]
+References to entry (max 30):
+1076e5e5 UNCONDITIONAL_CALL
+
+void FUN_1076e5a0(int param_1)
+
+{
+  int iVar1;
+
+  iVar1 = *(int *)(param_1 + 8);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(param_1 + 4);
+  }
+  FUN_1076e440(*(undefined4 *)(param_1 + 0xc),iVar1);
+  return;
+}
+
+
+
+--- requested 0x10754690 ---
+Function: FUN_10754690 entry=10754690 body=[[10754690, 107546b3]]
+References to entry (max 30):
+10754ad0 UNCONDITIONAL_JUMP
+1076e5ed UNCONDITIONAL_CALL
+
+void __thiscall FUN_10754690(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+
+  for (iVar1 = *(int *)(param_1 + 0x18); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x1c)) {
+    FUN_10754590(param_2);
+  }
+  return;
+}
+
+
+
+--- requested 0x10766470 ---
+Function: FUN_10766470 entry=10766470 body=[[10766470, 10766627] [10766630, 1076674b]]
+References to entry (max 30):
+107674da UNCONDITIONAL_CALL
+
+void FUN_10766470(undefined4 param_1,int param_2)
+
+{
+  undefined4 *puVar1;
+  int *piVar2;
+  char cVar3;
+  float *pfVar4;
+  uint uVar5;
+  int iVar6;
+  uint uVar7;
+  uint uVar8;
+  int *piVar9;
+  uint uVar10;
+  int iVar11;
+  int *piStack_13c;
+  int iStack_138;
+  int iStack_134;
+  int iStack_130;
+  undefined4 uStack_128;
+  uint uStack_124;
+  byte bStack_120;
+  uint uStack_11c;
+  float fStack_118;
+  float fStack_114;
+  float fStack_110;
+  float fStack_10c;
+  int aiStack_104 [64];
+  int *piStack_4;
+
+  bStack_120 = bStack_120 & 0xf8;
+  uStack_124 = uStack_124 & 0xff005001 | 0x5021;
+  uStack_128 = DAT_10d94cc4;
+  DAT_1127f354[0x17c] = DAT_1127f354[0x17c] & 0xfffffffb;
+  DAT_1127f354[0x17c] = DAT_1127f354[0x17c] & 0xfffffffd;
+  iStack_138 = FUN_107def70(0x800);
+  if (iStack_138 == 0) {
+    iStack_134 = 0;
+    iStack_130 = 0;
+  }
+  else {
+    iStack_130 = iStack_138 + 0x800;
+    iStack_134 = iStack_138;
+  }
+  FUN_10710b10();
+  FUN_10756630(&iStack_138);
+  piStack_4 = aiStack_104;
+  fStack_118 = 0.0;
+  fStack_114 = 0.0;
+  fStack_110 = 0.0;
+  FUN_107112f0(&fStack_118);
+  uVar8 = 0;
+  uVar10 = iStack_134 - iStack_138 >> 2;
+  if (uVar10 != 0) {
+    do {
+      iVar11 = *(int *)(iStack_138 + uVar8 * 4);
+      pfVar4 = (float *)FUN_1075b390();
+      if (((pfVar4[3] + fStack_10c) * (pfVar4[3] + fStack_10c) <
+           (pfVar4[2] - fStack_110) * (pfVar4[2] - fStack_110) +
+           (pfVar4[1] - fStack_114) * (pfVar4[1] - fStack_114) +
+           (*pfVar4 - fStack_118) * (*pfVar4 - fStack_118)) || (*(int *)(iVar11 + 0x18c) != 4)) {
+LAB_107665e5:
+        piVar9 = piStack_4;
+      }
+      else {
+        piVar9 = piStack_4;
+        if (((int)piStack_4 - (int)aiStack_104 & 0xfffffffcU) != 0x100) {
+          piVar9 = piStack_4 + 1;
+          if (piStack_4 != (int *)0x0) {
+            *piStack_4 = iVar11;
+            piStack_4 = piVar9;
+            goto LAB_107665e5;
+          }
+        }
+      }
+      piStack_4 = piVar9;
+      uVar8 = uVar8 + 1;
+    } while (uVar8 < uVar10);
+  }
+  piStack_13c = aiStack_104;
+  uVar8 = (int)piStack_4 - (int)piStack_13c >> 2;
+  uStack_11c = uVar8;
+  if (uVar8 != 0) {
+    uVar10 = 0;
+    do {
+      uVar7 = 0;
+      do {
+        piVar2 = DAT_1127f354;
+        piVar9 = *(int **)((int)&DAT_111376ac + uVar7);
+        DAT_1127f354[0x53] = DAT_1127f354[0x53] | 0x10;
+        puVar1 = (undefined4 *)(*(int *)(piVar2[0xf] + 8) + *piVar9 * 4);
+        uVar7 = uVar7 + 4;
+        *puVar1 = 0;
+        puVar1[1] = 0;
+        puVar1[2] = 0;
+        puVar1[3] = 0;
+      } while (uVar7 < 0xc);
+      uVar7 = uVar10 + 3;
+      uVar5 = uVar7;
+      if (uVar8 <= uVar7) {
+        uVar5 = uVar8;
+      }
+      iVar11 = 0;
+      if (uVar10 < uVar5) {
+        iVar6 = uVar5 - uVar10;
+        piVar9 = piStack_13c;
+        do {
+          FUN_1076b040(*piVar9,iVar11,0);
+          piVar9 = piVar9 + 1;
+          iVar11 = iVar11 + 1;
+          iVar6 = iVar6 + -1;
+        } while (iVar6 != 0);
+        uVar8 = uStack_11c;
+      }
+      cVar3 = thunk_FUN_10204c10(9);
+      if (cVar3 == '\0') {
+        (**(code **)(**(int **)(param_2 + 0x90) + 0xc))
+                  (&DAT_112817cc,*(undefined4 *)(param_2 + 0x94),param_2 + 0xcc,&uStack_128,
+                   *(undefined4 *)(param_2 + 0x98));
+      }
+      else {
+        (**(code **)(*DAT_1127f354 + 0x10))(&DAT_112817cc,param_2 + 0xa0,&uStack_128);
+      }
+      piStack_13c = piStack_13c + 3;
+      uVar10 = uVar7;
+    } while (uVar7 < uVar8);
+  }
+  piStack_4 = aiStack_104;
+  if (iStack_138 != 0) {
+    iStack_134 = iStack_138;
+    FUN_107defe0(iStack_138);
+  }
+  return;
+}

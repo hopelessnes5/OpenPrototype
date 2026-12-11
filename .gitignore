@@ -1,0 +1,9 @@
+# Local Ghidra/REA databases, imported binaries, caches and generated results.
+/analysis/
+/target/
+/build/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.log

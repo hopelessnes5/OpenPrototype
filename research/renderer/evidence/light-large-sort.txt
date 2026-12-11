@@ -1,0 +1,407 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x10718200 ---
+Function: FUN_10718200 entry=10718200 body=[[10718200, 1071828f]]
+References to entry (max 30):
+107183b4 UNCONDITIONAL_CALL
+
+void FUN_10718200(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+
+  iVar1 = param_3 - param_1 >> 3;
+  if (iVar1 < 0x29) {
+    FUN_10718000(param_1,param_2,param_3);
+    return;
+  }
+  iVar1 = iVar1 + 1;
+  iVar2 = (int)(iVar1 + (iVar1 >> 0x1f & 7U)) >> 3;
+  iVar1 = iVar2 * 8 + param_1;
+  FUN_10718000(param_1,iVar1,iVar2 * 0x10 + param_1);
+  FUN_10718000(param_2 + iVar2 * -8,param_2,iVar2 * 8 + param_2);
+  iVar3 = param_3 + iVar2 * -8;
+  FUN_10718000(param_3 + iVar2 * -0x10,iVar3,param_3);
+  FUN_10718000(iVar1,param_2,iVar3);
+  return;
+}
+
+
+
+--- requested 0x10718070 ---
+Function: FUN_10718070 entry=10718070 body=[[10718070, 107180e4]]
+References to entry (max 30):
+107182c3 UNCONDITIONAL_CALL
+107189a7 UNCONDITIONAL_CALL
+
+void FUN_10718070(int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+
+{
+  float *pfVar1;
+  float fVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+
+  iVar3 = param_2 * 2 + 2;
+  iVar5 = param_2;
+  iVar4 = param_2;
+  if (iVar3 < param_3) {
+    do {
+      fVar2 = *(float *)(param_1 + -4 + iVar3 * 8);
+      pfVar1 = (float *)(param_1 + 4 + iVar3 * 8);
+      iVar4 = iVar3;
+      if (*pfVar1 <= fVar2 && fVar2 != *pfVar1) {
+        iVar4 = iVar3 + -1;
+      }
+      *(undefined4 *)(param_1 + iVar5 * 8) = *(undefined4 *)(param_1 + iVar4 * 8);
+      *(undefined4 *)(param_1 + 4 + iVar5 * 8) = *(undefined4 *)(param_1 + 4 + iVar4 * 8);
+      iVar3 = iVar4 * 2 + 2;
+      iVar5 = iVar4;
+    } while (iVar3 < param_3);
+  }
+  if (iVar3 == param_3) {
+    *(undefined4 *)(param_1 + iVar4 * 8) = *(undefined4 *)(param_1 + -8 + param_3 * 8);
+    *(undefined4 *)(param_1 + 4 + iVar4 * 8) = *(undefined4 *)(param_1 + -4 + param_3 * 8);
+    iVar4 = param_3 + -1;
+  }
+  FUN_10717bb0(param_1,iVar4,param_2,param_4,param_5);
+  return;
+}
+
+
+
+--- requested 0x10718290 ---
+Function: FUN_10718290 entry=10718290 body=[[10718290, 107182d3]]
+References to entry (max 30):
+10718ab3 UNCONDITIONAL_CALL
+
+void FUN_10718290(int param_1,int param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+
+  iVar3 = param_2 - param_1 >> 3;
+  iVar4 = iVar3 - (param_2 - param_1 >> 0x1f) >> 1;
+  if (0 < iVar4) {
+    iVar5 = param_1 + iVar4 * 8;
+    do {
+      puVar1 = (undefined4 *)(iVar5 + -4);
+      puVar2 = (undefined4 *)(iVar5 + -8);
+      iVar5 = iVar5 + -8;
+      iVar4 = iVar4 + -1;
+      FUN_10718070(param_1,iVar4,iVar3,*puVar2,*puVar1);
+    } while (0 < iVar4);
+  }
+  return;
+}
+
+
+
+--- requested 0x10718970 ---
+Function: FUN_10718970 entry=10718970 body=[[10718970, 107189be]]
+References to entry (max 30):
+10718abd UNCONDITIONAL_CALL
+
+void FUN_10718970(undefined4 *param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+
+  for (param_2 = param_2 - (int)param_1; 1 < param_2 >> 3; param_2 = param_2 + -8) {
+    uVar1 = *(undefined4 *)((int)param_1 + param_2 + -4);
+    uVar2 = *(undefined4 *)((int)param_1 + param_2 + -8);
+    *(undefined4 *)((int)param_1 + param_2 + -8) = *param_1;
+    *(undefined4 *)((int)param_1 + param_2 + -4) = param_1[1];
+    FUN_10718070(param_1,0,param_2 + -8 >> 3,uVar2,uVar1);
+  }
+  return;
+}
+
+
+
+--- requested 0x10718390 ---
+Function: FUN_10718390 entry=10718390 body=[[10718390, 107183f9] [10718400, 107185e5] [107185f0, 10718703]]
+References to entry (max 30):
+10718a2b UNCONDITIONAL_CALL
+
+void FUN_10718390(undefined4 *param_1,undefined4 *param_2,undefined4 *param_3)
+
+{
+  float fVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  undefined4 *puVar11;
+  undefined4 *puStack_1c;
+
+  puStack_1c = param_2 + (((int)param_3 - (int)param_2 >> 3) - ((int)param_3 - (int)param_2 >> 0x1f)
+                         >> 1) * 2;
+  FUN_10718200(param_2,puStack_1c,param_3 + -2);
+  puVar6 = puStack_1c + 2;
+  for (; param_2 < puStack_1c; puStack_1c = puStack_1c + -2) {
+    if (((float)puStack_1c[-1] < (float)puStack_1c[1]) ||
+       ((float)puStack_1c[1] < (float)puStack_1c[-1])) break;
+  }
+  iVar4 = (int)param_3 + (7 - (int)puVar6);
+  if (3 < (int)(iVar4 + (iVar4 >> 0x1f & 7U)) >> 3) {
+    fVar1 = (float)puStack_1c[1];
+    do {
+      if (((float)puVar6[1] < fVar1) || (fVar1 < (float)puVar6[1])) goto LAB_10718475;
+      if (((float)puVar6[3] < fVar1) || (fVar1 < (float)puVar6[3])) {
+        puVar6 = puVar6 + 2;
+        goto LAB_10718475;
+      }
+      if (((float)puVar6[5] < fVar1) || (fVar1 < (float)puVar6[5])) {
+        puVar6 = puVar6 + 4;
+        goto LAB_10718475;
+      }
+      if (((float)puVar6[7] < fVar1) || (fVar1 < (float)puVar6[7])) {
+        puVar6 = puVar6 + 6;
+        goto LAB_10718475;
+      }
+      puVar6 = puVar6 + 8;
+    } while ((int)puVar6 < (int)(param_3 + -6));
+  }
+  if (puVar6 < param_3) {
+    do {
+      if (((float)puVar6[1] < (float)puStack_1c[1]) || ((float)puStack_1c[1] < (float)puVar6[1]))
+      break;
+      puVar6 = puVar6 + 2;
+    } while (puVar6 < param_3);
+  }
+LAB_10718475:
+  puVar7 = puStack_1c;
+  puVar8 = puVar6;
+  puVar9 = puStack_1c;
+  do {
+    iVar4 = (int)param_3 + (7 - (int)puVar6);
+    if (3 < (int)(iVar4 + (iVar4 >> 0x1f & 7U)) >> 3) {
+      do {
+        if ((float)puVar6[1] <= (float)puVar9[1]) {
+          if ((float)puVar6[1] < (float)puVar9[1]) goto LAB_107185d9;
+          uVar2 = puVar8[1];
+          uVar3 = *puVar8;
+          *puVar8 = *puVar6;
+          puVar8[1] = puVar6[1];
+          *puVar6 = uVar3;
+          puVar8 = puVar8 + 2;
+          puVar6[1] = uVar2;
+        }
+        if ((float)puVar6[3] <= (float)puVar9[1]) {
+          if ((float)puVar6[3] < (float)puVar9[1]) {
+            puVar6 = puVar6 + 2;
+            goto LAB_107185d9;
+          }
+          uVar2 = *puVar8;
+          uVar3 = puVar8[1];
+          *puVar8 = puVar6[2];
+          puVar8[1] = puVar6[3];
+          puVar6[3] = uVar3;
+          puVar8 = puVar8 + 2;
+          puVar6[2] = uVar2;
+          puVar7 = puStack_1c;
+        }
+        if ((float)puVar6[5] <= (float)puVar9[1]) {
+          if ((float)puVar6[5] < (float)puVar9[1]) {
+            puVar6 = puVar6 + 4;
+            goto LAB_107185d9;
+          }
+          uVar2 = *puVar8;
+          uVar3 = puVar8[1];
+          *puVar8 = puVar6[4];
+          puVar8[1] = puVar6[5];
+          puVar6[5] = uVar3;
+          puVar8 = puVar8 + 2;
+          puVar6[4] = uVar2;
+          puVar7 = puStack_1c;
+        }
+        if ((float)puVar6[7] <= (float)puVar9[1]) {
+          if ((float)puVar6[7] < (float)puVar9[1]) {
+            puVar6 = puVar6 + 6;
+            goto LAB_107185d9;
+          }
+          uVar2 = *puVar8;
+          uVar3 = puVar8[1];
+          *puVar8 = puVar6[6];
+          puVar8[1] = puVar6[7];
+          puVar6[7] = uVar3;
+          puVar8 = puVar8 + 2;
+          puVar6[6] = uVar2;
+          puVar7 = puStack_1c;
+        }
+        puVar6 = puVar6 + 8;
+      } while ((int)puVar6 < (int)(param_3 + -6));
+    }
+    for (; puVar6 < param_3; puVar6 = puVar6 + 2) {
+      if ((float)puVar6[1] <= (float)puVar9[1]) {
+        if ((float)puVar6[1] < (float)puVar9[1]) break;
+        uVar2 = *puVar8;
+        uVar3 = puVar8[1];
+        *puVar8 = *puVar6;
+        puVar8[1] = puVar6[1];
+        puVar6[1] = uVar3;
+        puVar8 = puVar8 + 2;
+        *puVar6 = uVar2;
+        puVar7 = puStack_1c;
+      }
+    }
+LAB_107185d9:
+    puVar11 = puVar7;
+    if (param_2 < puVar7) {
+      do {
+        puVar5 = puVar11 + -2;
+        puVar10 = puVar9;
+        if ((float)puVar9[1] <= (float)puVar11[-1]) {
+          if ((float)puVar9[1] < (float)puVar11[-1]) break;
+          uVar2 = puVar9[-1];
+          uVar3 = puVar9[-2];
+          puVar10 = puVar9 + -2;
+          *puVar10 = *puVar5;
+          puVar9[-1] = puVar11[-1];
+          *puVar5 = uVar3;
+          puVar11[-1] = uVar2;
+        }
+        puVar7 = puVar7 + -2;
+        puVar9 = puVar10;
+        puVar11 = puVar5;
+      } while (param_2 < puVar7);
+      puVar9 = puVar10;
+      puStack_1c = puVar7;
+    }
+    if (puVar7 == param_2) {
+      if (puVar6 == param_3) {
+        *param_1 = puVar9;
+        param_1[1] = puVar8;
+        return;
+      }
+      if (puVar8 != puVar6) {
+        uVar2 = *puVar9;
+        uVar3 = puVar9[1];
+        *puVar9 = *puVar8;
+        puVar9[1] = puVar8[1];
+        *puVar8 = uVar2;
+        puVar8[1] = uVar3;
+      }
+      uVar2 = *puVar9;
+      uVar3 = puVar9[1];
+      *puVar9 = *puVar6;
+      puVar9[1] = puVar6[1];
+      *puVar6 = uVar2;
+      puVar6[1] = uVar3;
+      puVar6 = puVar6 + 2;
+      puVar8 = puVar8 + 2;
+      puVar9 = puVar9 + 2;
+    }
+    else {
+      puStack_1c = puVar7 + -2;
+      if (puVar6 == param_3) {
+        puVar11 = puVar9 + -2;
+        if (puStack_1c != puVar11) {
+          uVar2 = *puStack_1c;
+          uVar3 = puVar7[-1];
+          *puStack_1c = *puVar11;
+          puVar7[-1] = puVar9[-1];
+          *puVar11 = uVar2;
+          puVar9[-1] = uVar3;
+        }
+        uVar2 = *puVar11;
+        uVar3 = puVar9[-1];
+        *puVar11 = puVar8[-2];
+        puVar9[-1] = puVar8[-1];
+        puVar8[-2] = uVar2;
+        puVar8[-1] = uVar3;
+        puVar7 = puStack_1c;
+        puVar8 = puVar8 + -2;
+        puVar9 = puVar11;
+      }
+      else {
+        uVar2 = *puVar6;
+        uVar3 = puVar6[1];
+        *puVar6 = *puStack_1c;
+        puVar6[1] = puVar7[-1];
+        *puStack_1c = uVar2;
+        puVar7[-1] = uVar3;
+        puVar6 = puVar6 + 2;
+        puVar7 = puStack_1c;
+      }
+    }
+  } while( true );
+}
+
+
+
+--- requested 0x10718a00 ---
+Function: FUN_10718a00 entry=10718a00 body=[[10718a00, 10718acc]]
+References to entry (max 30):
+10718a60 UNCONDITIONAL_CALL
+10718a6b UNCONDITIONAL_CALL
+10718b02 UNCONDITIONAL_CALL
+
+void FUN_10718a00(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int iStack_8;
+  int iStack_4;
+
+  iVar1 = param_2 - param_1 >> 3;
+  if (0x20 < iVar1) {
+    do {
+      if (param_3 < 1) {
+        if (0x20 < iVar1) {
+          if (8 < (int)(param_2 - param_1 & 0xfffffff8U)) {
+            FUN_10718290(param_1,param_2,0,0);
+          }
+          FUN_10718970(param_1,param_2);
+          return;
+        }
+        break;
+      }
+      FUN_10718390(&iStack_8,param_1,param_2);
+      iVar1 = iStack_4;
+      param_3 = param_3 / 2 + (param_3 / 2) / 2;
+      if ((int)(iStack_8 - param_1 & 0xfffffff8U) < (int)(param_2 - iStack_4 & 0xfffffff8U)) {
+        FUN_10718a00(param_1,iStack_8,param_3);
+        param_1 = iVar1;
+      }
+      else {
+        FUN_10718a00(iStack_4,param_2,param_3);
+        param_2 = iStack_8;
+      }
+      iVar1 = param_2 - param_1 >> 3;
+    } while (0x20 < iVar1);
+  }
+  if (1 < iVar1) {
+    FUN_10718740(param_1,param_2,0);
+  }
+  return;
+}
+
+
+
+--- requested 0x10718af0 ---
+Function: FUN_10718af0 entry=10718af0 body=[[10718af0, 10718b0a]]
+References to entry (max 30):
+10718d57 UNCONDITIONAL_CALL
+
+void FUN_10718af0(int param_1,int param_2)
+
+{
+  FUN_10718a00(param_1,param_2,param_2 - param_1 >> 3);
+  return;
+}

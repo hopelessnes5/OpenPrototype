@@ -1,0 +1,265 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x10718a00 ---
+Function: FUN_10718a00 entry=10718a00 body=[[10718a00, 10718acc]]
+References to entry (max 30):
+10718a60 UNCONDITIONAL_CALL
+10718a6b UNCONDITIONAL_CALL
+10718b02 UNCONDITIONAL_CALL
+
+void FUN_10718a00(int param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  int iStack_8;
+  int iStack_4;
+
+  iVar1 = param_2 - param_1 >> 3;
+  if (0x20 < iVar1) {
+    do {
+      if (param_3 < 1) {
+        if (0x20 < iVar1) {
+          if (8 < (int)(param_2 - param_1 & 0xfffffff8U)) {
+            FUN_10718290(param_1,param_2,0,0);
+          }
+          FUN_10718970(param_1,param_2);
+          return;
+        }
+        break;
+      }
+      FUN_10718390(&iStack_8,param_1,param_2);
+      iVar1 = iStack_4;
+      param_3 = param_3 / 2 + (param_3 / 2) / 2;
+      if ((int)(iStack_8 - param_1 & 0xfffffff8U) < (int)(param_2 - iStack_4 & 0xfffffff8U)) {
+        FUN_10718a00(param_1,iStack_8,param_3);
+        param_1 = iVar1;
+      }
+      else {
+        FUN_10718a00(iStack_4,param_2,param_3);
+        param_2 = iStack_8;
+      }
+      iVar1 = param_2 - param_1 >> 3;
+    } while (0x20 < iVar1);
+  }
+  if (1 < iVar1) {
+    FUN_10718740(param_1,param_2,0);
+  }
+  return;
+}
+
+
+
+--- requested 0x107565c0 ---
+Function: FUN_107565c0 entry=107565c0 body=[[107565c0, 107565dc] [107565e0, 1075662a]]
+References to entry (max 30):
+1075663b UNCONDITIONAL_CALL
+10756d4a UNCONDITIONAL_CALL
+
+int __thiscall FUN_107565c0(int param_1,int *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  int iStack_4;
+
+  puVar4 = *(undefined4 **)(param_1 + 0x18);
+  iStack_4 = 0;
+  if (puVar4 != *(undefined4 **)(param_1 + 0x1c)) {
+    do {
+      uVar1 = *puVar4;
+      cVar3 = FUN_107582c0();
+      if (cVar3 != '\0') {
+        puVar2 = (undefined4 *)param_2[1];
+        if (puVar2 == (undefined4 *)param_2[2]) {
+          return (int)puVar2 - *param_2 >> 2;
+        }
+        if ((puVar2 < (undefined4 *)param_2[2]) &&
+           (param_2[1] = (int)(puVar2 + 1), puVar2 != (undefined4 *)0x0)) {
+          *puVar2 = uVar1;
+        }
+        iStack_4 = iStack_4 + 1;
+      }
+      puVar4 = puVar4 + 1;
+    } while (puVar4 != *(undefined4 **)(param_1 + 0x1c));
+  }
+  return iStack_4;
+}
+
+
+
+--- requested 0x107582c0 ---
+Function: FUN_107582c0 entry=107582c0 body=[[107582c0, 107582c6]]
+References to entry (max 30):
+10756654 UNCONDITIONAL_CALL
+107565e4 UNCONDITIONAL_CALL
+10756775 UNCONDITIONAL_CALL
+
+undefined1 __fastcall FUN_107582c0(int param_1)
+
+{
+  return *(undefined1 *)(param_1 + 0x158);
+}
+
+
+
+--- requested 0x10717920 ---
+Function: FUN_10717920 entry=10717920 body=[[10717920, 10717925]]
+References to entry (max 30):
+102e070a UNCONDITIONAL_CALL
+1071818a UNCONDITIONAL_CALL
+10764e87 UNCONDITIONAL_CALL
+1076cd9c UNCONDITIONAL_CALL
+1076cdb3 UNCONDITIONAL_CALL
+1076d1c3 UNCONDITIONAL_CALL
+1076d1d4 UNCONDITIONAL_CALL
+1076d2d8 UNCONDITIONAL_CALL
+1076d2e9 UNCONDITIONAL_CALL
+1076b030 UNCONDITIONAL_CALL
+1076b09a UNCONDITIONAL_CALL
+1076b0ab UNCONDITIONAL_CALL
+1076bd15 UNCONDITIONAL_CALL
+1076bd35 UNCONDITIONAL_CALL
+10767513 UNCONDITIONAL_CALL
+10768348 UNCONDITIONAL_CALL
+1076e44a UNCONDITIONAL_CALL
+1076f1b4 UNCONDITIONAL_CALL
+107715e4 UNCONDITIONAL_CALL
+1076cfb6 UNCONDITIONAL_CALL
+1076e5c9 UNCONDITIONAL_CALL
+
+undefined4 FUN_10717920(void)
+
+{
+  return DAT_112817d8;
+}
+
+
+
+--- requested 0x10718b30 ---
+Function: FUN_10718b30 entry=10718b30 body=[[10718b30, 10718b79] [10718b80, 10718dbb]]
+References to entry (max 30):
+1076e5d0 UNCONDITIONAL_CALL
+
+/* WARNING: Function: __alloca_probe replaced with injection: alloca_probe */
+
+void __thiscall FUN_10718b30(int param_1,int param_2)
+
+{
+  int *piVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  bool bVar10;
+  int iVar11;
+  undefined4 uVar12;
+  int iVar13;
+  float *pfVar14;
+  uint uVar15;
+  int *piVar16;
+  undefined4 auStack_2004 [2048];
+  undefined4 *puStack_4;
+
+  puStack_4 = (undefined4 *)0x10718b3a;
+  piVar1 = (int *)(param_1 + 4);
+  *(undefined4 *)(param_1 + 8) = *(undefined4 *)(param_1 + 4);
+  *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(param_1 + 0x14);
+  *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x24);
+  piVar16 = piVar1;
+  FUN_10710b10(piVar1);
+  FUN_10756630(piVar16);
+  uVar15 = 0;
+  if (*(int *)(param_1 + 8) - *piVar1 >> 2 != 0) {
+    do {
+      iVar5 = *(int *)(*piVar1 + uVar15 * 4);
+      iVar13 = *(int *)(iVar5 + 0x18c);
+      FUN_107584d0();
+      iVar11 = FUN_10758b10();
+      if ((iVar11 == 0) && ((*(int *)(iVar5 + 0x18c) == 2 || (*(int *)(iVar5 + 0x18c) == 1)))) {
+        bVar10 = true;
+      }
+      else {
+        bVar10 = false;
+      }
+      if ((((iVar13 == 4) || (bVar10)) &&
+          (piVar16 = *(int **)(param_1 + 0x18), piVar16 < *(int **)(param_1 + 0x1c))) &&
+         (*(int **)(param_1 + 0x18) = piVar16 + 1, piVar16 != (int *)0x0)) {
+        *piVar16 = iVar5;
+      }
+      uVar15 = uVar15 + 1;
+    } while (uVar15 < (uint)(*(int *)(param_1 + 8) - *piVar1 >> 2));
+  }
+  uVar15 = 0;
+  if (*(int *)(param_1 + 8) - *piVar1 >> 2 != 0) {
+    do {
+      iVar5 = *(int *)(*piVar1 + uVar15 * 4);
+      if (((*(int *)(iVar5 + 0x18c) == 3) &&
+          (piVar16 = *(int **)(param_1 + 0x18), piVar16 < *(int **)(param_1 + 0x1c))) &&
+         (*(int **)(param_1 + 0x18) = piVar16 + 1, piVar16 != (int *)0x0)) {
+        *piVar16 = iVar5;
+      }
+      uVar15 = uVar15 + 1;
+    } while (uVar15 < (uint)(*(int *)(param_1 + 8) - *piVar1 >> 2));
+  }
+  uVar15 = 0;
+  if (*(int *)(param_1 + 8) - *piVar1 >> 2 != 0) {
+    do {
+      iVar5 = *(int *)(*piVar1 + uVar15 * 4);
+      if (*(int *)(iVar5 + 0x18c) == 3) {
+        uVar12 = FUN_107582a0(0,&pure3d::LightUserData::RTTI_Type_Descriptor,
+                              &pure3d::ProtoLightUserData::RTTI_Type_Descriptor,0);
+        iVar13 = __RTDynamicCast(uVar12);
+        if (((iVar13 == 0) || (*(int *)(iVar13 + 0x18) == 1)) &&
+           ((piVar16 = *(int **)(param_1 + 0x28), piVar16 < *(int **)(param_1 + 0x2c) &&
+            (*(int **)(param_1 + 0x28) = piVar16 + 1, piVar16 != (int *)0x0)))) {
+          *piVar16 = iVar5;
+        }
+      }
+      uVar15 = uVar15 + 1;
+    } while (uVar15 < (uint)(*(int *)(param_1 + 8) - *piVar1 >> 2));
+  }
+  iVar5 = *(int *)(param_2 + 4);
+  puStack_4 = auStack_2004;
+  fVar2 = *(float *)(iVar5 + 0xc0);
+  fVar3 = *(float *)(iVar5 + 0xc4);
+  fVar4 = *(float *)(iVar5 + 200);
+  uVar15 = 0;
+  if (*(int *)(param_1 + 0x28) - *(int *)(param_1 + 0x24) >> 2 != 0) {
+    do {
+      uVar12 = *(undefined4 *)(*(int *)(param_1 + 0x24) + uVar15 * 4);
+      pfVar14 = (float *)FUN_10758340();
+      fVar7 = fVar2 - *pfVar14;
+      fVar8 = fVar3 - pfVar14[1];
+      fVar9 = fVar4 - pfVar14[2];
+      puVar6 = puStack_4;
+      if ((((int)puStack_4 - (int)auStack_2004 & 0xfffffff8U) != 0x2000) &&
+         (puVar6 = puStack_4 + 2, puStack_4 != (undefined4 *)0x0)) {
+        *puStack_4 = uVar12;
+        puStack_4[1] = SQRT(fVar9 * fVar9 + fVar8 * fVar8 + fVar7 * fVar7);
+      }
+      puStack_4 = puVar6;
+      uVar15 = uVar15 + 1;
+    } while (uVar15 < (uint)(*(int *)(param_1 + 0x28) - *(int *)(param_1 + 0x24) >> 2));
+  }
+  FUN_10718af0(auStack_2004,puStack_4);
+  *(undefined4 *)(param_1 + 0x28) = *(undefined4 *)(param_1 + 0x24);
+  uVar15 = 0;
+  if ((int)puStack_4 - (int)auStack_2004 >> 3 != 0) {
+    do {
+      puVar6 = *(undefined4 **)(param_1 + 0x28);
+      if ((puVar6 < *(undefined4 **)(param_1 + 0x2c)) &&
+         (*(undefined4 **)(param_1 + 0x28) = puVar6 + 1, puVar6 != (undefined4 *)0x0)) {
+        *puVar6 = auStack_2004[uVar15 * 2];
+      }
+      uVar15 = uVar15 + 1;
+    } while (uVar15 < (uint)((int)puStack_4 - (int)auStack_2004 >> 3));
+  }
+  return;
+}

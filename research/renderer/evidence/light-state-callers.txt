@@ -1,0 +1,716 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x107b3310 ---
+Function: FUN_107b2fd0 entry=107b2fd0 body=[[107b2fd0, 107b331b]]
+References to entry (max 30):
+10e643bc DATA
+
+void __fastcall FUN_107b2fd0(int param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  float10 fVar3;
+  float fStack_2c;
+  float afStack_28 [3];
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
+  float fStack_10;
+  float fStack_c;
+  float fStack_8;
+  float fStack_4;
+
+  FUN_10777570();
+  fVar3 = (float10)FUN_10777590();
+  fStack_2c = (float)fVar3;
+  FUN_106e79d0();
+  if (*(int *)(param_1 + 0x114) != 0) {
+    fVar3 = (float10)floor((double)fStack_2c);
+    afStack_28[0] = (float)fVar3;
+    iVar1 = FUN_106e7910(0x4d524150,0x54434556);
+    if (iVar1 != 0) {
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_1c);
+      floor((double)(fStack_2c + DAT_10d946e0));
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_10);
+      if (DAT_10da3660 <
+          SQRT((fStack_18 - fStack_c) * (fStack_18 - fStack_c) +
+               (fStack_14 - fStack_8) * (fStack_14 - fStack_8) +
+               (fStack_1c - fStack_10) * (fStack_1c - fStack_10))) {
+        fStack_2c = afStack_28[0];
+      }
+    }
+    iVar1 = FUN_106e7910(0x524c43,0x524c43);
+    if (iVar1 != 0) {
+      FUN_107358f0(fStack_2c,afStack_28);
+      fStack_10 = (float)((uint)afStack_28[0] >> 0x10 & 0xff) * DAT_10d98924;
+      fStack_c = (float)((uint)afStack_28[0] >> 8 & 0xff) * DAT_10d98924;
+      fStack_8 = (float)((uint)afStack_28[0] & 0xff) * DAT_10d98924;
+      fStack_4 = (float)((uint)afStack_28[0] >> 0x18) * DAT_10d98924;
+      FUN_107582d0();
+    }
+    iVar1 = FUN_106e7910(0x4d524150,0x54434556);
+    if (iVar1 != 0) {
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_10);
+      FUN_10758310();
+    }
+    iVar1 = FUN_106e7910(0x524944,0x54434556);
+    if (iVar1 != 0) {
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_10);
+      FUN_107ce460();
+      FUN_10758350();
+    }
+    iVar1 = FUN_106e7910(0x4e545441,0x54434556);
+    if (iVar1 != 0) {
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_10);
+      FUN_107584f0(fStack_10,fStack_c,fStack_8);
+    }
+    iVar1 = FUN_106e7910(0x454e4f43,0x54434556);
+    if (iVar1 != 0) {
+      puVar2 = (undefined4 *)FUN_106e3010();
+      FUN_106e5cc0(*puVar2,puVar2[1],&fStack_10);
+      FUN_107583c0();
+      FUN_10758410();
+    }
+    iVar1 = FUN_106e7910(0x4c424145,0x4c4f4f42);
+    if (iVar1 != 0) {
+      FUN_107356d0(fStack_2c,afStack_28);
+      FUN_107582b0();
+    }
+  }
+  return;
+}
+
+
+
+--- requested 0x107b395a ---
+Function: FUN_107b3320 entry=107b3320 body=[[107b3320, 107b397c]]
+References to entry (max 30):
+10e643c0 DATA
+
+void __fastcall FUN_107b3320(int param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  uint3 uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  float10 fVar8;
+  float fVar9;
+  char cStack_b1;
+  int iStack_b0;
+  float fStack_ac;
+  float fStack_a8;
+  float fStack_a4;
+  float fStack_a0;
+  float fStack_9c;
+  float fStack_98;
+  float fStack_94;
+  float fStack_90;
+  float fStack_8c;
+  float fStack_88;
+  float fStack_84;
+  float fStack_80;
+  float fStack_7c;
+  float fStack_78;
+  float fStack_74;
+  float fStack_70;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  uint uStack_5c;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_34;
+  float fStack_30;
+
+  if (*(int *)(param_1 + 0x114) == 0) {
+    return;
+  }
+  uVar5 = 0;
+  fStack_a0 = 0.0;
+  fStack_9c = 0.0;
+  fStack_98 = 0.0;
+  fStack_94 = 0.0;
+  fStack_80 = 0.0;
+  fStack_7c = 0.0;
+  fStack_78 = 0.0;
+  fStack_68 = 0.0;
+  fStack_64 = 0.0;
+  fStack_60 = 0.0;
+  fStack_90 = 0.0;
+  fStack_8c = 0.0;
+  fStack_88 = 0.0;
+  fStack_74 = 0.0;
+  fStack_70 = 0.0;
+  fStack_84 = 0.0;
+  iStack_b0 = param_1;
+  if (*(int *)(param_1 + 0x28) != 0) {
+    do {
+      FUN_10777570();
+      FUN_106e79d0(0);
+      fVar8 = (float10)FUN_10777590();
+      fStack_a4 = (float)fVar8;
+      fVar8 = (float10)FUN_10777580();
+      fStack_a8 = (float)fVar8;
+      fStack_ac = (float)((float10)1 - fVar8);
+      iVar1 = FUN_106e7910(0x524c43,0x524c43);
+      if (iVar1 != 0) {
+        FUN_107358f0(fStack_a4,&uStack_5c);
+        fStack_a0 = (float)(uStack_5c >> 0x10 & 0xff) * fStack_a8 + fStack_ac * fStack_a0;
+        fStack_9c = (float)(uStack_5c >> 8 & 0xff) * fStack_a8 + fStack_ac * fStack_9c;
+        fStack_98 = (float)(uStack_5c & 0xff) * fStack_a8 + fStack_ac * fStack_98;
+        fStack_94 = (float)(uStack_5c >> 0x18) * fStack_a8 + fStack_ac * fStack_94;
+      }
+      iVar1 = FUN_106e7910(0x4d524150,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_40);
+        fStack_80 = fStack_40 * fStack_a8 + fStack_80 * fStack_ac;
+        fStack_7c = fStack_3c * fStack_a8 + fStack_7c * fStack_ac;
+        fStack_78 = fStack_38 * fStack_a8 + fStack_78 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x524944,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_58);
+        fStack_68 = fStack_58 * fStack_a8 + fStack_58 * fStack_ac;
+        fStack_64 = fStack_54 * fStack_a8 + fStack_54 * fStack_ac;
+        fStack_60 = fStack_50 * fStack_a8 + fStack_50 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x4e545441,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_4c);
+        fStack_90 = fStack_4c * fStack_a8 + fStack_90 * fStack_ac;
+        fStack_8c = fStack_48 * fStack_a8 + fStack_8c * fStack_ac;
+        fStack_88 = fStack_44 * fStack_a8 + fStack_88 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x454e4f43,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_34);
+        fStack_74 = fStack_34 * fStack_a8 + fStack_74 * fStack_ac;
+        fStack_70 = fStack_30 * fStack_a8 + fStack_70 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x4c424145,0x4c4f4f42);
+      if (iVar1 != 0) {
+        FUN_107356d0(fStack_a4,&cStack_b1);
+        if (cStack_b1 == '\x01') {
+          fVar9 = DAT_10d946e0;
+        }
+        else {
+          fVar9 = 0.0;
+        }
+        fStack_84 = fVar9 * fStack_a8 + fStack_ac * fStack_84;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(uint *)(iStack_b0 + 0x28));
+  }
+  uVar5 = (uint)fStack_a0;
+  if ((int)uVar5 < 0) {
+    if (0xff < (int)uVar5) goto LAB_107b37c8;
+    uVar5 = 0;
+  }
+  else if (0xff < (int)uVar5) {
+LAB_107b37c8:
+    uVar5 = 0xff;
+  }
+  uVar6 = (uint)fStack_9c;
+  if ((int)uVar6 < 0) {
+    if (0xff < (int)uVar6) goto LAB_107b37ed;
+    uVar6 = 0;
+  }
+  else if (0xff < (int)uVar6) {
+LAB_107b37ed:
+    uVar6 = 0xff;
+  }
+  uVar7 = (uint)fStack_98;
+  if ((int)uVar7 < 0) {
+    if (0xff < (int)uVar7) goto LAB_107b3812;
+    uVar7 = 0;
+  }
+  else if (0xff < (int)uVar7) {
+LAB_107b3812:
+    uVar7 = 0xff;
+  }
+  iVar1 = (int)fStack_94;
+  if (iVar1 < 0) {
+    if (iVar1 < 0x100) {
+      iVar1 = 0;
+      goto LAB_107b3840;
+    }
+  }
+  else if (iVar1 < 0x100) goto LAB_107b3840;
+  iVar1 = 0xff;
+LAB_107b3840:
+  FUN_10758310(&fStack_80);
+  FUN_10758350(&fStack_68);
+  FUN_107584f0(fStack_90,fStack_8c,fStack_88);
+  FUN_107583c0(fStack_74);
+  FUN_10758410(fStack_70);
+  uVar5 = ((iVar1 << 8 | uVar5) << 8 | uVar6) << 8 | uVar7;
+  fStack_a0 = (float)(uVar5 >> 0x10 & 0xff) * DAT_10d98924;
+  fStack_9c = (float)(uVar5 >> 8 & 0xff) * DAT_10d98924;
+  fStack_98 = (float)(uVar7 & 0xff) * DAT_10d98924;
+  fStack_94 = (float)(uVar5 >> 0x18) * DAT_10d98924;
+  uVar3 = FUN_107582d0(&fStack_a0);
+  uVar4 = (uint3)((uint)uVar3 >> 8);
+  if (fStack_84 <= DAT_10d94cc4) {
+    FUN_107582b0((uint)uVar4 << 8);
+    return;
+  }
+  FUN_107582b0(CONCAT31(uVar4,1));
+  return;
+}
+
+
+
+--- requested 0x107b3970 ---
+Function: FUN_107b3320 entry=107b3320 body=[[107b3320, 107b397c]]
+References to entry (max 30):
+10e643c0 DATA
+
+void __fastcall FUN_107b3320(int param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  uint3 uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  float10 fVar8;
+  float fVar9;
+  char cStack_b1;
+  int iStack_b0;
+  float fStack_ac;
+  float fStack_a8;
+  float fStack_a4;
+  float fStack_a0;
+  float fStack_9c;
+  float fStack_98;
+  float fStack_94;
+  float fStack_90;
+  float fStack_8c;
+  float fStack_88;
+  float fStack_84;
+  float fStack_80;
+  float fStack_7c;
+  float fStack_78;
+  float fStack_74;
+  float fStack_70;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  uint uStack_5c;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_34;
+  float fStack_30;
+
+  if (*(int *)(param_1 + 0x114) == 0) {
+    return;
+  }
+  uVar5 = 0;
+  fStack_a0 = 0.0;
+  fStack_9c = 0.0;
+  fStack_98 = 0.0;
+  fStack_94 = 0.0;
+  fStack_80 = 0.0;
+  fStack_7c = 0.0;
+  fStack_78 = 0.0;
+  fStack_68 = 0.0;
+  fStack_64 = 0.0;
+  fStack_60 = 0.0;
+  fStack_90 = 0.0;
+  fStack_8c = 0.0;
+  fStack_88 = 0.0;
+  fStack_74 = 0.0;
+  fStack_70 = 0.0;
+  fStack_84 = 0.0;
+  iStack_b0 = param_1;
+  if (*(int *)(param_1 + 0x28) != 0) {
+    do {
+      FUN_10777570();
+      FUN_106e79d0(0);
+      fVar8 = (float10)FUN_10777590();
+      fStack_a4 = (float)fVar8;
+      fVar8 = (float10)FUN_10777580();
+      fStack_a8 = (float)fVar8;
+      fStack_ac = (float)((float10)1 - fVar8);
+      iVar1 = FUN_106e7910(0x524c43,0x524c43);
+      if (iVar1 != 0) {
+        FUN_107358f0(fStack_a4,&uStack_5c);
+        fStack_a0 = (float)(uStack_5c >> 0x10 & 0xff) * fStack_a8 + fStack_ac * fStack_a0;
+        fStack_9c = (float)(uStack_5c >> 8 & 0xff) * fStack_a8 + fStack_ac * fStack_9c;
+        fStack_98 = (float)(uStack_5c & 0xff) * fStack_a8 + fStack_ac * fStack_98;
+        fStack_94 = (float)(uStack_5c >> 0x18) * fStack_a8 + fStack_ac * fStack_94;
+      }
+      iVar1 = FUN_106e7910(0x4d524150,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_40);
+        fStack_80 = fStack_40 * fStack_a8 + fStack_80 * fStack_ac;
+        fStack_7c = fStack_3c * fStack_a8 + fStack_7c * fStack_ac;
+        fStack_78 = fStack_38 * fStack_a8 + fStack_78 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x524944,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_58);
+        fStack_68 = fStack_58 * fStack_a8 + fStack_58 * fStack_ac;
+        fStack_64 = fStack_54 * fStack_a8 + fStack_54 * fStack_ac;
+        fStack_60 = fStack_50 * fStack_a8 + fStack_50 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x4e545441,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_4c);
+        fStack_90 = fStack_4c * fStack_a8 + fStack_90 * fStack_ac;
+        fStack_8c = fStack_48 * fStack_a8 + fStack_8c * fStack_ac;
+        fStack_88 = fStack_44 * fStack_a8 + fStack_88 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x454e4f43,0x54434556);
+      if (iVar1 != 0) {
+        puVar2 = (undefined4 *)FUN_106e3010(fStack_a4);
+        FUN_106e5cc0(*puVar2,puVar2[1],&fStack_34);
+        fStack_74 = fStack_34 * fStack_a8 + fStack_74 * fStack_ac;
+        fStack_70 = fStack_30 * fStack_a8 + fStack_70 * fStack_ac;
+      }
+      iVar1 = FUN_106e7910(0x4c424145,0x4c4f4f42);
+      if (iVar1 != 0) {
+        FUN_107356d0(fStack_a4,&cStack_b1);
+        if (cStack_b1 == '\x01') {
+          fVar9 = DAT_10d946e0;
+        }
+        else {
+          fVar9 = 0.0;
+        }
+        fStack_84 = fVar9 * fStack_a8 + fStack_ac * fStack_84;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(uint *)(iStack_b0 + 0x28));
+  }
+  uVar5 = (uint)fStack_a0;
+  if ((int)uVar5 < 0) {
+    if (0xff < (int)uVar5) goto LAB_107b37c8;
+    uVar5 = 0;
+  }
+  else if (0xff < (int)uVar5) {
+LAB_107b37c8:
+    uVar5 = 0xff;
+  }
+  uVar6 = (uint)fStack_9c;
+  if ((int)uVar6 < 0) {
+    if (0xff < (int)uVar6) goto LAB_107b37ed;
+    uVar6 = 0;
+  }
+  else if (0xff < (int)uVar6) {
+LAB_107b37ed:
+    uVar6 = 0xff;
+  }
+  uVar7 = (uint)fStack_98;
+  if ((int)uVar7 < 0) {
+    if (0xff < (int)uVar7) goto LAB_107b3812;
+    uVar7 = 0;
+  }
+  else if (0xff < (int)uVar7) {
+LAB_107b3812:
+    uVar7 = 0xff;
+  }
+  iVar1 = (int)fStack_94;
+  if (iVar1 < 0) {
+    if (iVar1 < 0x100) {
+      iVar1 = 0;
+      goto LAB_107b3840;
+    }
+  }
+  else if (iVar1 < 0x100) goto LAB_107b3840;
+  iVar1 = 0xff;
+LAB_107b3840:
+  FUN_10758310(&fStack_80);
+  FUN_10758350(&fStack_68);
+  FUN_107584f0(fStack_90,fStack_8c,fStack_88);
+  FUN_107583c0(fStack_74);
+  FUN_10758410(fStack_70);
+  uVar5 = ((iVar1 << 8 | uVar5) << 8 | uVar6) << 8 | uVar7;
+  fStack_a0 = (float)(uVar5 >> 0x10 & 0xff) * DAT_10d98924;
+  fStack_9c = (float)(uVar5 >> 8 & 0xff) * DAT_10d98924;
+  fStack_98 = (float)(uVar7 & 0xff) * DAT_10d98924;
+  fStack_94 = (float)(uVar5 >> 0x18) * DAT_10d98924;
+  uVar3 = FUN_107582d0(&fStack_a0);
+  uVar4 = (uint3)((uint)uVar3 >> 8);
+  if (fStack_84 <= DAT_10d94cc4) {
+    FUN_107582b0((uint)uVar4 << 8);
+    return;
+  }
+  FUN_107582b0(CONCAT31(uVar4,1));
+  return;
+}
+
+
+
+--- requested 0x10b9aece ---
+Function: FUN_10b9acd0 entry=10b9acd0 body=[[10b9acd0, 10b9b2fc] [10b9b300, 10b9b57f]]
+References to entry (max 30):
+10eb0120 DATA
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_10b9acd0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,int *param_4)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  short unaff_DI;
+  uint uVar5;
+  short sVar6;
+  undefined4 uVar7;
+  byte bStack_4d5;
+  uint uStack_4d4;
+  undefined1 auStack_4d0 [2];
+  byte bStack_4ce;
+  byte bStack_4cd;
+  uint uStack_4cc;
+  undefined1 auStack_4c8 [4];
+  undefined4 uStack_4c4;
+  uint auStack_4c0 [2];
+  undefined4 uStack_4b8;
+  undefined4 uStack_4b4;
+  undefined **ppuStack_4b0;
+  int iStack_4ac;
+  undefined **ppuStack_4a8;
+  undefined **ppuStack_4a4;
+  int iStack_4a0;
+  undefined4 uStack_49c;
+  undefined4 uStack_498;
+  uint uStack_494;
+  undefined4 uStack_490;
+  int aiStack_48c [3];
+  uint uStack_480;
+  float fStack_47c;
+  float fStack_478;
+  float fStack_474;
+  float fStack_470;
+  undefined4 uStack_46c;
+  undefined4 uStack_468;
+  undefined1 auStack_464 [20];
+  undefined1 auStack_450 [4];
+  undefined1 auStack_44c [4];
+  undefined4 auStack_448 [3];
+  undefined1 auStack_43c [12];
+  undefined1 auStack_430 [12];
+  undefined1 auStack_424 [36];
+  undefined1 auStack_400 [256];
+  undefined1 auStack_300 [256];
+  undefined1 auStack_200 [256];
+  undefined1 auStack_100 [256];
+
+  FUN_1060b260(&bStack_4d5,1,1,1);
+  uVar5 = (uint)bStack_4d5;
+  FUN_1060b260(auStack_400,uVar5,1,1);
+  auStack_400[uVar5] = 0;
+  uVar2 = thunk_FUN_1005d5e0(auStack_400,1);
+  thunk_FUN_10061ed0(uVar2);
+  FUN_1060b260(auStack_4c0,1,4,1);
+  FUN_1060b260(&uStack_4d4,1,4,1);
+  if (uStack_4d4 == 1) {
+    uVar2 = 3;
+  }
+  else if (uStack_4d4 == 2) {
+    uVar2 = 2;
+  }
+  else if (uStack_4d4 == 3) {
+    uVar2 = 4;
+  }
+  else {
+    uVar2 = 1;
+  }
+  iVar3 = thunk_FUN_107def70(0x228);
+  if (iVar3 == 0) {
+    puVar4 = (undefined4 *)0x0;
+  }
+  else {
+    puVar4 = (undefined4 *)FUN_1075afb0(uVar2);
+  }
+  FUN_1072d520(auStack_400);
+  FUN_1060b260(&uStack_4d4,1,4,1);
+  fStack_47c = (float)(uStack_4d4 >> 0x10 & 0xff) * DAT_10d98924;
+  fStack_478 = (float)(uStack_4d4 >> 8 & 0xff) * DAT_10d98924;
+  fStack_474 = (float)(uStack_4d4 & 0xff) * DAT_10d98924;
+  fStack_470 = (float)(uStack_4d4 >> 0x18) * DAT_10d98924;
+  FUN_107582d0(&fStack_47c);
+  FUN_1060b260(&uStack_4c4,1,4,1);
+  FUN_1060b260(&uStack_4cc,1,4,1);
+  FUN_1060b260(&uStack_4d4,1,4,1);
+  FUN_107584f0(uStack_4c4,uStack_4cc,uStack_4d4);
+  FUN_1060b260(&uStack_4d4,1,4,1);
+  FUN_107582b0(uStack_4d4 != 0);
+  cVar1 = FUN_1060b8a0();
+  while (cVar1 != '\0') {
+    FUN_1060b8e0();
+    uVar2 = FUN_1060bae0();
+    switch(uVar2) {
+    case 0x13001:
+      FUN_1060b260(auStack_430,3,4,1);
+      FUN_10758350(auStack_430);
+      break;
+    case 0x13002:
+      FUN_1060b260(auStack_424,3,4,1);
+      FUN_10758310(auStack_424);
+      break;
+    case 0x13003:
+      FUN_1060b260(&iStack_4a0,1,4,1);
+      FUN_107583c0(iStack_4a0);
+      FUN_1060b260(&uStack_490,1,4,1);
+      FUN_10758410(uStack_490);
+      FUN_1060b260(auStack_44c,1,4,1);
+      FUN_1060b260(auStack_450,1,4,1);
+      cVar1 = FUN_1060b8a0();
+      while (cVar1 != '\0') {
+        FUN_1060b8e0();
+        uVar2 = 0;
+        uStack_4cc = DAT_10d94cc4;
+        iVar3 = FUN_1060bae0();
+        if (iVar3 == 0x1300e) {
+          FUN_1060b260(&bStack_4d5,1,1,1);
+          uVar5 = (uint)bStack_4d5;
+          FUN_1060b260(auStack_200,uVar5,1,1);
+          uVar7 = 1;
+          auStack_200[uVar5] = 0;
+          iVar3 = *param_4;
+          ppuStack_4b0 = content::LoadInventory::DynamicCaster<pure3d::Texture>::vftable;
+          uVar2 = thunk_FUN_1005d5e0(auStack_200,1);
+          uVar2 = (**(code **)(iVar3 + 0x14))(&ppuStack_4b0,uVar2,uVar7);
+        }
+        else if (iVar3 == 0x1300f) {
+          FUN_1060b260(&uStack_480,1,4,1);
+          uStack_4cc = uStack_480;
+        }
+        FUN_10758ea0(uVar2,uStack_4cc);
+        FUN_1060ba90();
+        cVar1 = FUN_1060b8a0();
+      }
+      break;
+    case 0x13004:
+      FUN_1060b260(aiStack_48c,1,4,1);
+      FUN_10758ef0(aiStack_48c[0] == 1);
+      cVar1 = FUN_1060b8a0();
+      while (cVar1 != '\0') {
+        FUN_1060b8e0();
+        iVar3 = FUN_1060bae0();
+        if (iVar3 == 0x13013) {
+          FUN_1060b260(&uStack_49c,1,4,1);
+          FUN_10758570(uStack_49c);
+          FUN_1060b260(&uStack_4b4,1,4,1);
+          FUN_10758590(uStack_4b4);
+          FUN_1060b260(&uStack_4b8,1,4,1);
+          FUN_107585c0(uStack_4b8);
+        }
+        FUN_1060ba90();
+        cVar1 = FUN_1060b8a0();
+      }
+      break;
+    case 0x13006:
+      FUN_10758ac0();
+      FUN_1060b260(&iStack_4ac,1,4,1);
+      FUN_10758b00(iStack_4ac == 1);
+      FUN_1060b260(auStack_448,3,4,1);
+      FUN_1060b260(&fStack_47c,3,4,1);
+      FUN_1075a7f0(auStack_448[0]);
+      FUN_1075a810(fStack_47c);
+      uVar2 = 0;
+      uStack_4d4 = DAT_10d94cc4;
+      cVar1 = FUN_1060b8a0();
+      while (cVar1 != '\0') {
+        FUN_1060b8e0();
+        iVar3 = FUN_1060bae0();
+        if (iVar3 == 0x1300c) {
+          FUN_1060b260(&bStack_4cd,1,1,1);
+          uVar5 = (uint)bStack_4cd;
+          FUN_1060b260(auStack_300,uVar5,1,1);
+          uVar7 = 1;
+          auStack_300[uVar5] = 0;
+          iVar3 = *param_4;
+          ppuStack_4a4 = content::LoadInventory::DynamicCaster<pure3d::Texture>::vftable;
+          uVar2 = thunk_FUN_1005d5e0(auStack_300,1);
+          uVar2 = (**(code **)(iVar3 + 0x14))(&ppuStack_4a4,uVar2,uVar7);
+        }
+        else if (iVar3 == 0x1300d) {
+          FUN_1060b260(&uStack_494,1,4,1);
+          uStack_4d4 = uStack_494;
+        }
+        FUN_1060ba90();
+        cVar1 = FUN_1060b8a0();
+      }
+      FUN_1075a830(uVar2,uStack_4d4);
+      FUN_10758490(&uStack_46c);
+      FUN_1075a7e0();
+      break;
+    case 0x13009:
+      FUN_1060b260(auStack_4c0,1,4,1);
+      FUN_107587f0((_DAT_1120a5c4 & auStack_4c0[0]) != 0);
+      break;
+    case 0x13010:
+      FUN_1060b260(&uStack_498,1,4,1);
+      FUN_10758720(uStack_498);
+      break;
+    case 0x13011:
+      FUN_1060b260(&bStack_4ce,1,1,1);
+      uVar5 = (uint)bStack_4ce;
+      FUN_1060b260(auStack_100,uVar5,1,1);
+      sVar6 = 1;
+      auStack_100[uVar5] = 0;
+      iVar3 = *param_4;
+      ppuStack_4a8 = content::LoadInventory::DynamicCaster<pure3d::Texture>::vftable;
+      uVar2 = thunk_FUN_1005d5e0(auStack_100,1);
+      uVar2 = (**(code **)(iVar3 + 0x14))(&ppuStack_4a8,uVar2);
+      FUN_1060b260(auStack_4c8,1,4,1);
+      FUN_1060b260(auStack_464,2,4,1);
+      FUN_1060b260(&uStack_494,2,4,1);
+      FUN_1060b260(auStack_4d0,1,2,1);
+      FUN_1060b260(&uStack_4d4,1,2,1);
+      FUN_10758f50(uVar2);
+      FUN_10758620(uStack_4cc);
+      FUN_10758680(uStack_46c,uStack_468);
+      FUN_10758650(ppuStack_4a4,iStack_4a0);
+      FUN_107586b0(unaff_DI == 0,sVar6 == 0);
+      break;
+    case 0x13012:
+      FUN_1060b260(auStack_43c,3,4,1);
+      FUN_10758390(auStack_43c);
+    }
+    FUN_1060ba90();
+    cVar1 = FUN_1060b8a0();
+  }
+  (**(code **)*puVar4)();
+  *param_1 = puVar4;
+  return;
+}
