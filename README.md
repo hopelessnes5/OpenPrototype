@@ -7,7 +7,14 @@ Prototype (2009) и читаемых C++ моделей на основании 
 - [Исследование света](docs/LIGHT_PIPELINE_RESEARCH.ru.md): наблюдения,
   ограничения и связь с плагином.
 - [C++ модели и тесты](research/renderer/): отдельные восстановленные методы
-  и сценарии проверки; они не подключаются к игре.
+  и сценарии проверки; они не подключаются к игре. Отдельно выделена
+  [модель `LightSelection::Fill`](research/renderer/light_selection.cpp) —
+  отбор источников и сортировка по расстоянию, и
+  [модель загрузки вершинных источников](research/renderer/vertex_lights.cpp) и
+  [модель камеры/view](research/renderer/camera_view.cpp) и
+  [модель worker'а видимости](research/renderer/visibility_frustum.cpp) и
+  [модель CollectLights](research/renderer/collect_lights.cpp) и
+  [модель конуса прожектора](research/renderer/spot_cone.cpp).
 - [Другие проекты](docs/RELATED_PROJECTS.ru.md): найденные реконструкции и порты.
 - [Материалы Ghidra](analysis/ghidra/README.ru.md) и
   [журнал REA](analysis/rea/README.ru.md) находятся локально в `analysis/`.

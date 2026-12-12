@@ -1,0 +1,17 @@
+@echo off
+setlocal
+call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul
+if errorlevel 1 exit /b 1
+
+set "TESTS_DIR=%~dp0"
+set "OUT_DIR=%TESTS_DIR%..\..\analysis\ghidra\temp"
+if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
+
+for %%T in (light_collection light_fields light_selection light_sort_equivalence vertex_lights camera_view visibility_frustum collect_lights spot_cone) do (
+    cl /nologo /EHsc /W3 /Fe:"%OUT_DIR%\%%T_test.exe" "%TESTS_DIR%%%T_test.cpp" >nul
+    if errorlevel 1 exit /b 1
+    "%OUT_DIR%\%%T_test.exe"
+    if errorlevel 1 exit /b 1
+    echo %%T_test: PASS
+)
+endlocal
