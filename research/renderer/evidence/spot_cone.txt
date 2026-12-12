@@ -1,0 +1,90 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x10758d10 ---
+Function: FUN_10758d10 entry=10758d10 body=[[10758d10, 10758dc5]]
+References to entry (max 30):
+1076b04e UNCONDITIONAL_CALL
+1076c26d UNCONDITIONAL_CALL
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+int __fastcall FUN_10758d10(int param_1)
+
+{
+  float fVar1;
+  float10 fVar2;
+  float10 fVar3;
+  float10 extraout_ST0;
+  float fVar4;
+  
+  if ((*(byte *)(param_1 + 0x174) & 0x20) != 0) {
+    fVar2 = (float10)*(float *)(param_1 + 0x120) * (float10)DAT_10d94cc4;
+    fVar3 = (float10)fcos(fVar2);
+    fVar2 = (float10)fcos((float10)*(float *)(param_1 + 0x124) + fVar2 + (float10)_DAT_10e5e7b4);
+    fVar1 = (float)((float10)DAT_10d94ff8 / (fVar2 - fVar3));
+    fVar2 = (float10)FUN_10758b20();
+    param_1 = FUN_10758b50();
+    *(float *)(param_1 + 0x218) = fVar1;
+    fVar4 = DAT_10d946e0 / ((float)extraout_ST0 - (float)fVar2);
+    *(float *)(param_1 + 0x220) = fVar4;
+    *(float *)(param_1 + 0x224) = fVar4 * (float)fVar2;
+    *(float *)(param_1 + 0x21c) = 1.0 - fVar1 * (float)fVar3;
+    *(uint *)(param_1 + 0x174) = *(uint *)(param_1 + 0x174) & 0xffffffdf;
+  }
+  return param_1 + 0x218;
+}
+
+
+
+--- requested 0x10758b20 ---
+Function: FUN_10758b20 entry=10758b20 body=[[10758b20, 10758b41]]
+References to entry (max 30):
+107a7972 UNCONDITIONAL_CALL
+107a7f0a UNCONDITIONAL_CALL
+1076b1fc UNCONDITIONAL_CALL
+10758d5b UNCONDITIONAL_CALL
+
+float10 __fastcall FUN_10758b20(int *param_1)
+
+{
+  if (*param_1 == 0) {
+    return (float10)0.0;
+  }
+  return (float10)(float)param_1[1];
+}
+
+
+
+--- requested 0x10758b50 ---
+Function: FUN_10758b50 entry=10758b50 body=[[10758b50, 10758b76]]
+References to entry (max 30):
+10717d21 UNCONDITIONAL_CALL
+10717d33 UNCONDITIONAL_CALL
+1074f765 UNCONDITIONAL_CALL
+1075905c UNCONDITIONAL_CALL
+10759541 UNCONDITIONAL_CALL
+10759a3f UNCONDITIONAL_CALL
+10759d20 UNCONDITIONAL_CALL
+10759dce UNCONDITIONAL_CALL
+10759e7e UNCONDITIONAL_CALL
+1075a185 UNCONDITIONAL_CALL
+1075bf6b UNCONDITIONAL_CALL
+1076ba1e UNCONDITIONAL_CALL
+1076ba30 UNCONDITIONAL_CALL
+107a7984 UNCONDITIONAL_CALL
+107a7f15 UNCONDITIONAL_CALL
+1076b20c UNCONDITIONAL_CALL
+10758d66 UNCONDITIONAL_CALL
+1076c387 UNCONDITIONAL_CALL
+
+float10 __fastcall FUN_10758b50(int *param_1)
+
+{
+  if (*param_1 == 0) {
+    return (float10)DAT_111b9034;
+  }
+  return (float10)(float)param_1[2];
+}
+
+
