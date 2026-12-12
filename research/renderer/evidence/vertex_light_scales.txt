@@ -1,0 +1,77 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x10717990 ---
+Function: FUN_10717990 entry=10717990 body=[[10717990, 107179c9]]
+References to entry (max 30):
+1076d1db UNCONDITIONAL_CALL
+1076d2f0 UNCONDITIONAL_CALL
+1076b0b2 UNCONDITIONAL_CALL
+
+float10 FUN_10717990(void)
+
+{
+  int iVar1;
+  float fStack_4;
+  
+  fStack_4 = DAT_10d946e0;
+  iVar1 = FUN_107582a0();
+  if (iVar1 != 0) {
+    iVar1 = FUN_107582a0();
+    fStack_4 = *(float *)(iVar1 + 0x10);
+  }
+  return (float10)fStack_4;
+}
+
+
+
+--- requested 0x107179d0 ---
+Function: FUN_107179d0 entry=107179d0 body=[[107179d0, 10717a2b]]
+References to entry (max 30):
+10717d4c UNCONDITIONAL_CALL
+1076d1ca UNCONDITIONAL_CALL
+1076d2df UNCONDITIONAL_CALL
+1076b0a1 UNCONDITIONAL_CALL
+1076cfbd UNCONDITIONAL_CALL
+
+float10 FUN_107179d0(undefined4 param_1,int param_2)
+
+{
+  int iVar1;
+  float fStack_4;
+  
+  fStack_4 = DAT_10d946e0;
+  iVar1 = FUN_107582a0();
+  if (iVar1 != 0) {
+    iVar1 = FUN_107582a0();
+    if (param_2 == 0) {
+      fStack_4 = *(float *)(iVar1 + 0xc);
+    }
+    else if (param_2 == 1) {
+      return (float10)*(float *)(iVar1 + 8);
+    }
+  }
+  return (float10)fStack_4;
+}
+
+
+
+--- requested 0x10717950 ---
+Function: FUN_10717950 entry=10717950 body=[[10717950, 10717952]]
+References to entry (max 30):
+10718191 UNCONDITIONAL_CALL
+10764e8e UNCONDITIONAL_CALL
+1076cdba UNCONDITIONAL_CALL
+1076751a UNCONDITIONAL_CALL
+1076834f UNCONDITIONAL_CALL
+1076e451 UNCONDITIONAL_CALL
+1076f1bb UNCONDITIONAL_CALL
+107715eb UNCONDITIONAL_CALL
+
+undefined4 __fastcall FUN_10717950(undefined4 *param_1)
+
+{
+  return *param_1;
+}
+
+
