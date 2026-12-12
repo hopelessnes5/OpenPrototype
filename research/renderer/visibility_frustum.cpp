@@ -9,7 +9,8 @@
 // Instructions confirm: object count at +0x14, bounds array at +0x10 with a
 // 0x18-byte stride (the 0x300 byte step covers 32 bounds), planes at +0x18
 // with a 16-byte stride (LEA +0x1C then [-1]), plane count at +0xA8 and the
-// range scale at +0xAC.
+// minimum size at +0xAC. The name comes from an external reconstruction; our
+// instructions only establish the offset.
 #include "light_selection.cpp"
 
 #include <cstddef>
@@ -43,15 +44,13 @@ struct VisibilityTask {
     float minimum_size = 0.0f;              // +0xAC
 };
 
-// The binary reads two globals whose numeric values were not extracted from
-// our DLL. The external reconstruction prototype_decomp names +0xAC
-// "minimumSize" and describes the rejection as diagonal^2 <= 12*size^2,
-// which gives 12 for DAT_10DEA5C8; its plane rule dot(n,p) > -d gives 0 for
-// DAT_10D94664. Both values are still an external hypothesis, so the caller
-// supplies them.
+// Static initialization in our DLL holds 12.0 in DAT_10DEA5C8 and -0.0 in
+// DAT_10D94664; runtime values were not read. The names size_factor and
+// plane_offset, and the name minimumSize for +0xAC, come from the external
+// reconstruction prototype_decomp. The tests pass the values explicitly.
 struct VisibilityGlobals {
-    float size_factor = 12.0f;  // DAT_10DEA5C8
-    float plane_offset = 0.0f;  // DAT_10D94664
+    float size_factor = 12.0f;   // DAT_10DEA5C8
+    float plane_offset = -0.0f;  // DAT_10D94664
 };
 
 // The word count expression in the binary is

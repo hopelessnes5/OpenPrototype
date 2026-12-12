@@ -6,7 +6,7 @@
 using namespace prototype_research;
 
 int main() {
-    DecayRange decay{0, 0.0f};
+    DecayRange decay{0, 0.0f, 10000.0f};
     Light a{LightType::ambient, true, &decay, {0, 0, 0}, nullptr};
     Light b{LightType::point, false, &decay, {0, 0, 0}, nullptr};
     Light c{LightType::point, true, &decay, {0, 0, 0}, nullptr};

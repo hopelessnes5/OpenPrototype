@@ -7,8 +7,8 @@
 using namespace prototype_research;
 
 int main() {
-    DecayRange bounded_decay{1, 2.0f};
-    DecayRange unbounded_decay{0, 0.0f};
+    DecayRange bounded_decay{1, 0.0f, 2.0f};
+    DecayRange unbounded_decay{0, 0.0f, 10000.0f};
     ProtoLightUserData data{2.0f, 3.0f, 1.5f, 1}; // mode 1 = +0x8, mode 0 = +0xC
 
     Light bounded{LightType::point, true, &bounded_decay, {1, 2, 3}, &data,

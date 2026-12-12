@@ -12,9 +12,9 @@
 //     0x10717950)
 // The constant-slot addresses and the names of the roles agree with the
 // external reconstruction prototype_decomp/src/code/pure3d/lightselection.cpp,
-// but no code was copied from it. The numeric values of the globals
-// DAT_10E5BC50 and DAT_10D946E0 were not read from our DLL; they are supplied
-// by the caller below instead of being asserted here.
+// but no code was copied from it. Static initialization in our DLL holds
+// 1.00000001e-7 in DAT_10E5BC50 and 1.0 in DAT_10D946E0; runtime values were
+// not read. The tests pass them explicitly rather than relying on defaults.
 #include "light_selection.cpp"
 
 #include <algorithm>
@@ -57,7 +57,7 @@ struct ConstantBank {
 
 // Values of two globals that the extracted code reads but does not define.
 struct UploadGlobals {
-    float initial_position_w = 1.0000000116860974e-07f; // DAT_10E5BC50; value is an external hypothesis
+    float initial_position_w = 1.0000000116860974e-07f; // DAT_10E5BC50 static init
     float global_one = 1.0f;                            // DAT_10D946E0; also the default intensity scale
 };
 

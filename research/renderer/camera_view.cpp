@@ -54,8 +54,9 @@ struct CameraState {
     std::uint32_t word_48 = 0;
 };
 
-// The record at camera + slot*0xE0. Offsets follow the decompilation; only
-// the fields that the reconstructed code writes are represented here.
+// The record at camera + slot*0xE0. Declaration order is semantic; only the
+// comments carry offsets, and the record is not an ABI declaration. Only the
+// fields that the reconstructed code writes are represented here.
 struct ViewRecord {
     unsigned index = 0;                                  // +0x4A0
     std::uint32_t state_word_18 = 0;                     // +0x4A4

@@ -7,7 +7,7 @@
 //   research/renderer/evidence/light-sort.txt          (0x10718A00, 0x10718740)
 //   research/renderer/evidence/light-large-sort.txt    (0x10718390, 0x10718290, 0x10718970)
 //   research/renderer/evidence/light-order-camera.txt  (0x10718740)
-//   analysis/ghidra/light-collection-asm.txt           (0x10718B30 instructions)
+//   research/renderer/evidence/light-collection-asm.txt (0x10718B30 instructions)
 // Cross-reference for names and for identifying the sort (same DLL SHA-256):
 //   prototype_decomp/src/code/pure3d/lighting/src/lightselection.cpp
 //   prototype_decomp/src/code/pure3d/lightselection.h
@@ -39,11 +39,13 @@ struct Vec3 { float x, y, z; };
 struct Vec4 { float x, y, z, w; };
 
 // 0x107584D0 returns the decay object; 0x10758B10 reads its kind. Kind 0
-// means that the light has no distance limit (the "unlimited" branch of Fill).
+// makes 0x10758B50 (GetRange) return the default 10000. The "unlimited"
+// branch of Fill/vertex upload is a separate decision taken by the callers.
+// Instruction check: GetRange reads +8, 0x10758B20 reads +4.
 struct DecayRange {
-    int kind;
-    float range;                 // 0x10758B50 reads +8
-    float second_range{0.0f};    // 0x10758B20 reads +C
+    int kind;                    // +0
+    float second_range{0.0f};    // +4, 0x10758B20
+    float range{10000.0f};       // +8, 0x10758B50
 };
 
 // GetUserData at 0x107582A0, dynamic_cast in 0x10718B30. The fourth member
@@ -116,8 +118,8 @@ bool operator<(const LightDistance& a, const LightDistance& b) {
 }
 
 float distance_from_eye(const Vec3& eye, const Light& light) {
-    // The binary reads the eye from context +0xC0/+0xC4/+0xC8 (the camera
-    // transform's translation) and computes dz*dz + dy*dy + dx*dx.
+    // The binary reads the eye from the selected source's +0xC0/+0xC4/+0xC8
+    // (context+8, or context+4 when +8 is null) and computes dz*dz+dy*dy+dx*dx.
     const float dx = eye.x - light.position.x;
     const float dy = eye.y - light.position.y;
     const float dz = eye.z - light.position.z;

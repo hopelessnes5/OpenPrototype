@@ -17,7 +17,7 @@ int main() {
     light.value_124 = 0.25f;
     light.flags_174 = 0x20u;
 
-    DecayRange decay{1, 2.0f, 0.5f};
+    DecayRange decay{1, 0.5f, 2.0f};
     ConeCoefficients out;
     refresh_spot_cone(light, decay, globals, out);
 

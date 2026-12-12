@@ -8,8 +8,8 @@
 using namespace prototype_research;
 
 int main() {
-    DecayRange limited{1, 20.0f};
-    DecayRange unbounded{0, 0.0f};
+    DecayRange limited{1, 0.0f, 20.0f};
+    DecayRange unbounded{0, 0.0f, 10000.0f};
     ProtoLightUserData cheap{1.0f, 1.0f, 1.0f, 1};
     ProtoLightUserData not_cheap{1.0f, 1.0f, 1.0f, 0};
 
