@@ -1,0 +1,178 @@
+// Readable behavioural reconstruction of the renderer-camera path of
+// prototypeenginef.dll D331:
+//   0x10754D50  render_main_view (the caller of 0x10728E30)
+//   0x10728E30  create/update a render view, returning its slot index
+//   0x10710B40  returns the camera pointer stored at holder +0xD8
+// Image base 0x10000000. Research model only: not the original source, not an
+// ABI overlay and not code for injection into the game.
+//
+// Evidence extracted from our own Ghidra project on 12 December 2026:
+//   research/renderer/evidence/camera_view.txt     (decompiled functions)
+//   research/renderer/evidence/camera_view_asm.txt (instruction check)
+// The instructions confirm MOVSS reads from +0xC0/+0xC4/+0xC8 in 0x10754D50
+// and the 0x40-byte per-matrix copy stride in 0x10728E30. Names of the
+// transform slots and of the metadata words are still guesses: the binary
+// only shows their offsets.
+#include "light_selection.cpp"
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+namespace prototype_research {
+
+constexpr unsigned max_views = 8;
+constexpr unsigned no_view = 0xFFFFFFFFu;
+constexpr unsigned view_transform_count = 6;
+
+// The six IDs passed to 0x106DCC00 by 0x10754D50. Their meaning is unknown.
+constexpr std::array<unsigned, view_transform_count> transform_ids{0x10u, 0x20u, 8u, 4u, 1u, 2u};
+
+// Each matrix occupies 0x40 bytes (sixteen floats) in the view record.
+struct Matrix4 {
+    std::array<float, 16> values{};
+};
+
+// 0x10710B40 reads camera = holder +0xD8; 0x106DCC00 fetches a transform by
+// ID from that camera. The mapping from the six observed IDs to storage is
+// modelled directly by using the ID as an index.
+struct TransformStore {
+    std::array<Matrix4, 0x21> by_id{};
+
+    Matrix4 get(unsigned id) const { return by_id[id]; }
+    void invalidate(unsigned id) { by_id[id] = Matrix4{}; }
+};
+
+// The two view descriptors read from camera +0x48 +0xB0 and +0xC0.
+struct RendererViewDescriptor {
+    std::uint32_t word_8 = 0;
+};
+
+// The object at camera +0x48; 0x10728E30 copies its words +0x18 and +0x48.
+struct CameraState {
+    std::uint32_t word_18 = 0;
+    std::uint32_t word_48 = 0;
+};
+
+// The record at camera + slot*0xE0. Offsets follow the decompilation; only
+// the fields that the reconstructed code writes are represented here.
+struct ViewRecord {
+    unsigned index = 0;                                  // +0x4A0
+    std::uint32_t state_word_18 = 0;                     // +0x4A4
+    std::uint32_t state_word_48 = 0;                     // +0x4A8
+    std::uint32_t primary_word_8 = 0;                    // +0x4AC
+    std::uint32_t secondary_word_8 = 0;                  // +0x550
+    std::uint32_t camera_word_18 = 0;                    // +0x4B0
+    std::uint32_t light_pointer_count = 0;               // +0x4B4
+    std::array<Matrix4, view_transform_count> transforms{}; // +0x4C0, stride 0x40
+    unsigned transform_count = 0;                        // +0x548
+    std::uint32_t param_8 = 0;                           // +0x54C
+    Vec3 eye{0.0f, 0.0f, 0.0f};                          // +0x554, +0x558, +0x55C
+    std::uint32_t param_7 = 0;                           // +0x560
+};
+
+struct Camera {
+    TransformStore transforms;
+    CameraState state;
+    RendererViewDescriptor primary_view;
+    RendererViewDescriptor secondary_view;
+    std::uint32_t word_18 = 0;
+    std::uint32_t pointer_begin = 0;  // +0x30
+    std::uint32_t pointer_end = 0;    // +0x34
+    std::array<bool, max_views> in_use{};
+    std::array<ViewRecord, max_views> records{};
+};
+
+// The globals written by 0x10754D50 after the call: DAT_111B8EC4 and
+// DAT_11282ABC. The latter is set even when no slot was available.
+struct ViewGlobals {
+    unsigned last_view_id = no_view;
+    bool view_ready = false;
+};
+
+struct ViewRequest {
+    const CameraState* state = nullptr;
+    const RendererViewDescriptor* primary = nullptr;
+    const RendererViewDescriptor* secondary = nullptr;
+    std::uint32_t camera_word_18 = 0;
+    std::uint32_t light_pointer_count = 0;
+    std::array<Matrix4, view_transform_count> transforms{};
+    unsigned transform_count = view_transform_count;
+    Vec3 eye{0.0f, 0.0f, 0.0f};
+    std::uint32_t param_7 = 0;
+    std::uint32_t param_8 = 0;
+};
+
+// 0x10728E30. Eight slots are reserved by the byte array at camera +0x1F4;
+// a full camera returns 0xFFFFFFFF. The binary never frees a slot in this
+// function, so this model does not either.
+unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
+    unsigned slot = max_views;
+    for (unsigned candidate = 0; candidate < max_views; ++candidate) {
+        if (!camera.in_use[candidate]) {
+            camera.in_use[candidate] = true;
+            slot = candidate;
+            break;
+        }
+    }
+    if (slot == max_views) return no_view;
+
+    ViewRecord& record = camera.records[slot];
+    record.index = slot;
+    if (request.state != nullptr) {
+        record.state_word_18 = request.state->word_18;
+        record.state_word_48 = request.state->word_48;
+    }
+    if (request.primary != nullptr) record.primary_word_8 = request.primary->word_8;
+    if (request.secondary != nullptr) record.secondary_word_8 = request.secondary->word_8;
+    record.camera_word_18 = request.camera_word_18;
+    record.light_pointer_count = request.light_pointer_count;
+    for (unsigned i = 0; i < request.transform_count && i < view_transform_count; ++i) {
+        record.transforms[i] = request.transforms[i];
+    }
+    record.transform_count = request.transform_count;
+    record.param_8 = request.param_8;
+    record.eye = request.eye;
+    record.param_7 = request.param_7;
+    return slot;
+}
+
+// The view/camera data selected by context +8, or by context +4 when +8 is
+// null. The eye is read from +0xC0/+0xC4/+0xC8 (confirmed by instructions).
+struct ViewSource {
+    Vec3 eye{0.0f, 0.0f, 0.0f};
+};
+
+struct RenderContext {
+    const ViewSource* at_4 = nullptr;
+    const ViewSource* at_8 = nullptr;
+    Camera* camera = nullptr; // holder +0xD8, supplied by 0x10710B40
+};
+
+// Reconstruction of 0x10754D50. The six transforms are fetched from the
+// camera, the eye is taken from the selected view source, and the resulting
+// request is sent to 0x10728E30. `force` models the boolean parameter that
+// makes the original invalidate the transform at camera +0x48 +0x10.
+void render_main_view(RenderContext& context, ViewGlobals& globals, bool force = false) {
+    Camera* camera = context.camera;
+    if (camera == nullptr) return;
+    if (force) camera->transforms.invalidate(transform_ids[0]);
+
+    const ViewSource* source = context.at_8 != nullptr ? context.at_8 : context.at_4;
+
+    ViewRequest request;
+    request.state = &camera->state;
+    request.primary = &camera->primary_view;
+    request.secondary = &camera->secondary_view;
+    request.camera_word_18 = camera->word_18;
+    request.light_pointer_count = (camera->pointer_end - camera->pointer_begin) / 4u;
+    for (unsigned i = 0; i < view_transform_count; ++i) {
+        request.transforms[i] = camera->transforms.get(transform_ids[i]);
+    }
+    if (source != nullptr) request.eye = source->eye;
+
+    globals.last_view_id = create_or_update_view(*camera, request);
+    globals.view_ready = true;
+}
+
+} // namespace prototype_research

@@ -1,0 +1,61 @@
+#include "../camera_view.cpp"
+
+#include <cassert>
+
+using namespace prototype_research;
+
+int main() {
+    Camera camera;
+    camera.state.word_18 = 0x11;
+    camera.state.word_48 = 0x22;
+    camera.primary_view.word_8 = 0xAA;
+    camera.secondary_view.word_8 = 0xBB;
+    camera.word_18 = 0xCC;
+    camera.pointer_begin = 4;
+    camera.pointer_end = 12; // (12 - 4) / 4 == 2 pointer words
+    for (unsigned i = 0; i < view_transform_count; ++i) {
+        camera.transforms.by_id[transform_ids[i]].values[0] = static_cast<float>(i + 1);
+    }
+
+    ViewSource source{{1.0f, 2.0f, 3.0f}};
+    RenderContext context{nullptr, &source, &camera};
+    ViewGlobals globals;
+    render_main_view(context, globals, false);
+
+    assert(globals.view_ready);
+    assert(globals.last_view_id == 0);
+    assert(camera.in_use[0]);
+    const ViewRecord& first = camera.records[0];
+    assert(first.index == 0);
+    assert(first.state_word_18 == 0x11 && first.state_word_48 == 0x22);
+    assert(first.primary_word_8 == 0xAA && first.secondary_word_8 == 0xBB);
+    assert(first.camera_word_18 == 0xCC && first.light_pointer_count == 2);
+    assert(first.transform_count == view_transform_count);
+    assert(first.transforms[0].values[0] == 1.0f);
+    assert(first.transforms[5].values[0] == 6.0f);
+    assert(first.eye.x == 1.0f && first.eye.y == 2.0f && first.eye.z == 3.0f);
+
+    // Context +8 is preferred; when it is null, +4 supplies the eye.
+    ViewSource fallback{{4.0f, 5.0f, 6.0f}};
+    context.at_8 = nullptr;
+    context.at_4 = &fallback;
+    render_main_view(context, globals, false);
+    assert(globals.last_view_id == 1);
+    assert(camera.records[1].eye.x == 4.0f && camera.records[1].eye.z == 6.0f);
+
+    // The boolean parameter invalidates the first transform before capture.
+    camera.transforms.by_id[transform_ids[0]].values[0] = 99.0f;
+    render_main_view(context, globals, true);
+    assert(globals.last_view_id == 2);
+    assert(camera.records[2].transforms[0].values[0] == 0.0f);
+    assert(camera.records[2].transforms[1].values[0] == 2.0f);
+
+    // Eight slots only. A full camera returns 0xFFFFFFFF but still sets the
+    // ready flag in 0x10754D50.
+    for (unsigned i = 0; i < 10; ++i) render_main_view(context, globals, false);
+    assert(globals.last_view_id == no_view);
+    assert(globals.view_ready);
+    for (bool used : camera.in_use) assert(used);
+
+    return 0;
+}
