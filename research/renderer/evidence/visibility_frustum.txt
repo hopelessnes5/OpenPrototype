@@ -1,0 +1,107 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x107283a0 ---
+Function: FUN_107283a0 entry=107283a0 body=[[107283a0, 10728407] [10728410, 107285a3]]
+References to entry (max 30):
+
+void FUN_107283a0(int param_1)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  uint uVar5;
+  int iVar6;
+  float *pfVar7;
+  float *pfVar8;
+  int iVar9;
+  uint uVar10;
+  uint uVar11;
+  uint uVar12;
+  uint *puVar13;
+  uint uVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  int iStack_24;
+  uint uStack_1c;
+  
+  iVar6 = param_1;
+  puVar13 = *(uint **)(param_1 + 0xc);
+  uVar11 = (*(int *)(param_1 + 0x14) + 7U >> 3) + 3 >> 2;
+  uStack_1c = 0;
+  if (uVar11 == 0) {
+    return;
+  }
+  iVar9 = *(int *)(param_1 + 8) - (int)puVar13;
+  iStack_24 = 0;
+  do {
+    *puVar13 = 0;
+    uVar5 = *(uint *)(iVar9 + (int)puVar13);
+    uVar10 = 0;
+    param_1 = iStack_24;
+    do {
+      if (*(uint *)(iVar6 + 0x14) <= uStack_1c * 0x20 + uVar10) break;
+      uVar14 = 1 << ((byte)uVar10 & 0x1f);
+      if ((uVar5 & uVar14) != 0) {
+        pfVar7 = (float *)(*(int *)(iVar6 + 0x10) + param_1);
+        fVar1 = *pfVar7;
+        if (fVar1 <= pfVar7[3]) {
+          fVar2 = pfVar7[4];
+          if (pfVar7[1] <= fVar2) {
+            fVar3 = pfVar7[2];
+            fVar4 = pfVar7[5];
+            if ((fVar3 <= fVar4) &&
+               (*(float *)(iVar6 + 0xac) * *(float *)(iVar6 + 0xac) * DAT_10dea5c8 <=
+                (pfVar7[3] - fVar1) * (pfVar7[3] - fVar1) +
+                (fVar2 - pfVar7[1]) * (fVar2 - pfVar7[1]) + (fVar4 - fVar3) * (fVar4 - fVar3))) {
+              uVar12 = 0;
+              if (*(uint *)(iVar6 + 0xa8) != 0) {
+                pfVar8 = (float *)(iVar6 + 0x1c);
+                do {
+                  if (pfVar8[-1] < 0.0) {
+                    fVar15 = pfVar7[3];
+                  }
+                  else {
+                    fVar15 = fVar1;
+                  }
+                  if (*pfVar8 < 0.0) {
+                    fVar17 = fVar2;
+                  }
+                  else {
+                    fVar17 = pfVar7[1];
+                  }
+                  if (pfVar8[1] < 0.0) {
+                    fVar16 = fVar4;
+                  }
+                  else {
+                    fVar16 = fVar3;
+                  }
+                  if (DAT_10d94664 - pfVar8[2] <
+                      *pfVar8 * fVar17 + pfVar8[1] * fVar16 + fVar15 * pfVar8[-1])
+                  goto LAB_10728569;
+                  uVar12 = uVar12 + 1;
+                  pfVar8 = pfVar8 + 4;
+                } while (uVar12 < *(uint *)(iVar6 + 0xa8));
+              }
+              *puVar13 = *puVar13 | uVar14;
+            }
+          }
+        }
+      }
+LAB_10728569:
+      param_1 = param_1 + 0x18;
+      uVar10 = uVar10 + 1;
+    } while (uVar10 < 0x20);
+    iStack_24 = iStack_24 + 0x300;
+    uStack_1c = uStack_1c + 1;
+    puVar13 = puVar13 + 1;
+    if (uVar11 <= uStack_1c) {
+      return;
+    }
+  } while( true );
+}
+
+
