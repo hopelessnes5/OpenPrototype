@@ -1,0 +1,100 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x107565c0 ---
+Function: FUN_107565c0 entry=107565c0 body=[[107565c0, 107565dc] [107565e0, 1075662a]]
+References to entry (max 30):
+1075663b UNCONDITIONAL_CALL
+10756d4a UNCONDITIONAL_CALL
+
+int __thiscall FUN_107565c0(int param_1,int *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  char cVar3;
+  undefined4 *puVar4;
+  int iStack_4;
+  
+  puVar4 = *(undefined4 **)(param_1 + 0x18);
+  iStack_4 = 0;
+  if (puVar4 != *(undefined4 **)(param_1 + 0x1c)) {
+    do {
+      uVar1 = *puVar4;
+      cVar3 = FUN_107582c0();
+      if (cVar3 != '\0') {
+        puVar2 = (undefined4 *)param_2[1];
+        if (puVar2 == (undefined4 *)param_2[2]) {
+          return (int)puVar2 - *param_2 >> 2;
+        }
+        if ((puVar2 < (undefined4 *)param_2[2]) &&
+           (param_2[1] = (int)(puVar2 + 1), puVar2 != (undefined4 *)0x0)) {
+          *puVar2 = uVar1;
+        }
+        iStack_4 = iStack_4 + 1;
+      }
+      puVar4 = puVar4 + 1;
+    } while (puVar4 != *(undefined4 **)(param_1 + 0x1c));
+  }
+  return iStack_4;
+}
+
+
+
+--- requested 0x10756630 ---
+Function: FUN_10756630 entry=10756630 body=[[10756630, 10756698]]
+References to entry (max 30):
+10718b67 UNCONDITIONAL_CALL
+10766507 UNCONDITIONAL_CALL
+1076e491 UNCONDITIONAL_CALL
+
+int __thiscall FUN_10756630(int param_1,int *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  char cVar4;
+  undefined4 *puVar5;
+  
+  piVar3 = param_2;
+  FUN_107565c0(param_2);
+  puVar5 = *(undefined4 **)(param_1 + 8);
+  param_2 = (int *)0x0;
+  if (puVar5 != *(undefined4 **)(param_1 + 0xc)) {
+    do {
+      uVar1 = *puVar5;
+      cVar4 = FUN_107582c0();
+      if (cVar4 != '\0') {
+        puVar2 = (undefined4 *)piVar3[1];
+        if (puVar2 == (undefined4 *)piVar3[2]) {
+          return (int)puVar2 - *piVar3 >> 2;
+        }
+        if ((puVar2 < (undefined4 *)piVar3[2]) &&
+           (piVar3[1] = (int)(puVar2 + 1), puVar2 != (undefined4 *)0x0)) {
+          *puVar2 = uVar1;
+        }
+        param_2 = (int *)((int)param_2 + 1);
+      }
+      puVar5 = puVar5 + 1;
+    } while (puVar5 != *(undefined4 **)(param_1 + 0xc));
+  }
+  return (int)param_2;
+}
+
+
+
+--- requested 0x107582c0 ---
+Function: FUN_107582c0 entry=107582c0 body=[[107582c0, 107582c6]]
+References to entry (max 30):
+10756654 UNCONDITIONAL_CALL
+107565e4 UNCONDITIONAL_CALL
+10756775 UNCONDITIONAL_CALL
+
+undefined1 __fastcall FUN_107582c0(int param_1)
+
+{
+  return *(undefined1 *)(param_1 + 0x158);
+}
+
+
