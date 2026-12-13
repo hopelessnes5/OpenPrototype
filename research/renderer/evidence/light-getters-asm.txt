@@ -1,0 +1,47 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+
+Raw bytes read read-only from F:\Prototype\prototypeenginef.dll on 13 December 2026.
+Addresses are image bases; the observed file offset for these RVAs equals the
+RVA itself. This file closes the instruction gap for the three Light getters
+that were previously known only from decompiled pseudocode.
+
+--- 10758340 (GetPosition) ---
+10758340  8D 81 D8 00 00 00  LEA EAX,dword ptr [ECX+0xD8]
+10758346  C3                 RET
+
+--- 107584D0 (GetDecay) ---
+107584D0  8D 81 08 01 00 00  LEA EAX,dword ptr [ECX+0x108]
+107584D6  C3                 RET
+
+--- 107582A0 (GetUserData) ---
+107582A0  8B 81 10 02 00 00  MOV EAX,dword ptr [ECX+0x210]
+107582A6  C3                 RET
+
+--- 10758B10 (decay kind) ---
+10758B10  8B 01              MOV EAX,dword ptr [ECX]
+10758B12  C3                 RET
+
+--- 10758B50 (GetRange) ---
+10758B50  51                 PUSH ECX
+10758B51  83 39 00           CMP dword ptr [ECX],0x0
+10758B54  75 12              JNZ 0x10758B68
+10758B56  F3 0F 10 05 34 90 1B 11  MOVSS XMM0,dword ptr [0x111B9034]
+10758B5E  D9 04 24           FLD dword ptr [ESP]
+10758B61  D9 04 24           FLD dword ptr [ESP]
+10758B64  59                 POP ECX
+10758B65  C3                 RET
+10758B68  F3 0F 10 41 08     MOVSS XMM0,dword ptr [ECX+0x8]
+(remaining bytes at 0x10758B6C were not needed for this conclusion)
+
+--- static float values in the same image ---
+111B9034  00 40 1C 46  = 0x461C4000 = 10000.0  (default range for GetRange)
+10DEA5C8  00 00 40 41  = 0x41400000 = 12.0     (size factor in visibility worker)
+10D94664  00 00 00 80  = 0x80000000 = -0.0     (plane comparison offset)
+10E5BC50  95 BF D6 33  = 0x33D6BF95 = 1.0000000116860974e-7 (initial position w)
+10D946E0  00 00 80 3F  = 0x3F800000 = 1.0      (colour alpha / default intensity scale)
+
+Limits: these bytes establish offsets and static values only. They do not
+prove runtime values, which the game may change after loading, and they do not
+establish the semantic names of the fields or globals.
