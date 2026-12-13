@@ -148,7 +148,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все девять тестов каталога запускаются сценарием
+все десять тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -269,6 +269,37 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 `kind==0` означает не «нет диапазона», а возврат значения по умолчанию 10000.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Покадровый драйвер света `0x1076E5C0`
+
+Свежие [псевдокод](../research/renderer/evidence/light_frame_driver.txt) и
+[инструкции](../research/renderer/evidence/light_frame_driver_asm.txt)
+показывают порядок шагов: `0x10717920` возвращает глобальный `LightSelection`,
+затем вызывается уже смоделированный `Fill` (`0x10718B30`), после чего
+`0x107545E0` проверяет флаг с явно переданным нулевым аргументом; при
+установленном флаге вызывается `0x1076E5A0`, и в конце `0x10754690` обходит
+связный список контекста. Инструкции подтверждают смещения: `+0x08` с
+fallback `+0x04` и аргумент `+0x0C` в `0x1076E5A0`, а также голову списка
+`+0x18` и следующий указатель `+0x1C` в `0x10754690`. Поскольку аргумент
+`0x107545E0` равен нулю, проверка сводится к биту 0 слова `+0x20`.
+
+[Модель](../research/renderer/light_frame_driver.cpp) описывает порядок и
+ветвление через injectable-сервисы; [тест](../research/renderer/tests/light_frame_driver_test.cpp)
+проверяет порядок вызовов, включение и пропуск подготовки, выбор `+8`/`+4`
+и обход списка. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+```
 
 ## Worker видимости `0x107283A0`
 

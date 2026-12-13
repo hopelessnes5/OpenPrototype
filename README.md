@@ -14,7 +14,8 @@ Prototype (2009) и читаемых C++ моделей на основании 
   [модель камеры/view](research/renderer/camera_view.cpp) и
   [модель worker'а видимости](research/renderer/visibility_frustum.cpp) и
   [модель CollectLights](research/renderer/collect_lights.cpp) и
-  [модель конуса прожектора](research/renderer/spot_cone.cpp).
+  [модель конуса прожектора](research/renderer/spot_cone.cpp) и
+  [покадровый драйвер света](research/renderer/light_frame_driver.cpp).
 - [Другие проекты](docs/RELATED_PROJECTS.ru.md): найденные реконструкции и порты.
 - [Материалы Ghidra](analysis/ghidra/README.ru.md) и
   [журнал REA](analysis/rea/README.ru.md) находятся локально в `analysis/`.
