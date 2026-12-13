@@ -1,0 +1,127 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x1076e5c0 ---
+Function: FUN_1076e5c0 entry=1076e5c0 body=[[1076e5c0, 1076e5f6]]
+References to entry (max 30):
+10e5f89c DATA
+
+void FUN_1076e5c0(undefined4 param_1)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  
+  uVar2 = param_1;
+  FUN_10717920(param_1);
+  FUN_10718b30(uVar2);
+  cVar1 = FUN_107545e0(0);
+  if (cVar1 != '\0') {
+    FUN_1076e5a0(param_1);
+  }
+  FUN_10754690(param_1);
+  return;
+}
+
+
+
+--- requested 0x1076e5a0 ---
+Function: FUN_1076e5a0 entry=1076e5a0 body=[[1076e5a0, 1076e5ba]]
+References to entry (max 30):
+1076e5e5 UNCONDITIONAL_CALL
+
+void FUN_1076e5a0(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_1 + 8);
+  if (iVar1 == 0) {
+    iVar1 = *(int *)(param_1 + 4);
+  }
+  FUN_1076e440(*(undefined4 *)(param_1 + 0xc),iVar1);
+  return;
+}
+
+
+
+--- requested 0x10754690 ---
+Function: FUN_10754690 entry=10754690 body=[[10754690, 107546b3]]
+References to entry (max 30):
+10754ad0 UNCONDITIONAL_JUMP
+1076e5ed UNCONDITIONAL_CALL
+
+void __thiscall FUN_10754690(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  for (iVar1 = *(int *)(param_1 + 0x18); iVar1 != 0; iVar1 = *(int *)(iVar1 + 0x1c)) {
+    FUN_10754590(param_2);
+  }
+  return;
+}
+
+
+
+--- requested 0x10717920 ---
+Function: FUN_10717920 entry=10717920 body=[[10717920, 10717925]]
+References to entry (max 30):
+102e070a UNCONDITIONAL_CALL
+1071818a UNCONDITIONAL_CALL
+10764e87 UNCONDITIONAL_CALL
+1076cd9c UNCONDITIONAL_CALL
+1076cdb3 UNCONDITIONAL_CALL
+1076d1c3 UNCONDITIONAL_CALL
+1076d1d4 UNCONDITIONAL_CALL
+1076d2d8 UNCONDITIONAL_CALL
+1076d2e9 UNCONDITIONAL_CALL
+1076b030 UNCONDITIONAL_CALL
+1076b09a UNCONDITIONAL_CALL
+1076b0ab UNCONDITIONAL_CALL
+1076bd15 UNCONDITIONAL_CALL
+1076bd35 UNCONDITIONAL_CALL
+10767513 UNCONDITIONAL_CALL
+10768348 UNCONDITIONAL_CALL
+1076e44a UNCONDITIONAL_CALL
+1076f1b4 UNCONDITIONAL_CALL
+107715e4 UNCONDITIONAL_CALL
+1076cfb6 UNCONDITIONAL_CALL
+1076e5c9 UNCONDITIONAL_CALL
+
+undefined4 FUN_10717920(void)
+
+{
+  return DAT_112817d8;
+}
+
+
+
+--- requested 0x107545e0 ---
+Function: FUN_107545e0 entry=107545e0 body=[[107545e0, 10754616]]
+References to entry (max 30):
+10761128 UNCONDITIONAL_CALL
+107545f8 UNCONDITIONAL_CALL
+10761b2f UNCONDITIONAL_CALL
+108bd09f UNCONDITIONAL_CALL
+107af225 UNCONDITIONAL_CALL
+1076e5d9 UNCONDITIONAL_CALL
+
+uint __thiscall FUN_107545e0(int param_1,char param_2)
+
+{
+  char cVar1;
+  
+  if ((param_2 == '\0') || (*(int *)(param_1 + 0x14) == 0)) {
+    return *(uint *)(param_1 + 0x20) & 1;
+  }
+  if ((*(byte *)(param_1 + 0x20) & 1) != 0) {
+    cVar1 = FUN_107545e0(1);
+    if (cVar1 != '\0') {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+
