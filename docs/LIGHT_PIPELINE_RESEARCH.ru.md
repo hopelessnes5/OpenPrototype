@@ -150,7 +150,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все десять тестов каталога запускаются сценарием
+все одиннадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -274,6 +274,41 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Батчевая отправка источников pddi `0x10766470`
+
+Свежие [псевдокод](../research/renderer/evidence/pddi_light_batch.txt) и
+[инструкции](../research/renderer/evidence/pddi_light_batch_asm.txt) показывают,
+что функция собирает кандидатов через `0x10756630`, отбирает не более 64
+прожекторов (инструкция `CMP ECX,0x100`), отсекает источники, для которых
+`(radius + eye_radius)^2 < distance^2` или тип `+0x18C` не равен 4, и
+отправляет их группами не более трёх: перед каждой группой очищаются три
+константных слота, затем вызывается `0x1076B040` с индексом слота, начинающимся
+заново с нуля, и выбирается один из двух vtable-путей отрисовки. Инструкции
+опровергли внешнюю гипотезу, что этот диапазон является экземпляром
+`std::sort`: вызова сортировки внутри функции нет. Смещения контекста
+`+0x90/+0x94/+0x98/+0xA0/+0xCC` подтверждены инструкциями, но их имена остаются
+гипотезой.
+
+[Модель](../research/renderer/pddi_light_batch.cpp) воспроизводит отбор,
+ёмкость 64, группы по три и оба пути отрисовки через injectable-сервисы;
+[тест](../research/renderer/tests/pddi_light_batch_test.cpp) проверяет сброс
+флагов, фильтр по радиусу и типу, нумерацию слотов, частичную группу и
+переключение пути. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+```
 
 ## Покадровый драйвер света `0x1076E5C0`
 
