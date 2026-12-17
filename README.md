@@ -24,7 +24,8 @@ Prototype (2009) и читаемых C++ моделей на основании 
   [назначение user data](research/renderer/userdata_assignment.cpp) и
   [загрузку констант pddi](research/renderer/pddi_light_upload.cpp) и
   [шейдерные константы](research/renderer/shader_light_constants.cpp) и
-  [spot-ветку шейдерного пути](research/renderer/shader_spot_tail.cpp).
+  [spot-ветку шейдерного пути](research/renderer/shader_spot_tail.cpp) и
+  [матричные хелперы](research/renderer/shader_matrix_build.cpp).
 - [Другие проекты](docs/RELATED_PROJECTS.ru.md): найденные реконструкции и порты.
 - [Материалы Ghidra](analysis/ghidra/README.ru.md) и
   [журнал REA](analysis/rea/README.ru.md) находятся локально в `analysis/`.

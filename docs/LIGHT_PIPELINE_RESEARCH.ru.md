@@ -151,7 +151,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все девятнадцать тестов каталога запускаются сценарием
+все двадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -275,6 +275,46 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Матричные хелперы шейдерного хвоста
+
+Выгружены [псевдокод](../research/renderer/evidence/shader_matrix_build.txt) и
+[инструкции](../research/renderer/evidence/shader_matrix_build_asm.txt) и
+[продолжение](../research/renderer/evidence/shader_matrix_build_asm2.txt)
+трёх helpers: `0x107CF1D0` пишет Vec3 по `+0x30/+0x34/+0x38`, `0x107CF1F0`
+инициализирует 4x4-матрицу тремя значениями в индексах 0/5/10 и обнуляет
+индексы 1/2/4/6/8/9, `0x107CEC80` строит поворот через x87 `FSINCOS`, а
+`0x107CF240` — диагональный вариант. Инструкции подтвердили все адреса записи;
+соответствие sin/cos конкретным слотам взято из псевдокода и помечено как
+гипотеза из-за порядка x87-стека.
+
+[Модель](../research/renderer/shader_matrix_build.cpp) и
+[тест](../research/renderer/tests/shader_matrix_build_test.cpp) проверяют
+запись вектора, все индексы матриц и отсутствие записи в индексы 3/7/11.
+Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+userdata_assignment_test: PASS
+pddi_light_upload_test: PASS
+shader_light_constants_test: PASS
+shader_spot_tail_test: PASS
+shader_matrix_build_test: PASS
+```
 
 ## Spot-ветка `0x107A7400`
 
