@@ -151,7 +151,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все семнадцать тестов каталога запускаются сценарием
+все восемнадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -275,6 +275,45 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Шейдерные константы источника `0x107A7400` (первая часть)
+
+Выгружены [псевдокод](../research/renderer/evidence/shader_constant_upload.txt)
+и [инструкции](../research/renderer/evidence/shader_constant_upload_asm.txt)
+шейдерного пути. Conversion ограничен первой когерентной частью: геттер
+`0x10758760` (`+0x128`) делит цвет между двумя константами, затем пишутся
+положение, направление, обратные значения затухания от `0x10758520` и
+однокодовые флаги типа по `+0x18C`. Инструкции подтвердили геттер, пару
+индексов `0x11280FEC/0x11281094`, бит `0x10` в `+0x14C` и запись
+`{0,0,0,1}` при неположительном коэффициенте. Хвост функции со spot-конусом
+в модель не входит и представлен сервисным вызовом; индексы остальных
+констант также передаются параметрами.
+
+[Модель](../research/renderer/shader_light_constants.cpp) и
+[тест](../research/renderer/tests/shader_light_constants_test.cpp) проверяют
+разделение цвета, нулевую ветку, положение/направление, обратные значения и
+флаги типов. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+userdata_assignment_test: PASS
+pddi_light_upload_test: PASS
+shader_light_constants_test: PASS
+```
 
 ## Загрузка констант pddi `0x1076B040`
 

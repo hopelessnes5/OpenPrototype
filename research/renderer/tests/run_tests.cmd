@@ -7,7 +7,7 @@ set "TESTS_DIR=%~dp0"
 set "OUT_DIR=%TESTS_DIR%..\..\analysis\ghidra\temp"
 if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
 
-for %%T in (light_collection light_fields light_selection light_sort_equivalence vertex_lights camera_view visibility_frustum collect_lights spot_cone light_frame_driver pddi_light_batch light_animation light_loader light_blend_controller inventory_texture userdata_assignment pddi_light_upload) do (
+for %%T in (light_collection light_fields light_selection light_sort_equivalence vertex_lights camera_view visibility_frustum collect_lights spot_cone light_frame_driver pddi_light_batch light_animation light_loader light_blend_controller inventory_texture userdata_assignment pddi_light_upload shader_light_constants) do (
     cl /nologo /EHsc /W3 /Fe:"%OUT_DIR%\%%T_test.exe" "%TESTS_DIR%%%T_test.cpp" >nul || exit /b 1
     "%OUT_DIR%\%%T_test.exe" || exit /b 1
     echo %%T_test: PASS
