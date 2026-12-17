@@ -19,7 +19,8 @@ Prototype (2009) и читаемых C++ моделей на основании 
   [батчевую отправку pddi](research/renderer/pddi_light_batch.cpp) и
   [анимацию свойств света](research/renderer/light_animation.cpp) и
   [dispatch-цикл загрузчика](research/renderer/light_loader.cpp) и
-  [смешивающий контроллер](research/renderer/light_blend_controller.cpp).
+  [смешивающий контроллер](research/renderer/light_blend_controller.cpp) и
+  [inventory/загрузку текстур](research/renderer/inventory_texture.cpp).
 - [Другие проекты](docs/RELATED_PROJECTS.ru.md): найденные реконструкции и порты.
 - [Материалы Ghidra](analysis/ghidra/README.ru.md) и
   [журнал REA](analysis/rea/README.ru.md) находятся локально в `analysis/`.

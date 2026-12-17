@@ -150,7 +150,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все четырнадцать тестов каталога запускаются сценарием
+все пятнадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -274,6 +274,44 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Inventory и загрузка текстур `0x10B9ACD0`
+
+Для оставшейся части загрузчика выгружены
+[псевдокод](../research/renderer/evidence/inventory_helpers.txt) и
+[инструкции](../research/renderer/evidence/inventory_helpers_asm.txt)
+хелперов `0x1060B260`, `0x1060B8A0`, `0x1060B8E0`, `0x1060BAE0`,
+`0x1060BA90` и `0x1072D520`. Инструкции уточнили расхождение с псевдокодом:
+`advance` и `read_tag` используют счётчик `+0x280`, а `end_property` —
+отдельный счётчик `+0x284`; у `read_tag` есть второй путь возврата, читающий
+`+0x84` и вычитающий `0xC`. Кадр inventory занимает `0x10` байт. Байт `+0x12`
+выбирает между обычным и упакованным чтением. Загрузка текстуры по тегам
+`0x1300E/0x1300C/0x13011` состоит из чтения строки, добавления нуля,
+интернирования через `0x1005D5E0` и приведения через слот `+0x14` vtable.
+
+[Модель](../research/renderer/inventory_texture.cpp) описывает эти вызовы;
+внутренние подробности потока и vtable остаются за injectable-сервисами.
+[Тест](../research/renderer/tests/inventory_texture_test.cpp) проверяет
+переключатель чтения, `has_next`, `advance`, оба пути `read_tag`, `end` и
+загрузку текстуры. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+```
 
 ## Смешивающий контроллер `0x107B3320`
 
