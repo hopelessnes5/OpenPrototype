@@ -151,7 +151,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все шестнадцать тестов каталога запускаются сценарием
+все семнадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -275,6 +275,45 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Загрузка констант pddi `0x1076B040`
+
+Выгружены [псевдокод](../research/renderer/evidence/pddi_light_upload.txt) и
+[инструкции](../research/renderer/evidence/pddi_light_upload_asm.txt) функции,
+которую вызывает батчевая отправка `0x10766470`. Инструкции подтверждают
+четыре массива константных слотов по адресам `0x111376AC`, `0x11137694`,
+`0x1113767C` и `0x111376C4` с индексацией по номеру слота, установку бита
+`0x10` в слове `+0x14C` перед каждой записью и произведения цвета на альфу и
+масштаб. Коэффициенты конуса приходят из уже смоделированного `0x10758D10`.
+При `decay.kind != 0` пара значений диапазона берётся из этих коэффициентов,
+иначе остаются значения по умолчанию; при выключенном источнике shadow-путь
+пропускается.
+
+[Модель](../research/renderer/pddi_light_upload.cpp) воспроизводит четыре
+записи и ветвления через injectable-сервисы;
+[тест](../research/renderer/tests/pddi_light_upload_test.cpp) проверяет цвет,
+направление, положение, диапазон и shadow-ветку. Текущий вывод
+`research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+userdata_assignment_test: PASS
+pddi_light_upload_test: PASS
+```
 
 ## Назначение user data `0x10758BE0`
 
