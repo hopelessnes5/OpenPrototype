@@ -151,7 +151,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все восемнадцать тестов каталога запускаются сценарием
+все девятнадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -275,6 +275,47 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Spot-ветка `0x107A7400`
+
+Для хвоста шейдерной функции выгружены
+[инструкции](../research/renderer/evidence/shader_spot_tail_asm2.txt); по
+[псевдокоду](../research/renderer/evidence/shader_constant_upload.txt) восстановлены
+коэффициенты конуса: `angle = angle_120 * scale`, `cos(angle)`, вторая сумма
+углов с глобальным смещением, `A = coefficient / (cos2 - cos(angle))`,
+`B = 1 - A*cos(angle)` и пары `sin/cos`. Инструкции подтвердили проверку
+типа `0x18C == 4`, константу флагов `0x11280A44`, `sin/cos` и вызовы
+`0x10758380`, `0x10758CD0`, `0x10758CF0`. Для не-spot источников обе группы
+констант и shadow-состояние очищаются. Построение матриц (`0x107CF1D0` и др.)
+в conversion не входит и вынесено в сервисный вызов; численные значения
+глобалов передаются параметрами.
+
+[Модель](../research/renderer/shader_spot_tail.cpp) и
+[тест](../research/renderer/tests/shader_spot_tail_test.cpp) проверяют формулы
+конуса, запись углов, shadow-слово и clearing. Текущий вывод
+`research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+userdata_assignment_test: PASS
+pddi_light_upload_test: PASS
+shader_light_constants_test: PASS
+shader_spot_tail_test: PASS
+```
 
 ## Шейдерные константы источника `0x107A7400` (первая часть)
 
