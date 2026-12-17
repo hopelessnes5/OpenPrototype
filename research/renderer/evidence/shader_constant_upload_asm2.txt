@@ -1,0 +1,5 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 107a7550 .. 107a7700 ---
+No decoded instruction at start.
