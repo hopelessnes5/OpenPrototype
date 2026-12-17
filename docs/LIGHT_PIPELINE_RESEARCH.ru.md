@@ -86,8 +86,9 @@
   контракт не доказан.
 
 [Локальная C++ модель методов](../research/renderer/light_fields.cpp) и её
-тест описывают перечисленные setters, кроме `0x10758BE0`, который в модели
-не представлен; утверждение о полном восстановлении класса не делается.
+тест описывают перечисленные setters; `0x10758BE0` вынесен в отдельную
+[модель назначения user data](../research/renderer/userdata_assignment.cpp).
+Утверждение о полном восстановлении класса не делается.
 Допущения о `uid` при чтении восьми байт с `+0x08` и множителе по
 `userData+0x0C` не следуют из рассмотренных методов. Нужна проверка
 потребителей этих значений до изменения плагина.
@@ -150,7 +151,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все пятнадцать тестов каталога запускаются сценарием
+все шестнадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -274,6 +275,40 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Назначение user data `0x10758BE0`
+
+Свежие [псевдокод](../research/renderer/evidence/userdata_assignment.txt) и
+[инструкции](../research/renderer/evidence/userdata_assignment_asm.txt)
+показывают простой контракт управления ссылками: новый объект получает вызов
+через vtable `+0` с `ECX = new`, старый — через `+4` с `ECX = old`, после чего
+указатель сохраняется. Нулевые объекты пропускают вызов. Рядом расположенные
+`0x10758C10`/`0x10758C30` делают Release и обнуляют слот. Для Lights слот —
+`+0x210`, как установлено геттером `0x107582A0`.
+
+[Модель](../research/renderer/userdata_assignment.cpp) и
+[тест](../research/renderer/tests/userdata_assignment_test.cpp) проверяют
+порядок AddRef/Release, замену тем же объектом, присваивание нуля и очистку.
+Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+light_blend_controller_test: PASS
+inventory_texture_test: PASS
+userdata_assignment_test: PASS
+```
 
 ## Inventory и загрузка текстур `0x10B9ACD0`
 
