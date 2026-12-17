@@ -1,0 +1,32 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 107cec80 .. 107cecf7 ---
+107cec80  SUB ESP,0x10
+107cec83  LEA EAX,[ESP]
+107cec86  LEA EDX,[ESP + 0x4]
+107cec8a  MOV dword ptr [ESP + 0xc],EAX
+107cec8e  MOV dword ptr [ESP + 0x8],EDX
+107cec92  FLD float ptr [ESP + 0x14]
+107cec96  FSINCOS
+107cec98  MOV EDX,dword ptr [ESP + 0xc]
+107cec9c  FSTP float ptr [EDX]
+107cec9e  MOV EDX,dword ptr [ESP + 0x8]
+107ceca2  FSTP float ptr [EDX]
+107ceca4  XORPS XMM0,XMM0
+107ceca7  MOVSS XMM2,dword ptr [ESP + 0x4]
+107cecad  MOVSS XMM1,dword ptr [ESP]
+107cecb2  MOVSS XMM3,dword ptr [0x10d94664]
+107cecba  MOVSS dword ptr [ECX + 0x8],XMM0
+107cecbf  MOVSS dword ptr [ECX + 0x18],XMM0
+107cecc4  MOVSS dword ptr [ECX + 0x20],XMM0
+107cecc9  MOVSS dword ptr [ECX + 0x24],XMM0
+107cecce  MOVSS XMM0,dword ptr [0x10d946e0]
+107cecd6  SUBSS XMM3,XMM2
+107cecda  MOVSS dword ptr [ECX],XMM1
+107cecde  MOVSS dword ptr [ECX + 0x4],XMM2
+107cece3  MOVSS dword ptr [ECX + 0x10],XMM3
+107cece8  MOVSS dword ptr [ECX + 0x14],XMM1
+107ceced  MOVSS dword ptr [ECX + 0x28],XMM0
+107cecf2  ADD ESP,0x10
+107cecf5  RET 0x4

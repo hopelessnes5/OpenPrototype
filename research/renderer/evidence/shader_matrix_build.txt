@@ -1,0 +1,127 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x107cf1d0 ---
+Function: FUN_107cf1d0 entry=107cf1d0 body=[[107cf1d0, 107cf1e7]]
+References to entry (max 30):
+1006ab9d UNCONDITIONAL_CALL
+1006e948 UNCONDITIONAL_CALL
+1094e2c3 UNCONDITIONAL_CALL
+1094e3a3 UNCONDITIONAL_CALL
+100db31f UNCONDITIONAL_CALL
+100dc099 UNCONDITIONAL_CALL
+100dc372 UNCONDITIONAL_CALL
+100f39c6 UNCONDITIONAL_CALL
+1094e130 UNCONDITIONAL_CALL
+1094e1ee UNCONDITIONAL_CALL
+10115f9a UNCONDITIONAL_CALL
+101ef302 UNCONDITIONAL_CALL
+101ef782 UNCONDITIONAL_CALL
+102592ed UNCONDITIONAL_CALL
+10259762 UNCONDITIONAL_CALL
+1028c99a UNCONDITIONAL_CALL
+102c8c09 UNCONDITIONAL_CALL
+102c8c6c UNCONDITIONAL_CALL
+103bb4c6 UNCONDITIONAL_CALL
+102d362b UNCONDITIONAL_CALL
+102d5dc3 UNCONDITIONAL_CALL
+1081b98c UNCONDITIONAL_CALL
+1084a614 UNCONDITIONAL_CALL
+10325387 UNCONDITIONAL_CALL
+10327da7 UNCONDITIONAL_CALL
+1032a864 UNCONDITIONAL_CALL
+1033a2c7 UNCONDITIONAL_CALL
+103502b5 UNCONDITIONAL_CALL
+1034a16c UNCONDITIONAL_CALL
+10355257 UNCONDITIONAL_CALL
+... truncated
+
+void __thiscall FUN_107cf1d0(int param_1,undefined4 *param_2)
+
+{
+  *(undefined4 *)(param_1 + 0x30) = *param_2;
+  *(undefined4 *)(param_1 + 0x34) = param_2[1];
+  *(undefined4 *)(param_1 + 0x38) = param_2[2];
+  return;
+}
+
+
+
+--- requested 0x107cf1f0 ---
+Function: FUN_107cf1f0 entry=107cf1f0 body=[[107cf1f0, 107cf233]]
+References to entry (max 30):
+102b2d40 UNCONDITIONAL_CALL
+10680e7a UNCONDITIONAL_CALL
+1077a806 UNCONDITIONAL_CALL
+10759ae4 UNCONDITIONAL_CALL
+107aca99 UNCONDITIONAL_CALL
+107dd50a UNCONDITIONAL_CALL
+107a7ad2 UNCONDITIONAL_CALL
+107a3756 UNCONDITIONAL_CALL
+107a2e80 UNCONDITIONAL_CALL
+1076ec5e UNCONDITIONAL_CALL
+10774aae UNCONDITIONAL_CALL
+107ab2ad UNCONDITIONAL_CALL
+107161c8 UNCONDITIONAL_CALL
+1081b6bc UNCONDITIONAL_CALL
+109181d4 UNCONDITIONAL_CALL
+107516f4 UNCONDITIONAL_CALL
+102592a0 UNCONDITIONAL_CALL
+102cc520 UNCONDITIONAL_CALL
+102db14b UNCONDITIONAL_CALL
+10622ffb UNCONDITIONAL_CALL
+108629b9 UNCONDITIONAL_CALL
+102b278c UNCONDITIONAL_CALL
+
+void __thiscall
+FUN_107cf1f0(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  *param_1 = param_2;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[4] = 0;
+  param_1[6] = 0;
+  param_1[8] = 0;
+  param_1[9] = 0;
+  param_1[5] = param_3;
+  param_1[10] = param_4;
+  return;
+}
+
+
+
+--- requested 0x107cec80 ---
+Function: FUN_107cec80 entry=107cec80 body=[[107cec80, 107cecf7]]
+References to entry (max 30):
+107dd85f UNCONDITIONAL_CALL
+107a7bb2 UNCONDITIONAL_CALL
+107c9f2b UNCONDITIONAL_CALL
+1008d72e UNCONDITIONAL_CALL
+1089defb UNCONDITIONAL_CALL
+
+void __thiscall FUN_107cec80(float *param_1,float param_2)
+
+{
+  float10 fVar1;
+  float fVar2;
+  float fVar3;
+  float10 fVar4;
+  
+  fVar2 = DAT_10d94664;
+  fVar1 = (float10)fcos((float10)param_2);
+  fVar4 = (float10)fsin((float10)param_2);
+  param_1[2] = 0.0;
+  param_1[6] = 0.0;
+  param_1[8] = 0.0;
+  param_1[9] = 0.0;
+  fVar3 = DAT_10d946e0;
+  *param_1 = (float)fVar1;
+  param_1[1] = (float)fVar4;
+  param_1[4] = fVar2 - (float)fVar4;
+  param_1[5] = (float)fVar1;
+  param_1[10] = fVar3;
+  return;
+}
+
+

@@ -1,0 +1,39 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 107cf1d0 .. 107cf280 ---
+107cf1d0  MOV EAX,dword ptr [ESP + 0x4]
+107cf1d4  FLD float ptr [EAX]
+107cf1d6  FSTP float ptr [ECX + 0x30]
+107cf1d9  FLD float ptr [EAX + 0x4]
+107cf1dc  FSTP float ptr [ECX + 0x34]
+107cf1df  FLD float ptr [EAX + 0x8]
+107cf1e2  FSTP float ptr [ECX + 0x38]
+107cf1e5  RET 0x4
+107cf1f0  MOVSS XMM0,dword ptr [ESP + 0x4]
+107cf1f6  MOVSS XMM1,dword ptr [ESP + 0x8]
+107cf1fc  MOVSS dword ptr [ECX],XMM0
+107cf200  XORPS XMM0,XMM0
+107cf203  MOVSS dword ptr [ECX + 0x4],XMM0
+107cf208  MOVSS dword ptr [ECX + 0x8],XMM0
+107cf20d  MOVSS dword ptr [ECX + 0x10],XMM0
+107cf212  MOVSS dword ptr [ECX + 0x18],XMM0
+107cf217  MOVSS dword ptr [ECX + 0x20],XMM0
+107cf21c  MOVSS dword ptr [ECX + 0x24],XMM0
+107cf221  MOVSS XMM0,dword ptr [ESP + 0xc]
+107cf227  MOVSS dword ptr [ECX + 0x14],XMM1
+107cf22c  MOVSS dword ptr [ECX + 0x28],XMM0
+107cf231  RET 0xc
+107cf240  XORPS XMM0,XMM0
+107cf243  MOVSS XMM1,dword ptr [ESP + 0x4]
+107cf249  MOVSS dword ptr [ECX],XMM1
+107cf24d  MOVSS dword ptr [ECX + 0x4],XMM0
+107cf252  MOVSS dword ptr [ECX + 0x8],XMM0
+107cf257  MOVSS dword ptr [ECX + 0x10],XMM0
+107cf25c  MOVSS dword ptr [ECX + 0x14],XMM1
+107cf261  MOVSS dword ptr [ECX + 0x18],XMM0
+107cf266  MOVSS dword ptr [ECX + 0x20],XMM0
+107cf26b  MOVSS dword ptr [ECX + 0x24],XMM0
+107cf270  MOVSS dword ptr [ECX + 0x28],XMM1
+107cf275  RET 0x4
+107cf280  MOV EAX,dword ptr [ESP + 0x4]
