@@ -1,0 +1,141 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x1076b040 ---
+Function: FUN_1076b040 entry=1076b040 body=[[1076b040, 1076b391]]
+References to entry (max 30):
+1076bd9b UNCONDITIONAL_CALL
+1076668b UNCONDITIONAL_CALL
+
+void FUN_1076b040(undefined4 param_1,int param_2,undefined4 param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  int *piVar10;
+  int iVar11;
+  char cVar12;
+  undefined4 *puVar13;
+  undefined4 *puVar14;
+  int iVar15;
+  float *pfVar16;
+  undefined4 uVar17;
+  float10 fVar18;
+  float10 fVar19;
+  float fVar20;
+  float fVar21;
+  float fVar22;
+  undefined4 uVar23;
+  undefined4 uVar24;
+  undefined4 uVar25;
+  undefined4 uVar26;
+  
+  puVar13 = (undefined4 *)FUN_10758d10();
+  puVar14 = (undefined4 *)FUN_10758340();
+  uVar17 = *puVar14;
+  iVar15 = FUN_10758340();
+  uVar26 = *(undefined4 *)(iVar15 + 4);
+  iVar15 = FUN_10758340();
+  uVar1 = *(undefined4 *)(iVar15 + 8);
+  uVar2 = *puVar13;
+  uVar25 = param_1;
+  FUN_10717920(param_1,param_3);
+  fVar18 = (float10)FUN_107179d0(uVar25,param_3);
+  fVar9 = (float)fVar18;
+  uVar25 = param_1;
+  FUN_10717920(param_1);
+  fVar18 = (float10)FUN_10717990(uVar25);
+  iVar15 = FUN_10758300();
+  fVar3 = *(float *)(iVar15 + 8);
+  iVar15 = FUN_10758300();
+  fVar4 = *(float *)(iVar15 + 0xc);
+  iVar15 = FUN_10758300();
+  fVar5 = *(float *)(iVar15 + 4);
+  iVar15 = FUN_10758300();
+  fVar6 = *(float *)(iVar15 + 0xc);
+  pfVar16 = (float *)FUN_10758300();
+  fVar7 = *pfVar16;
+  iVar15 = FUN_10758300();
+  fVar8 = *(float *)(iVar15 + 0xc);
+  fVar19 = (float10)FUN_10758760();
+  pfVar16 = (float *)FUN_10758380();
+  fVar20 = DAT_10d94664 - *pfVar16;
+  iVar15 = FUN_10758380();
+  fVar21 = DAT_10d94664 - *(float *)(iVar15 + 4);
+  iVar15 = FUN_10758380();
+  uVar23 = DAT_10dfc384;
+  uVar24 = DAT_10de9f24;
+  fVar22 = DAT_10d94664 - *(float *)(iVar15 + 8);
+  uVar25 = puVar13[1];
+  FUN_107584d0();
+  iVar15 = FUN_10758b10();
+  if (iVar15 != 0) {
+    FUN_107584d0();
+    FUN_10758b20();
+    FUN_107584d0();
+    FUN_10758b50();
+    uVar23 = puVar13[2];
+    uVar24 = puVar13[3];
+  }
+  iVar11 = DAT_1127f354;
+  piVar10 = (int *)(&DAT_111376ac)[param_2];
+  *(uint *)(DAT_1127f354 + 0x14c) = *(uint *)(DAT_1127f354 + 0x14c) | 0x10;
+  iVar15 = *piVar10;
+  iVar11 = *(int *)(*(int *)(iVar11 + 0x3c) + 8);
+  *(float *)(iVar11 + iVar15 * 4) = fVar8 * fVar7 * fVar9;
+  *(float *)(iVar11 + 4 + iVar15 * 4) = fVar6 * fVar5 * fVar9;
+  *(float *)(iVar11 + 8 + iVar15 * 4) = fVar4 * fVar3 * fVar9;
+  *(float *)(iVar11 + 0xc + iVar15 * 4) = (float)fVar19;
+  iVar11 = DAT_1127f354;
+  piVar10 = (int *)(&DAT_11137694)[param_2];
+  *(uint *)(DAT_1127f354 + 0x14c) = *(uint *)(DAT_1127f354 + 0x14c) | 0x10;
+  iVar15 = *piVar10;
+  iVar11 = *(int *)(*(int *)(iVar11 + 0x3c) + 8);
+  *(float *)(iVar11 + iVar15 * 4) = fVar20;
+  *(float *)(iVar11 + 4 + iVar15 * 4) = fVar21;
+  *(float *)(iVar11 + 8 + iVar15 * 4) = fVar22;
+  *(undefined4 *)(iVar11 + 0xc + iVar15 * 4) = uVar25;
+  iVar15 = DAT_1127f354;
+  piVar10 = (int *)(&DAT_1113767c)[param_2];
+  *(uint *)(DAT_1127f354 + 0x14c) = *(uint *)(DAT_1127f354 + 0x14c) | 0x10;
+  iVar11 = *piVar10;
+  iVar15 = *(int *)(*(int *)(iVar15 + 0x3c) + 8);
+  *(undefined4 *)(iVar15 + iVar11 * 4) = uVar17;
+  iVar15 = iVar15 + iVar11 * 4;
+  *(undefined4 *)(iVar15 + 4) = uVar26;
+  *(undefined4 *)(iVar15 + 8) = uVar1;
+  *(undefined4 *)(iVar15 + 0xc) = uVar2;
+  iVar15 = DAT_1127f354;
+  piVar10 = (int *)(&DAT_111376c4)[param_2];
+  *(uint *)(DAT_1127f354 + 0x14c) = *(uint *)(DAT_1127f354 + 0x14c) | 0x10;
+  puVar13 = (undefined4 *)(*(int *)(*(int *)(iVar15 + 0x3c) + 8) + *piVar10 * 4);
+  *puVar13 = uVar23;
+  puVar13[2] = 0;
+  puVar13[1] = uVar24;
+  puVar13[3] = (float)fVar18;
+  cVar12 = FUN_10758560();
+  if (cVar12 == '\0') {
+    uVar26 = 0;
+    uVar17 = 0;
+    param_1 = 0;
+  }
+  else {
+    uVar17 = param_1;
+    FUN_10754810(param_1);
+    FUN_107a7400(uVar17);
+    uVar26 = 0;
+    uVar17 = FUN_1076b020(0);
+  }
+  FUN_10754810(param_1,uVar17,uVar26);
+  FUN_107a8e20(param_1,uVar17,uVar26);
+  return;
+}
+
+
