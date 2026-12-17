@@ -17,7 +17,8 @@ Prototype (2009) и читаемых C++ моделей на основании 
   [модель конуса прожектора](research/renderer/spot_cone.cpp) и
   [покадровый драйвер света](research/renderer/light_frame_driver.cpp) и
   [батчевую отправку pddi](research/renderer/pddi_light_batch.cpp) и
-  [анимацию свойств света](research/renderer/light_animation.cpp).
+  [анимацию свойств света](research/renderer/light_animation.cpp) и
+  [dispatch-цикл загрузчика](research/renderer/light_loader.cpp).
 - [Другие проекты](docs/RELATED_PROJECTS.ru.md): найденные реконструкции и порты.
 - [Материалы Ghidra](analysis/ghidra/README.ru.md) и
   [журнал REA](analysis/rea/README.ru.md) находятся локально в `analysis/`.

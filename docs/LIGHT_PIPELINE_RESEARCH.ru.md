@@ -150,7 +150,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все двенадцать тестов каталога запускаются сценарием
+все тринадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -274,6 +274,38 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Загрузчик свойств света `0x10B9ACD0` (dispatch-цикл)
+
+Свежие [псевдокод](../research/renderer/evidence/light_loader.txt) и
+[инструкции](../research/renderer/evidence/light_loader_asm.txt) подтверждают,
+что таблица переходов обрабатывает теги `0x13001..0x13012`
+(`tag - 0x13001 <= 0x11`), а внутри свойств `0x13003`, `0x13004` и `0x13006`
+есть вложенные циклы с тегами `0x1300E/0x1300F`, `0x13013` и `0x1300C/0x1300D`.
+Вызовы setters подтверждены инструкциями. Это ПЕРВЫЙ conversion: написана
+[модель](../research/renderer/light_loader.cpp) только dispatch-цикла и
+предшествующих трёх полей; работа с inventory и текстурами остаётся за
+внедряемыми сервисами и не реконструирована.
+
+[Тест](../research/renderer/tests/light_loader_test.cpp) проверяет распаковку
+упакованного цвета, все основные теги, вложенные циклы, default-ветку и
+порядок чтения значений. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+light_loader_test: PASS
+```
 
 ## Анимация свойств света `0x107B2FD0`
 
