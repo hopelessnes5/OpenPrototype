@@ -150,7 +150,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 [light_sort_equivalence_test.cpp](../research/renderer/tests/light_sort_equivalence_test.cpp)
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
-все одиннадцать тестов каталога запускаются сценарием
+все двенадцать тестов каталога запускаются сценарием
 [tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
@@ -274,6 +274,40 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 из `DAT_111B9034`.
 [Тест](../research/renderer/tests/spot_cone_test.cpp) проверяет формулы и
 сброс грязного бита.
+
+## Анимация свойств света `0x107B2FD0`
+
+Свежие [псевдокод](../research/renderer/evidence/light_animation.txt) и
+[инструкции](../research/renderer/evidence/light_animation_asm.txt) показывают,
+что контроллер проверяет свет по `+0x114` и для каждой из шести пар меток
+независимо обновляет свойство: packed-цвет (байты `>>16`, `>>8`, `&0xFF`,
+`>>24`, масштаб `DAT_10D98924`), положение, направление, три слова `+0x194`,
+два угла (`0x107583C0`, `0x10758410`) и байт включения (`0x107582B0`).
+Большой скачок между текущим и следующим положением откатывает время к
+`floor(time)`. Инструкции подтвердили смещения, пары меток и аргументы
+setters; имена самих меток остаются внешней гипотезой, поэтому в модели
+использованы их raw-значения.
+
+[Модель](../research/renderer/light_animation.cpp) и
+[тест](../research/renderer/tests/light_animation_test.cpp) проверяют
+избирательность dispatch, распаковку цвета, откат времени при телепорте и
+отсутствие обновлений при нулевом свете. Текущий вывод
+`research/renderer/tests/run_tests.cmd`:
+
+```text
+light_collection_test: PASS
+light_fields_test: PASS
+light_selection_test: PASS
+light_sort_equivalence_test: PASS
+vertex_lights_test: PASS
+camera_view_test: PASS
+visibility_frustum_test: PASS
+collect_lights_test: PASS
+spot_cone_test: PASS
+light_frame_driver_test: PASS
+pddi_light_batch_test: PASS
+light_animation_test: PASS
+```
 
 ## Батчевая отправка источников pddi `0x10766470`
 
