@@ -1,5 +1,8 @@
 # Local Ghidra/REA databases, imported binaries, caches and generated results.
 /analysis/
+.engram/
+.graphify/
+graphify-out/
 /target/
 /build/
 *.exe
