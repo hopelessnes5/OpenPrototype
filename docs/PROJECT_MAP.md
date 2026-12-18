@@ -84,6 +84,22 @@ PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
 - `light-getters-asm.txt` — сырые байты геттеров и статических float, прочитаны из DLL read-only.
 - Полные Ghidra-базы лежат локально в `analysis/ghidra/` и в репозиторий не входят.
 
+## Инструменты: REA 7.2.0
+
+- Установлен из `F:\rea-rea-agents-7.2.0.zip` в `F:\Tools\rea-rea-agents-7.2.0`
+  (`npm ci` + `build:cached`, Node 24), зарегистрирован в OpenCode
+  (`opencode.json` → `scripts\rea.mjs`), `rea doctor`: opencode aligned,
+  Ghidra 12.2 healthy. Старый 7.1.0 оставлен для отката, живой MCP — 7.2.0.
+- Инструкции REA, которые применяем: по псевдокоду без отладочной информации
+  фиксировать layout типами (`define_native_data_types`) и прототипом, а
+  имена полей считать гипотезой (`signature_source: user_defined`) и сверять
+  каждое смещение с инструкциями. На Windows P0 мутации базы не допускаются,
+  а существующий Ghidra-проект REA на Windows не открывает — поэтому
+  REA-анализ идёт ephemeral-импортом с поднятым `ghidra.startup_timeout_ms`;
+  готовые evidence лежат в `research/renderer/evidence/`.
+- REA уже использовался раньше: `analysis/rea/prototypeenginef-rea-evidence.json`
+  (инвентарь: импорты/строки/процедуры, без фунционных досье).
+
 ## Границы
 
 - Модель + тест ≠ хук в игре и ≠ подтверждённый runtime-результат.

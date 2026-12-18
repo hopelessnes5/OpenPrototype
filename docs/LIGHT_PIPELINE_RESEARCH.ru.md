@@ -63,6 +63,37 @@
 Поиск покрывает только уже распознанные инструкции указанного диапазона и не
 доказывает отсутствие других записей в бинарнике.
 
+## Конструктор `0x1075AFB0` (REA 7.2.0)
+
+По свежему REA-бандлу `ev_eb3bde2af4ac2dc8ccc582f6d2910668a64999b18adbc6550c4ca98910a90a20`
+(`analyze_function`, `0x1075afb0`, `prototypeenginef.dll` D331) собрана читаемая
+модель инициализации полей конструктора:
+[light_ctor.cpp](../research/renderer/light_ctor.cpp). Извлечённые псевдокод/вызовы REA:
+[evidence/light_ctor_rea.txt](../research/renderer/evidence/light_ctor_rea.txt).
+
+Конструктор (`__thiscall(this, light_type)`) вызывает базовый конструктор
+`FUN_1072d4b0` и конструктор decay-члена `FUN_10758ac0` (`ECX=this+0x108`),
+затем заполняет наблюдаемые поля (+0x10/+0x14/+0x18 нули, цвет +0xC8..+0xD4
+из packed `DAT_111bba24` со шкалой `DAT_10d98924`, векторы/флаги/диапазоны,
+тип +0x18C, user-data +0x210/word+0x214/byte+0x216 и т.д.), применяет
+type-specific хвост для 0x120/0x124/0x128 (типы 2/3/4/default) и вызывает
+`FUN_10758b00(0)` + `FUN_10758a40()`. Внутренности base/decay/финализации
+не моделируются (инъецируются как сервисные шаги).
+
+Caveat REA-импорта: `analysis_options.disabled_analyzers` содержит
+`Decompiler Switch Analysis` (`analyzer_preset` =
+`ghidra-default+disabled:Decompiler Switch Analysis`) — покрытие восстановления
+switch/control-flow может быть неполным. Это ограничение профиля импорта;
+для данной записи REA `native_value_flow.truncated=false`,
+`limits_reached=[]`, таймаут декомпиляции не сообщён. REA-псевдокод совпал
+по наблюдаемой семантике с прежним извлечением
+`light-state-functions.txt` (FUN_1075afb0), но REA инлайнил числовые литералы
+глобалов (DAT_10d98924/10d946e0/10d94cc4/...), тогда как старый Ghidra-экспорт
+сохранил имена DAT_*; контроль по дизассемблерному фасету и чтению DLL
+подтвердил те же значения.
+
+Тест: [light_ctor_test.cpp](../research/renderer/tests/light_ctor_test.cpp).
+
 ## Методы изменения полей и возможная ошибка интенсивности
 
 В [light-field-methods.txt](../research/renderer/evidence/light-field-methods.txt)
@@ -152,7 +183,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 сравнивает восстановленную сортировку малых диапазонов с `std::sort`.
 Оба файла собраны MSVC (vcvars64, `/EHsc /W3`) и выполнены без ошибок;
 все двадцать тестов каталога запускаются сценарием
-[tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd).
+[tests/run_tests.cmd](../research/renderer/tests/run_tests.cmd) (21 модельный тест + sdk-паттерн-скан; см. список в `run_tests.cmd`).
 Результат остаётся моделью поведения исходника, а не доказательством
 видимости источников в Remix.
 
@@ -314,6 +345,7 @@ pddi_light_upload_test: PASS
 shader_light_constants_test: PASS
 shader_spot_tail_test: PASS
 shader_matrix_build_test: PASS
+light_ctor_test: PASS
 ```
 
 ## Spot-ветка `0x107A7400`

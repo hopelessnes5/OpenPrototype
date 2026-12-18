@@ -535,9 +535,9 @@
       "address": "0x1075AFB0",
       "name": "Light constructor (copy/init)",
       "subsystem": "Поля света",
-      "status": "planned",
-      "source": "research/renderer/evidence/light-state-functions.txt",
-      "note": "Конструктор/инициализация света; отдельной модели нет."
+      "status": "model",
+      "source": "research/renderer/light_ctor.cpp",
+      "note": "Конструктор света по REA Evidence; тест проверяет значения по умолчанию."
     },
     {
       "address": "0x1075B390",

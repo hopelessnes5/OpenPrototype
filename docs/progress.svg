@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img">
-<title>Изученные адреса рендера — модель 36 · покрыто 7 · evidence 27 / 70</title>
+<title>Изученные адреса рендера — модель 37 · покрыто 7 · evidence 26 / 70</title>
 <style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:2;paint-order:stroke}rect{stroke:#0d1117;stroke-width:1.5}</style>
 <rect width="100%" height="100%" fill="#0d1117"/>
 <text x="16" y="32" font-size="20" text-anchor="start">Изученные адреса рендера</text>
 <rect x="370" y="8" width="310" height="34" rx="5" fill="#1b4529"/>
-<text x="525" y="32" font-size="15" text-anchor="middle">Моделей 36 · покрыто 7 · всего 70</text>
+<text x="525" y="32" font-size="15" text-anchor="middle">Моделей 37 · покрыто 7 · всего 70</text>
 <rect x="700" y="17" width="14" height="14" fill="#2ea043"/>
 <text x="718" y="30" font-size="13" text-anchor="start">Модель</text>
 <rect x="775" y="17" width="14" height="14" fill="#58a6ff"/>
@@ -12,7 +12,7 @@
 <rect x="858" y="17" width="14" height="14" fill="#6e7681"/>
 <text x="876" y="30" font-size="13" text-anchor="start">Evidence</text>
 <text x="16" y="76" font-size="19" text-anchor="start">Поля света</text>
-<text x="494" y="76" font-size="19" text-anchor="end">модель 7 · покрыто 5 · evidence 9 / 21</text>
+<text x="494" y="76" font-size="19" text-anchor="end">модель 8 · покрыто 5 · evidence 8 / 21</text>
 <g><title>light_fields — модель 6 / 6</title>
 <rect x="16" y="85" width="22" height="42" fill="#2ea043"><title>0x107582D0  Light::SetColour — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
 <rect x="38" y="85" width="23" height="42" fill="#2ea043"><title>0x10758310  Light::SetPosition — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
@@ -31,29 +31,33 @@
 <path d="M153 85h91v42h-91Z" fill="none" stroke="#0d1117" stroke-width="3"/>
 <text x="157" y="102" font-size="14" pointer-events="none" style="stroke-width:3">light-fie</text>
 </g>
-<g><title>light-state-functions — модель 0 · evidence 4 / 4</title>
+<g><title>light-state-functions — модель 0 · evidence 3 / 3</title>
 <rect x="244" y="85" width="22" height="42" fill="#6e7681"><title>0x107582B0  Light::SetEnabled — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
 <rect x="266" y="85" width="23" height="42" fill="#6e7681"><title>0x1075A900  Light constructor (default) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
 <rect x="289" y="85" width="23" height="42" fill="#6e7681"><title>0x1075AC10  Light constructor (from param) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
-<rect x="312" y="85" width="23" height="42" fill="#6e7681"><title>0x1075AFB0  Light constructor (copy/init) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
-<path d="M244 85h91v42h-91Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="248" y="102" font-size="14" pointer-events="none" style="stroke-width:3">light-sta</text>
+<path d="M244 85h68v42h-68Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="248" y="99" font-size="11" pointer-events="none" style="stroke-width:3">light-sta</text>
 </g>
 <g><title>spot_cone — модель 0 · покрыто 2 / 2</title>
-<rect x="335" y="85" width="22" height="42" fill="#58a6ff"><title>0x10758B20  Spot decay getter A — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
-<rect x="357" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B50  Spot decay getter B — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
-<path d="M335 85h45v42h-45Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="339" y="99" font-size="11" pointer-events="none" style="stroke-width:3">cone</text>
+<rect x="312" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B20  Spot decay getter A — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
+<rect x="335" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B50  Spot decay getter B — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
+<path d="M312 85h46v42h-46Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="316" y="99" font-size="11" pointer-events="none" style="stroke-width:3">cone</text>
 </g>
 <g><title>light-helpers — модель 0 · evidence 1 / 1</title>
-<rect x="380" y="85" width="23" height="42" fill="#6e7681"><title>0x107582A0  Light::GetUserData — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
-<path d="M380 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="384" y="99" font-size="11" pointer-events="none" style="stroke-width:3">li</text>
+<rect x="358" y="85" width="23" height="42" fill="#6e7681"><title>0x107582A0  Light::GetUserData — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
+<path d="M358 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="362" y="99" font-size="11" pointer-events="none" style="stroke-width:3">li</text>
 </g>
 <g><title>light_collection — модель 0 · покрыто 1 / 1</title>
-<rect x="403" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758340  Light::GetPosition — Покрыто другой моделью · research/renderer/light_collection.cpp</title></rect>
+<rect x="381" y="85" width="22" height="42" fill="#58a6ff"><title>0x10758340  Light::GetPosition — Покрыто другой моделью · research/renderer/light_collection.cpp</title></rect>
+<path d="M381 85h22v42h-22Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="385" y="99" font-size="11" pointer-events="none" style="stroke-width:3">so</text>
+</g>
+<g><title>light_ctor — модель 1 / 1</title>
+<rect x="403" y="85" width="23" height="42" fill="#2ea043"><title>0x1075AFB0  Light constructor (copy/init) — Модель (C++) · research/renderer/light_ctor.cpp</title></rect>
 <path d="M403 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="407" y="99" font-size="11" pointer-events="none" style="stroke-width:3">so</text>
+<text x="407" y="99" font-size="11" pointer-events="none" style="stroke-width:3">ct</text>
 </g>
 <g><title>light_selection — модель 0 · покрыто 1 / 1</title>
 <rect x="426" y="85" width="23" height="42" fill="#58a6ff"><title>0x107584D0  Light::GetDecay — Покрыто другой моделью · research/renderer/light_selection.cpp</title></rect>
@@ -229,6 +233,6 @@
 <path d="M692 255h292v42h-292Z" fill="none" stroke="#0d1117" stroke-width="3"/>
 <text x="696" y="272" font-size="14" pointer-events="none" style="stroke-width:3">visibility</text>
 </g>
-<text x="16" y="328" font-size="14" text-anchor="start">Модель (C++) — 36   ·   Покрыто другой моделью — 7   ·   Только evidence — 27   ·   Всего в реестре — 70</text>
+<text x="16" y="328" font-size="14" text-anchor="start">Модель (C++) — 37   ·   Покрыто другой моделью — 7   ·   Только evidence — 26   ·   Всего в реестре — 70</text>
 <text x="16" y="354" font-size="13" text-anchor="start">Одна ячейка — один адрес из evidence этого проекта (не весь реверс игры). Карта не оценивает работоспособность в игре.</text>
 </svg>
