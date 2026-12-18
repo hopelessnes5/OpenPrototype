@@ -1,55 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img">
+<title>C++-модели в реестре — 100,0%  (34/34)</title>
+<style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:2;paint-order:stroke}rect{stroke:#0d1117;stroke-width:1.5}</style>
 <rect width="100%" height="100%" fill="#0d1117"/>
-<text x="16" y="32" fill="#e6edf3" font-family="sans-serif" font-size="20">OpenPrototype — адреса с C++-моделью</text>
-<text x="16" y="50" fill="#8b949e" font-family="sans-serif" font-size="12">Зелёный = есть читаемая модель и тест (34/34). Статус не означает хук в игру.</text>
-<text x="16" y="72" fill="#e6edf3" font-family="sans-serif" font-size="15">Свет и отбор</text>
-<text x="964" y="72" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (9/9)</text>
-<rect x="16" y="82" width="14" height="14" fill="#2ea043"><title>0x10718B30 LightSelection::Fill — Есть C++-модель и тест · research/renderer/light_selection.cpp</title></rect>
-<rect x="36" y="82" width="14" height="14" fill="#2ea043"><title>0x10718740 std::_Insertion_sort1 (LightDistance) — Есть C++-модель и тест · research/renderer/light_collection.cpp</title></rect>
-<rect x="56" y="82" width="14" height="14" fill="#2ea043"><title>0x107565C0 CollectLights pass +0x18 — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
-<rect x="76" y="82" width="14" height="14" fill="#2ea043"><title>0x10756630 CollectLights (+0x08) — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
-<rect x="96" y="82" width="14" height="14" fill="#2ea043"><title>0x107582C0 Light enable getter (+0x158) — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
-<rect x="116" y="82" width="14" height="14" fill="#2ea043"><title>0x10758D10 Spot cone coefficients — Есть C++-модель и тест · research/renderer/spot_cone.cpp</title></rect>
-<rect x="136" y="82" width="14" height="14" fill="#2ea043"><title>0x1076E5C0 Light frame driver — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
-<rect x="156" y="82" width="14" height="14" fill="#2ea043"><title>0x1076E5A0 Conditional light preparation — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
-<rect x="176" y="82" width="14" height="14" fill="#2ea043"><title>0x10754690 Context node walk — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
-<text x="16" y="136" fill="#e6edf3" font-family="sans-serif" font-size="15">Поля света</text>
-<text x="964" y="136" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (7/7)</text>
-<rect x="16" y="146" width="14" height="14" fill="#2ea043"><title>0x107582D0 Light::SetColour — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="36" y="146" width="14" height="14" fill="#2ea043"><title>0x10758310 Light::SetPosition — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="56" y="146" width="14" height="14" fill="#2ea043"><title>0x10758350 Light::SetDirection — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="76" y="146" width="14" height="14" fill="#2ea043"><title>0x107583C0 Light cone setter 120 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="96" y="146" width="14" height="14" fill="#2ea043"><title>0x10758410 Light cone setter 124 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="116" y="146" width="14" height="14" fill="#2ea043"><title>0x107584F0 Light values 194 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
-<rect x="136" y="146" width="14" height="14" fill="#2ea043"><title>0x10758BE0 User data assignment — Есть C++-модель и тест · research/renderer/userdata_assignment.cpp</title></rect>
-<text x="16" y="200" fill="#e6edf3" font-family="sans-serif" font-size="15">Загрузка констант</text>
-<text x="964" y="200" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
-<rect x="16" y="210" width="14" height="14" fill="#2ea043"><title>0x10718170 UploadVertexLights — Есть C++-модель и тест · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="36" y="210" width="14" height="14" fill="#2ea043"><title>0x10717C60 UploadLight — Есть C++-модель и тест · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="56" y="210" width="14" height="14" fill="#2ea043"><title>0x10766470 pddi light batch submission — Есть C++-модель и тест · research/renderer/pddi_light_batch.cpp</title></rect>
-<rect x="76" y="210" width="14" height="14" fill="#2ea043"><title>0x1076B040 pddi light upload — Есть C++-модель и тест · research/renderer/pddi_light_upload.cpp</title></rect>
-<text x="16" y="264" fill="#e6edf3" font-family="sans-serif" font-size="15">Шейдерный путь</text>
-<text x="964" y="264" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
-<rect x="16" y="274" width="14" height="14" fill="#2ea043"><title>0x107A7400 Shader light constants — Есть C++-модель и тест · research/renderer/shader_light_constants.cpp</title></rect>
-<rect x="36" y="274" width="14" height="14" fill="#2ea043"><title>0x107CF1D0 Matrix vector store — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="56" y="274" width="14" height="14" fill="#2ea043"><title>0x107CF1F0 Spot matrix init — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="76" y="274" width="14" height="14" fill="#2ea043"><title>0x107CEC80 Rotation matrix build — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
-<text x="16" y="328" fill="#e6edf3" font-family="sans-serif" font-size="15">Загрузка ресурсов</text>
-<text x="964" y="328" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
-<rect x="16" y="338" width="14" height="14" fill="#2ea043"><title>0x10B9ACD0 Light loader property dispatch — Есть C++-модель и тест · research/renderer/light_loader.cpp</title></rect>
-<rect x="36" y="338" width="14" height="14" fill="#2ea043"><title>0x1060B8A0 Inventory has_next — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="56" y="338" width="14" height="14" fill="#2ea043"><title>0x1060B8E0 Inventory advance — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="76" y="338" width="14" height="14" fill="#2ea043"><title>0x1060BA90 Inventory end_property — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
-<text x="16" y="392" fill="#e6edf3" font-family="sans-serif" font-size="15">Камера и виды</text>
-<text x="964" y="392" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (3/3)</text>
-<rect x="16" y="402" width="14" height="14" fill="#2ea043"><title>0x10754D50 render_main_view — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
-<rect x="36" y="402" width="14" height="14" fill="#2ea043"><title>0x10728E30 Create/update view record — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
-<rect x="56" y="402" width="14" height="14" fill="#2ea043"><title>0x10710B40 Camera getter (+0xD8) — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
-<text x="16" y="456" fill="#e6edf3" font-family="sans-serif" font-size="15">Анимация света</text>
-<text x="964" y="456" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (2/2)</text>
-<rect x="16" y="466" width="14" height="14" fill="#2ea043"><title>0x107B2FD0 LightAnimationController update — Есть C++-модель и тест · research/renderer/light_animation.cpp</title></rect>
-<rect x="36" y="466" width="14" height="14" fill="#2ea043"><title>0x107B3320 Blending light animation controller — Есть C++-модель и тест · research/renderer/light_blend_controller.cpp</title></rect>
-<text x="16" y="520" fill="#e6edf3" font-family="sans-serif" font-size="15">Видимость</text>
-<text x="964" y="520" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (1/1)</text>
-<rect x="16" y="530" width="14" height="14" fill="#2ea043"><title>0x107283A0 visibility::RunTest — Есть C++-модель и тест · research/renderer/visibility_frustum.cpp</title></rect>
+<text x="16" y="32" font-size="21" text-anchor="start">C++-модели в реестре</text>
+<rect x="410" y="7" width="222" height="36" rx="5" fill="#1b4529"/>
+<text x="521" y="32" font-size="22" text-anchor="middle">100,0%  (34/34)</text>
+<rect x="665" y="17" width="16" height="16" fill="#2ea043"/>
+<text x="689" y="31" font-size="16" text-anchor="start">Модель</text>
+<rect x="758" y="17" width="16" height="16" fill="#6e7681"/>
+<text x="782" y="31" font-size="16" text-anchor="start">Остальные адреса</text>
+<text x="16" y="76" font-size="19" text-anchor="start">Свет и отбор</text>
+<text x="505" y="76" font-size="19" text-anchor="end">100,0%  (9/9)</text>
+<g><title>collect_lights — 100,0%  (3/3)</title>
+<rect x="16" y="85" width="54" height="42" fill="#2ea043"><title>0x107565C0  CollectLights pass +0x18 — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<rect x="70" y="85" width="54" height="42" fill="#2ea043"><title>0x10756630  CollectLights (+0x08) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<rect x="124" y="85" width="55" height="42" fill="#2ea043"><title>0x107582C0  Light enable getter (+0x158) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<path d="M16 85h163v42h-163Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="20" y="102" font-size="14" pointer-events="none" style="stroke-width:3">collect</text>
+</g>
+<g><title>light_frame_driver — 100,0%  (3/3)</title>
+<rect x="179" y="85" width="54" height="42" fill="#2ea043"><title>0x10754690  Context node walk — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="233" y="85" width="54" height="42" fill="#2ea043"><title>0x1076E5A0  Conditional light preparation — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="287" y="85" width="55" height="42" fill="#2ea043"><title>0x1076E5C0  Light frame driver — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<path d="M179 85h163v42h-163Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="183" y="102" font-size="14" pointer-events="none" style="stroke-width:3">frame driver</text>
+</g>
+<g><title>light_collection — 100,0%  (1/1)</title>
+<rect x="342" y="85" width="54" height="42" fill="#2ea043"><title>0x10718740  std::_Insertion_sort1 (LightDistance) — Модель (C++) · research/renderer/light_collection.cpp</title></rect>
+<path d="M342 85h54v42h-54Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="346" y="99" font-size="11" pointer-events="none" style="stroke-width:3">sort</text>
+</g>
+<g><title>light_selection — 100,0%  (1/1)</title>
+<rect x="396" y="85" width="54" height="42" fill="#2ea043"><title>0x10718B30  LightSelection::Fill — Модель (C++) · research/renderer/light_selection.cpp</title></rect>
+<path d="M396 85h54v42h-54Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="400" y="99" font-size="11" pointer-events="none" style="stroke-width:3">select</text>
+</g>
+<g><title>spot_cone — 100,0%  (1/1)</title>
+<rect x="450" y="85" width="55" height="42" fill="#2ea043"><title>0x10758D10  Spot cone coefficients — Модель (C++) · research/renderer/spot_cone.cpp</title></rect>
+<path d="M450 85h55v42h-55Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="454" y="99" font-size="11" pointer-events="none" style="stroke-width:3">cone</text>
+</g>
+<text x="521" y="76" font-size="19" text-anchor="start">Поля света</text>
+<text x="984" y="76" font-size="19" text-anchor="end">100,0%  (7/7)</text>
+<g><title>light_fields — 100,0%  (6/6)</title>
+<rect x="521" y="85" width="66" height="42" fill="#2ea043"><title>0x107582D0  Light::SetColour — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="587" y="85" width="66" height="42" fill="#2ea043"><title>0x10758310  Light::SetPosition — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="653" y="85" width="66" height="42" fill="#2ea043"><title>0x10758350  Light::SetDirection — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="719" y="85" width="66" height="42" fill="#2ea043"><title>0x107583C0  Light cone setter 120 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="785" y="85" width="66" height="42" fill="#2ea043"><title>0x10758410  Light cone setter 124 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="851" y="85" width="67" height="42" fill="#2ea043"><title>0x107584F0  Light values 194 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<path d="M521 85h397v42h-397Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="525" y="102" font-size="14" pointer-events="none" style="stroke-width:3">fields</text>
+</g>
+<g><title>userdata_assignment — 100,0%  (1/1)</title>
+<rect x="918" y="85" width="66" height="42" fill="#2ea043"><title>0x10758BE0  User data assignment — Модель (C++) · research/renderer/userdata_assignment.cpp</title></rect>
+<path d="M918 85h66v42h-66Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="922" y="99" font-size="11" pointer-events="none" style="stroke-width:3">userdata</text>
+</g>
+<text x="16" y="161" font-size="15" text-anchor="start">Загрузка констант</text>
+<text x="328" y="161" font-size="15" text-anchor="end">100,0%  (4/4)</text>
+<g><title>vertex_lights — 100,0%  (2/2)</title>
+<rect x="16" y="170" width="78" height="42" fill="#2ea043"><title>0x10717C60  UploadLight — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="94" y="170" width="78" height="42" fill="#2ea043"><title>0x10718170  UploadVertexLights — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<path d="M16 170h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="20" y="187" font-size="14" pointer-events="none" style="stroke-width:3">vertex</text>
+</g>
+<g><title>pddi_light_batch — 100,0%  (1/1)</title>
+<rect x="172" y="170" width="78" height="42" fill="#2ea043"><title>0x10766470  pddi light batch submission — Модель (C++) · research/renderer/pddi_light_batch.cpp</title></rect>
+<path d="M172 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="176" y="184" font-size="11" pointer-events="none" style="stroke-width:3">pddi batch</text>
+</g>
+<g><title>pddi_light_upload — 100,0%  (1/1)</title>
+<rect x="250" y="170" width="78" height="42" fill="#2ea043"><title>0x1076B040  pddi light upload — Модель (C++) · research/renderer/pddi_light_upload.cpp</title></rect>
+<path d="M250 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="254" y="184" font-size="11" pointer-events="none" style="stroke-width:3">upload</text>
+</g>
+<text x="344" y="161" font-size="15" text-anchor="start">Загрузка ресурсов</text>
+<text x="656" y="161" font-size="15" text-anchor="end">100,0%  (4/4)</text>
+<g><title>inventory_texture — 100,0%  (3/3)</title>
+<rect x="344" y="170" width="78" height="42" fill="#2ea043"><title>0x1060B8A0  Inventory has_next — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="422" y="170" width="78" height="42" fill="#2ea043"><title>0x1060B8E0  Inventory advance — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="500" y="170" width="78" height="42" fill="#2ea043"><title>0x1060BA90  Inventory end_property — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<path d="M344 170h234v42h-234Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="348" y="187" font-size="14" pointer-events="none" style="stroke-width:3">inventory</text>
+</g>
+<g><title>light_loader — 100,0%  (1/1)</title>
+<rect x="578" y="170" width="78" height="42" fill="#2ea043"><title>0x10B9ACD0  Light loader property dispatch — Модель (C++) · research/renderer/light_loader.cpp</title></rect>
+<path d="M578 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="582" y="184" font-size="11" pointer-events="none" style="stroke-width:3">loader</text>
+</g>
+<text x="672" y="161" font-size="15" text-anchor="start">Шейдерный путь</text>
+<text x="984" y="161" font-size="15" text-anchor="end">100,0%  (4/4)</text>
+<g><title>shader_matrix_build — 100,0%  (3/3)</title>
+<rect x="672" y="170" width="78" height="42" fill="#2ea043"><title>0x107CEC80  Rotation matrix build — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="750" y="170" width="78" height="42" fill="#2ea043"><title>0x107CF1D0  Matrix vector store — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="828" y="170" width="78" height="42" fill="#2ea043"><title>0x107CF1F0  Spot matrix init — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<path d="M672 170h234v42h-234Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="676" y="187" font-size="14" pointer-events="none" style="stroke-width:3">matrix</text>
+</g>
+<g><title>shader_light_constants — 100,0%  (1/1)</title>
+<rect x="906" y="170" width="78" height="42" fill="#2ea043"><title>0x107A7400  Shader light constants — Модель (C++) · research/renderer/shader_light_constants.cpp</title></rect>
+<path d="M906 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="910" y="184" font-size="11" pointer-events="none" style="stroke-width:3">constants</text>
+</g>
+<text x="16" y="246" font-size="15" text-anchor="start">Камера и виды</text>
+<text x="348" y="246" font-size="15" text-anchor="end">100,0%  (3/3)</text>
+<g><title>camera_view — 100,0%  (3/3)</title>
+<rect x="16" y="255" width="110" height="42" fill="#2ea043"><title>0x10710B40  Camera getter (+0xD8) — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<rect x="126" y="255" width="111" height="42" fill="#2ea043"><title>0x10728E30  Create/update view record — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<rect x="237" y="255" width="111" height="42" fill="#2ea043"><title>0x10754D50  render_main_view — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<path d="M16 255h332v42h-332Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="20" y="272" font-size="14" pointer-events="none" style="stroke-width:3">camera</text>
+</g>
+<text x="364" y="246" font-size="15" text-anchor="start">Анимация света</text>
+<text x="676" y="246" font-size="15" text-anchor="end">100,0%  (2/2)</text>
+<g><title>light_animation — 100,0%  (1/1)</title>
+<rect x="364" y="255" width="156" height="42" fill="#2ea043"><title>0x107B2FD0  LightAnimationController update — Модель (C++) · research/renderer/light_animation.cpp</title></rect>
+<path d="M364 255h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="368" y="272" font-size="14" pointer-events="none" style="stroke-width:3">animation</text>
+</g>
+<g><title>light_blend_controller — 100,0%  (1/1)</title>
+<rect x="520" y="255" width="156" height="42" fill="#2ea043"><title>0x107B3320  Blending light animation controller — Модель (C++) · research/renderer/light_blend_controller.cpp</title></rect>
+<path d="M520 255h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="524" y="272" font-size="14" pointer-events="none" style="stroke-width:3">blend ctrl</text>
+</g>
+<text x="692" y="246" font-size="15" text-anchor="start">Видимость</text>
+<text x="984" y="246" font-size="15" text-anchor="end">100,0%  (1/1)</text>
+<g><title>visibility_frustum — 100,0%  (1/1)</title>
+<rect x="692" y="255" width="292" height="42" fill="#2ea043"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
+<path d="M692 255h292v42h-292Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<text x="696" y="272" font-size="14" pointer-events="none" style="stroke-width:3">visibility</text>
+</g>
+<text x="16" y="328" font-size="15" text-anchor="start">Модель — 34   ·   Остальные адреса — 0</text>
+<text x="16" y="354" font-size="15" text-anchor="start">Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.</text>
 </svg>
