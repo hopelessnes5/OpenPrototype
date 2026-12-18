@@ -23,23 +23,23 @@ namespace prototype_research {
 
 constexpr unsigned max_views = 8;
 constexpr unsigned no_view = 0xFFFFFFFFu;
-constexpr unsigned view_transform_count = 6;
+constexpr unsigned view_plane_count = 6;
 
 // The six IDs passed to 0x106DCC00 by 0x10754D50. Their meaning is unknown.
-constexpr std::array<unsigned, view_transform_count> transform_ids{0x10u, 0x20u, 8u, 4u, 1u, 2u};
+constexpr std::array<unsigned, view_plane_count> view_plane_ids{0x10u, 0x20u, 8u, 4u, 1u, 2u};
 
-// Each matrix occupies 0x40 bytes (sixteen floats) in the view record.
-struct Matrix4 {
-    std::array<float, 16> values{};
+// Each output occupies 0x10 bytes. The binary copies these four-float records
+// with a 0x10-byte stride. Calling them planes remains an external hypothesis.
+struct Float4 {
+    std::array<float, 4> values{};
 };
 
-// 0x10710B40 reads camera = holder +0xD8; 0x106DCC00 fetches a transform by
-// ID from that camera. The mapping from the six observed IDs to storage is
-// modelled directly by using the ID as an index.
+// 0x10710B40 reads camera = holder +0xD8; 0x106DCC00 writes one float4 for
+// each supplied ID. The mapping from IDs to storage is modelled directly.
 struct TransformStore {
-    std::array<Matrix4, 0x21> by_id{};
+    std::array<Float4, 0x21> by_id{};
 
-    Matrix4 get(unsigned id) const { return by_id[id]; }
+    Float4 get(unsigned id) const { return by_id[id]; }
 };
 
 using ConditionalCameraCallback = void (*)(std::uintptr_t this_address,
@@ -68,8 +68,8 @@ struct ViewRecord {
     std::uint32_t secondary_word_8 = 0;                  // +0x550
     std::uint32_t camera_word_18 = 0;                    // +0x4B0
     std::uint32_t light_pointer_count = 0;               // +0x4B4
-    std::array<Matrix4, view_transform_count> transforms{}; // +0x4C0, stride 0x40
-    unsigned transform_count = 0;                        // +0x548
+    std::array<Float4, view_plane_count> view_planes{};    // +0x4C0, stride 0x10
+    unsigned view_plane_count = 0;                       // +0x548
     std::uint32_t param_8 = 0;                           // +0x54C
     Vec3 eye{0.0f, 0.0f, 0.0f};                          // +0x554, +0x558, +0x55C
     std::uint32_t param_7 = 0;                           // +0x560
@@ -100,8 +100,8 @@ struct ViewRequest {
     const RendererViewDescriptor* secondary = nullptr;
     std::uint32_t camera_word_18 = 0;
     std::uint32_t light_pointer_count = 0;
-    std::array<Matrix4, view_transform_count> transforms{};
-    unsigned transform_count = view_transform_count;
+    std::array<Float4, view_plane_count> view_planes{};
+    unsigned plane_count = view_plane_count;
     Vec3 eye{0.0f, 0.0f, 0.0f};
     std::uint32_t param_7 = 0;
     std::uint32_t param_8 = 0;
@@ -131,10 +131,10 @@ unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
     if (request.secondary != nullptr) record.secondary_word_8 = request.secondary->word_8;
     record.camera_word_18 = request.camera_word_18;
     record.light_pointer_count = request.light_pointer_count;
-    for (unsigned i = 0; i < request.transform_count && i < view_transform_count; ++i) {
-        record.transforms[i] = request.transforms[i];
+    for (unsigned i = 0; i < request.plane_count && i < view_plane_count; ++i) {
+        record.view_planes[i] = request.view_planes[i];
     }
-    record.transform_count = request.transform_count;
+    record.view_plane_count = request.plane_count;
     record.param_8 = request.param_8;
     record.eye = request.eye;
     record.param_7 = request.param_7;
@@ -156,7 +156,7 @@ struct RenderContext {
     void* conditional_camera_user_data = nullptr;
 };
 
-// Reconstruction of 0x10754D50. The six transforms are fetched from the
+// Reconstruction of 0x10754D50. The six float4 records are fetched from the
 // camera, the eye is taken from the selected view source, and the resulting
 // request is sent to 0x10728E30. `force` models the boolean parameter that
 // makes the original call 0x1060F670 with the observed this/argument addresses.
@@ -180,8 +180,8 @@ void render_main_view(RenderContext& context, ViewGlobals& globals, bool force =
     request.secondary = &camera->secondary_view;
     request.camera_word_18 = camera->word_18;
     request.light_pointer_count = (camera->pointer_end - camera->pointer_begin) / 4u;
-    for (unsigned i = 0; i < view_transform_count; ++i) {
-        request.transforms[i] = camera->transforms.get(transform_ids[i]);
+    for (unsigned i = 0; i < view_plane_count; ++i) {
+        request.view_planes[i] = camera->transforms.get(view_plane_ids[i]);
     }
     if (source != nullptr) request.eye = source->eye;
 

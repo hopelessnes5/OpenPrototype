@@ -129,7 +129,7 @@
       "subsystem": "Камера и виды",
       "status": "model",
       "source": "research/renderer/camera_view.cpp",
-      "note": "Выбор источника ctx+8/+4, шесть матриц."
+      "note": "Выбор источника ctx+8/+4, шесть float4 по 16 байт."
     },
     {
       "address": "0x10728E30",

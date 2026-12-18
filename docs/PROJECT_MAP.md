@@ -28,7 +28,7 @@ image base `0x10000000`.
 
 ```text
 PassContext ──► render_main_view (0x10754D50)
-                    │  камера ctx+8/+4, глаз +0xC0/+0xC4/+0xC8, 6 матриц
+                    │  камера ctx+8/+4, глаз +0xC0/+0xC4/+0xC8, 6 float4
                     ▼
               create view (0x10728E30) ──► 8 слотов записей
 PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
