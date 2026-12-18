@@ -10,7 +10,7 @@
 //   research/renderer/evidence/camera_view.txt     (decompiled functions)
 //   research/renderer/evidence/camera_view_asm.txt (instruction check)
 // The instructions confirm MOVSS reads from +0xC0/+0xC4/+0xC8 in 0x10754D50
-// and the 0x40-byte per-matrix copy stride in 0x10728E30. Names of the
+// and the 0x10-byte float4 copy stride in 0x10728E30. Names of the
 // transform slots and of the metadata words are still guesses: the binary
 // only shows their offsets.
 #include "light_selection.cpp"
@@ -101,15 +101,16 @@ struct ViewRequest {
     std::uint32_t camera_word_18 = 0;
     std::uint32_t light_pointer_count = 0;
     std::array<Float4, view_plane_count> view_planes{};
-    unsigned plane_count = view_plane_count;
     Vec3 eye{0.0f, 0.0f, 0.0f};
     std::uint32_t param_7 = 0;
     std::uint32_t param_8 = 0;
 };
 
-// 0x10728E30. Eight slots are reserved by the byte array at camera +0x1F4;
-// a full camera returns 0xFFFFFFFF. The binary never frees a slot in this
-// function, so this model does not either.
+// Model of the observed 0x10754D50 call to 0x10728E30, whose count is always
+// six. The original helper accepts a count; this model intentionally exposes
+// only the six-float4 call shape verified for this caller. Eight slots are
+// reserved at camera +0x1F4; a full camera returns 0xFFFFFFFF. The binary
+// never frees a slot in this function, so this model does not either.
 unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
     unsigned slot = max_views;
     for (unsigned candidate = 0; candidate < max_views; ++candidate) {
@@ -131,10 +132,10 @@ unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
     if (request.secondary != nullptr) record.secondary_word_8 = request.secondary->word_8;
     record.camera_word_18 = request.camera_word_18;
     record.light_pointer_count = request.light_pointer_count;
-    for (unsigned i = 0; i < request.plane_count && i < view_plane_count; ++i) {
+    for (unsigned i = 0; i < view_plane_count; ++i) {
         record.view_planes[i] = request.view_planes[i];
     }
-    record.view_plane_count = request.plane_count;
+    record.view_plane_count = view_plane_count;
     record.param_8 = request.param_8;
     record.eye = request.eye;
     record.param_7 = request.param_7;
