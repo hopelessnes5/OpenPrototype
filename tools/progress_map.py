@@ -26,7 +26,6 @@ STATUS_COLOR = {
     "covered": "#58a6ff",
     "planned": "#6e7681",
 }
-# Order for legend/footer
 STATUS_ORDER = ["model", "covered", "planned"]
 MODEL_STATUS = "model"
 COVERED_STATUS = "covered"
@@ -60,7 +59,6 @@ def group_by_subsystem(entries):
     groups = defaultdict(list)
     for e in entries:
         groups[e["subsystem"]].append(e)
-    # largest subsystems first for stable, readable layout
     return sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
 
 
@@ -76,18 +74,25 @@ def counts(entries):
 
 
 def score(entries):
+    """Full breakdown for tooltips/titles."""
     m, c, p, t = counts(entries)
-    parts = [f"модель {m}"]
+    parts = [f"Модель {m}"]
     if c:
-        parts.append(f"покрыто {c}")
+        parts.append(f"Покрыто {c}")
     if p:
-        parts.append(f"evidence {p}")
+        parts.append(f"Evidence {p}")
     return " · ".join(parts) + f" / {t}"
 
 
+def short_score(entries):
+    """Compact panel caption: modelled/total."""
+    m, _c, _p, t = counts(entries)
+    return f"{m}/{t}"
+
+
 def prettify_module(name, width_px, font_size):
+    """Return a whole label that fits, or None if it doesn't."""
     label = name.replace("_", " ")
-    # gentle shortening for common long stems
     replacements = {
         "light frame driver": "frame driver",
         "light blend controller": "blend ctrl",
@@ -109,34 +114,34 @@ def prettify_module(name, width_px, font_size):
         "camera view": "camera",
     }
     label = replacements.get(label, label)
-    # truncate to fit
-    char_w = font_size * 0.6
-    capacity = max(1, int((width_px - 8) / char_w))
-    if len(label) > capacity:
-        short = {
-            "selection": "select",
-            "collection": "sort",
-            "collect": "collect",
-            "spot cone": "cone",
-            "frame driver": "frame",
-            "blend ctrl": "blend",
-            "constants": "const",
-            "matrix": "matrix",
-            "pddi batch": "batch",
-            "pddi upload": "upload",
-            "inventory": "inv",
-            "animation": "anim",
-            "visibility": "vis",
-            "vertex": "vertex",
-            "userdata": "user",
-            "camera": "camera",
-        }
-        label = short.get(label, label)
-        if label.startswith("light "):
-            label = label[6:]
-        if len(label) > capacity:
-            label = label[:capacity].rstrip()
-    return label
+    # conservative width estimate: 0.62 * font_size per char, 8px padding
+    char_w = font_size * 0.62
+    capacity = max(0, int((width_px - 8) / char_w))
+    if len(label) <= capacity:
+        return label
+    short = {
+        "selection": "select",
+        "collection": "sort",
+        "collect": "collect",
+        "spot cone": "cone",
+        "frame driver": "frame",
+        "blend ctrl": "blend",
+        "constants": "const",
+        "matrix": "matrix",
+        "pddi batch": "batch",
+        "pddi upload": "upload",
+        "inventory": "inv",
+        "animation": "anim",
+        "visibility": "vis",
+        "vertex": "vertex",
+        "userdata": "user",
+        "camera": "camera",
+    }
+    short_label = short.get(label)
+    if short_label and len(short_label) <= capacity:
+        return short_label
+    # whole-or-nothing: no mid-word truncation
+    return None
 
 
 def partition_blocks(modules, x, y, w, h):
@@ -172,7 +177,6 @@ def partition_blocks(modules, x, y, w, h):
 
 def render_module_block(name, entries, x, y, w, h, out):
     out.append(f'<g><title>{escape(name)} — {escape(score(entries))}</title>')
-    # model entries first, then covered, then planned, then by address
     status_rank = {s: i for i, s in enumerate(STATUS_ORDER)}
     ordered = sorted(entries, key=lambda e: (status_rank.get(e["status"], 99), int(e["address"], 16)))
     n = len(ordered)
@@ -197,16 +201,14 @@ def render_module_block(name, entries, x, y, w, h, out):
                 f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" '
                 f'fill="{color}"><title>{escape(tip)}</title></rect>'
             )
-    # border
     out.append(
         f'<path d="M{x} {y}h{w}v{h}h-{w}Z" fill="none" '
         f'stroke="#0d1117" stroke-width="3"/>'
     )
-    # label
     font_size = 14 if (w > 85 and h >= 24) else 11
     label = prettify_module(name, w, font_size)
-    baseline = min(y + font_size + 3, y + h - 3)
-    if h >= 14 and w >= 20:
+    if label and h >= 14 and w >= 20:
+        baseline = min(y + font_size + 3, y + h - 3)
         out.append(
             f'<text x="{x + 4}" y="{baseline}" font-size="{font_size}" '
             f'pointer-events="none" style="stroke-width:3">{escape(label)}</text>'
@@ -216,9 +218,10 @@ def render_module_block(name, entries, x, y, w, h, out):
 
 def render_panel(name, entries, x, y, w, grid_h, large, out):
     font = 19 if large else 15
+    # panel group with full breakdown tooltip (no information lost)
+    out.append(f'<g><title>{escape(name)} — {escape(score(entries))}</title>')
     out.append(text(x, y + 21, name, font))
-    out.append(text(x + w, y + 21, score(entries), font, anchor="end"))
-    # group by module (source file stem)
+    out.append(text(x + w, y + 21, short_score(entries), font, anchor="end"))
     by_module = defaultdict(list)
     for e in entries:
         by_module[module_key(e)].append(e)
@@ -227,6 +230,7 @@ def render_panel(name, entries, x, y, w, grid_h, large, out):
         if bw <= 0 or bh <= 0:
             continue
         render_module_block(mod_name, mod_entries, bx, by, bw, bh, out)
+    out.append('</g>')
 
 
 def text(x, y, content, size=16, anchor="start"):
@@ -244,16 +248,19 @@ def render(entries):
     parts = []
     # header
     parts.append(text(MARGIN, 32, TITLE, 20))
-    badge = f"Моделей {model_n} · покрыто {covered_n} · всего {total}"
-    parts.append('<rect x="370" y="8" width="310" height="34" rx="5" fill="#1b4529"/>')
-    parts.append(text(525, 32, badge, 15, anchor="middle"))
-    # legend
-    parts.append(f'<rect x="700" y="17" width="14" height="14" fill="{GREEN}"/>')
-    parts.append(text(718, 30, "Модель", 13))
-    parts.append(f'<rect x="775" y="17" width="14" height="14" fill="{BLUE}"/>')
-    parts.append(text(793, 30, "Покрыто", 13))
-    parts.append(f'<rect x="858" y="17" width="14" height="14" fill="{GREY}"/>')
-    parts.append(text(876, 30, "Evidence", 13))
+    # compact badge: short text that fits comfortably
+    badge = f"{model_n}/{total} моделей"
+    badge_w = 150
+    badge_x = 405
+    parts.append(f'<rect x="{badge_x}" y="8" width="{badge_w}" height="34" rx="5" fill="#1b4529"/>')
+    parts.append(text(badge_x + badge_w // 2, 32, badge, 18, anchor="middle"))
+    # legend (placed right of badge with clear gaps)
+    parts.append(f'<rect x="590" y="17" width="14" height="14" fill="{GREEN}"/>')
+    parts.append(text(608, 30, "Модель", 13))
+    parts.append(f'<rect x="680" y="17" width="14" height="14" fill="{BLUE}"/>')
+    parts.append(text(698, 30, "Покрыто", 13))
+    parts.append(f'<rect x="775" y="17" width="14" height="14" fill="{GREY}"/>')
+    parts.append(text(793, 30, "Evidence", 13))
 
     y = 55
     i = 0
@@ -265,14 +272,12 @@ def render(entries):
         min_w = 365 if large else 272
         extra = available - min_w * len(band)
         if extra < 0:
-            # shrink minimum proportionally if needed
             min_w = available // max(1, len(band))
             extra = available - min_w * len(band)
         band_total = sum(len(items) for _, items in band)
         scale = 30 if large else 27
         grid_h = max(42, ceil(band_total * (scale ** 2) / max(1, available)))
 
-        # width distribution proportional to entry count
         x = MARGIN
         cumulative = 0
         widths = []
@@ -282,7 +287,6 @@ def render(entries):
             w = next_edge - x
             widths.append(w)
             x = next_edge + GAP
-        # fix rounding drift on last panel (right edge must be WIDTH - MARGIN)
         right_edge = MARGIN + sum(widths) + GAP * (len(widths) - 1)
         drift = (WIDTH - MARGIN) - right_edge
         if widths:
@@ -296,7 +300,6 @@ def render(entries):
         i += len(band)
         y += 43 + grid_h
 
-    # footer
     model_n, covered_n, planned_n, _ = counts(entries)
     breakdown = (
         f"Модель (C++) — {model_n}   ·   Покрыто другой моделью — {covered_n}"
