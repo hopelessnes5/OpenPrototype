@@ -1,0 +1,386 @@
+REA evidence extract: FUN_1075afb0 (pure3d::Light constructor)
+Source bundle: C:\Users\test drive\AppData\Local\Temp\opencode\rea_light_ctor_evidence.json
+Bundle SHA-256: bf5e6718df2be2d500e082a629d72b3001a73ba1e570b84096cad2b21a27d239
+Evidence id: ev_eb3bde2af4ac2dc8ccc582f6d2910668a64999b18adbc6550c4ca98910a90a20
+Operation: analyze_function
+Subject: {"identity": {"architecture": "x86", "format": "pe", "kind": "file", "selection": null, "sha256": "d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071"}, "local_path": "F:\\Prototype\\prototypeenginef.dll", "name": "prototypeenginef.dll"}
+Parameters: {"procedure": "0x1075AFB0"}
+Provider: {"id": "ghidra", "name": "Ghidra", "version": "12.2"}
+Analysis profile digest: 33a924fab1f0b9c264584f1243a0396315ddc4ef77e4318602f8e7cbc5ec3c44
+Analyzer preset: ghidra-default+disabled:Decompiler Switch Analysis
+Disabled analyzers: ["Decompiler Switch Analysis"]
+
+CAVEAT (from REA analysis profile / import): Decompiler Switch Analysis was disabled
+(analyzer_preset ghidra-default+disabled:Decompiler Switch Analysis).
+This is a reduced-coverage caveat: switch/control-flow recovery may be less complete
+than a full default analysis. No decompiler timeout was reported for this record;
+the record's native_value_flow shows truncated=false and no limits_reached.
+
+Record limitations:
+- The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.
+- Ghidra Program checkpoint mode is disabled: closing discards metadata edits; original executable bytes are unchanged. For stock ELF/PE/Mach-O on Linux/macOS, set REA_GHIDRA_CHECKPOINT_DIR to a private absolute directory before starting REA (restart MCP after changing its startup environment).
+- Cancelling an active Ghidra read request stops only that request when Ghidra answers it within 2000 ms, as a decompilation does (REA_GHIDRA_CANCEL_GRACE_MS, default). Cancelling an active edit (annotate_native_function, define_native_data_types, set_address_name, set_addresses_names), or a read Ghidra does not answer in time, terminates the ephemeral database and discards session annotations; the selected target remains open and the next provider query imports the original artifact again.
+- Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.
+- References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.
+- The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.
+- Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.
+- Synthetic Ghidra entry-point references without actionable memory sources are omitted.
+- The Java bridge serializes one function request per Program. Decompilation runs until completion or caller cancellation unless REA_GHIDRA_DECOMPILE_TIMEOUT_SECONDS sets a per-function limit. That limit stops the requested decompile without requesting session closure; caller cancellation requests session closure.
+- Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, DOS MZ images, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.
+- The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.
+- Windows sessions require the matching packaged Windows x64 native addon, local NTFS/ReFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.
+- The Ghidra Program references PDB prototypeenginef.pdb (GUID dcdbdc9c-4e21-4814-b479-a88144e6d71e, age (hex) 1, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion.
+
+Procedure:
+{
+  "address": "0x1075afb0",
+  "body": {
+    "available": true,
+    "contains_entry": true,
+    "non_contiguous": false,
+    "provenance": "ghidra-function-body-address-set",
+    "ranges": [
+      {
+        "end": "0x1075b30c",
+        "start": "0x1075afb0"
+      }
+    ],
+    "span_bytes": 861,
+    "total_bytes": 861
+  },
+  "classification": {
+    "external": false,
+    "provenance": "ghidra-function-manager",
+    "thunk": false,
+    "thunk_target": null
+  },
+  "locals": [],
+  "name": "FUN_1075afb0",
+  "signature": "undefined FUN_1075afb0()",
+  "symbol": {
+    "dynamic": false,
+    "external": false,
+    "primary": true,
+    "source": "default",
+    "type": "function"
+  }
+}
+
+Callers:
+[
+  {
+    "address": "0x1082a960",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": false,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x1082a9c1",
+          "start": "0x1082a960"
+        }
+      ],
+      "span_bytes": 98,
+      "total_bytes": 98
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_1082a960",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  },
+  {
+    "address": "0x10b9acd0",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x10b9af19",
+          "start": "0x10b9acd0"
+        },
+        {
+          "end": "0x10b9b57f",
+          "start": "0x10b9b54c"
+        }
+      ],
+      "span_bytes": 2224,
+      "total_bytes": 638
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_10b9acd0",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  }
+]
+
+Callees:
+[
+  {
+    "address": "0x1072d4b0",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": false,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x1072d4d1",
+          "start": "0x1072d4b0"
+        }
+      ],
+      "span_bytes": 34,
+      "total_bytes": 34
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_1072d4b0",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  },
+  {
+    "address": "0x10758a40",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": false,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x10758a53",
+          "start": "0x10758a40"
+        }
+      ],
+      "span_bytes": 20,
+      "total_bytes": 20
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_10758a40",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  },
+  {
+    "address": "0x10758ac0",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": false,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x10758af6",
+          "start": "0x10758ac0"
+        }
+      ],
+      "span_bytes": 55,
+      "total_bytes": 55
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_10758ac0",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  },
+  {
+    "address": "0x10758b00",
+    "body": {
+      "available": true,
+      "contains_entry": true,
+      "non_contiguous": false,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "end": "0x10758b08",
+          "start": "0x10758b00"
+        }
+      ],
+      "span_bytes": 9,
+      "total_bytes": 9
+    },
+    "classification": {
+      "external": false,
+      "provenance": "ghidra-function-manager",
+      "thunk": false,
+      "thunk_target": null
+    },
+    "name": "FUN_10758b00",
+    "symbol": {
+      "dynamic": false,
+      "external": false,
+      "primary": true,
+      "source": "default",
+      "type": "function"
+    }
+  }
+]
+
+Pseudocode facet (2842 code units reported by bundle metadata):
+-----
+
+void FUN_1075afb0(int param_1)
+
+{
+  undefined4 *in_ECX;
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  FUN_1072d4b0();
+  uVar2 = 0;
+  *in_ECX = pure3d::Light::vftable;
+  in_ECX[4] = 0;
+  in_ECX[5] = 0;
+  in_ECX[6] = 0;
+  in_ECX[0x32] = (float)(DAT_111bba24 >> 0x10 & 0xff) * 0.003921569;
+  in_ECX[0x33] = (float)(DAT_111bba24 >> 8 & 0xff) * 0.003921569;
+  in_ECX[0x34] = (float)(DAT_111bba24 & 0xff) * 0.003921569;
+  in_ECX[0x35] = (float)(DAT_111bba24 >> 0x18) * 0.003921569;
+  uVar3 = 0x3f800000;
+  in_ECX[0x36] = 0;
+  in_ECX[0x37] = 0;
+  in_ECX[0x38] = 0;
+  in_ECX[0x39] = 0;
+  in_ECX[0x3a] = 0;
+  in_ECX[0x3b] = 0x3f800000;
+  in_ECX[0x3c] = 0;
+  in_ECX[0x3d] = 0x3f800000;
+  in_ECX[0x3e] = 0;
+  in_ECX[0x3f] = 0x3f800000;
+  in_ECX[0x40] = 0;
+  in_ECX[0x41] = 0;
+  FUN_10758ac0();
+  in_ECX[0x4b] = 0x3f000000;
+  in_ECX[0x47] = uVar2;
+  in_ECX[0x4a] = uVar2;
+  in_ECX[0x4f] = uVar2;
+  in_ECX[0x4d] = 0;
+  in_ECX[0x4e] = 0;
+  in_ECX[0x50] = uVar2;
+  in_ECX[0x51] = uVar2;
+  in_ECX[0x52] = uVar3;
+  in_ECX[0x53] = uVar3;
+  in_ECX[0x54] = 0;
+  in_ECX[0x55] = 0;
+  *(undefined1 *)(in_ECX + 0x56) = 1;
+  *(undefined1 *)(in_ECX + 0x58) = 0;
+  in_ECX[0x59] = 0x400;
+  in_ECX[0x5a] = uVar2;
+  in_ECX[0x5b] = 0x38d1b717;
+  *(undefined1 *)(in_ECX + 0x5c) = 0;
+  in_ECX[0x5e] = 0;
+  in_ECX[0x60] = uVar3;
+  in_ECX[0x61] = uVar3;
+  *(undefined1 *)(in_ECX + 100) = 1;
+  in_ECX[0x5d] = 0xffffffff;
+  in_ECX[0x65] = uVar3;
+  in_ECX[0x66] = uVar2;
+  in_ECX[0x67] = uVar2;
+  in_ECX[0x70] = uVar2;
+  in_ECX[0x6f] = uVar2;
+  in_ECX[0x6e] = uVar2;
+  in_ECX[0x6d] = uVar2;
+  in_ECX[0x6c] = uVar2;
+  in_ECX[0x6b] = uVar2;
+  in_ECX[0x6a] = uVar2;
+  in_ECX[0x69] = uVar2;
+  in_ECX[0x68] = uVar2;
+  in_ECX[0x79] = uVar2;
+  in_ECX[0x78] = uVar2;
+  in_ECX[0x77] = uVar2;
+  in_ECX[0x76] = uVar2;
+  in_ECX[0x75] = uVar2;
+  in_ECX[0x74] = uVar2;
+  in_ECX[0x73] = uVar2;
+  in_ECX[0x72] = uVar2;
+  in_ECX[0x71] = uVar2;
+  in_ECX[0x82] = uVar2;
+  in_ECX[0x81] = uVar2;
+  in_ECX[0x80] = uVar2;
+  in_ECX[0x7f] = uVar2;
+  in_ECX[0x7e] = uVar2;
+  in_ECX[0x7d] = uVar2;
+  in_ECX[0x7c] = uVar2;
+  in_ECX[0x7b] = uVar2;
+  in_ECX[0x7a] = uVar2;
+  in_ECX[0x83] = 0xffffffff;
+  in_ECX[99] = param_1;
+  in_ECX[0x84] = 0;
+  *(undefined2 *)(in_ECX + 0x85) = 0xffff;
+  *(undefined1 *)((int)in_ECX + 0x216) = 0;
+  in_ECX[0x57] = 0;
+  if (param_1 == 2) {
+    uVar1 = 0xbf800000;
+  }
+  else if (param_1 == 3) {
+    uVar1 = 0x40c90fdb;
+  }
+  else {
+    if (param_1 == 4) {
+      in_ECX[0x48] = 0x3f860a92;
+      in_ECX[0x49] = 0x3e860a92;
+      FUN_10758b00(0);
+      FUN_10758a40();
+      return;
+    }
+    uVar1 = 0x40c90fdb;
+    in_ECX[0x4a] = uVar3;
+  }
+  in_ECX[0x48] = uVar1;
+  in_ECX[0x49] = uVar2;
+  FUN_10758b00(0);
+  FUN_10758a40();
+  return;
+}
+
+
+-----
