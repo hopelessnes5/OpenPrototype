@@ -4,6 +4,27 @@
 
 using namespace prototype_research;
 
+struct CallbackObservation {
+    std::uintptr_t this_address = 0;
+    std::uintptr_t argument_address = 0;
+    unsigned calls = 0;
+    Camera* camera = nullptr;
+    bool matrix_was_captured_before_callback = false;
+};
+
+static void test_conditional_camera_callback(std::uintptr_t this_address,
+                                             std::uintptr_t argument_address,
+                                             void* user_data) {
+    auto& observation = *static_cast<CallbackObservation*>(user_data);
+    observation.this_address = this_address;
+    observation.argument_address = argument_address;
+    ++observation.calls;
+    observation.matrix_was_captured_before_callback =
+        observation.camera->transforms.by_id[transform_ids[0]].values[0] == 99.0f;
+    // Test-defined behavior: mutate this matrix to demonstrate callback timing.
+    observation.camera->transforms.by_id[transform_ids[0]].values[0] = 77.0f;
+}
+
 int main() {
     Camera camera;
     camera.state.word_18 = 0x11;
@@ -18,7 +39,10 @@ int main() {
     }
 
     ViewSource source{{1.0f, 2.0f, 3.0f}};
-    RenderContext context{nullptr, &source, &camera};
+    CallbackObservation callback_observation;
+    callback_observation.camera = &camera;
+    RenderContext context{nullptr, &source, &camera, 0x1000,
+                          test_conditional_camera_callback, &callback_observation};
     ViewGlobals globals;
     render_main_view(context, globals, false);
 
@@ -43,11 +67,16 @@ int main() {
     assert(globals.last_view_id == 1);
     assert(camera.records[1].eye.x == 4.0f && camera.records[1].eye.z == 6.0f);
 
-    // The boolean parameter invalidates the first transform before capture.
+    // The flag calls the opaque helper before fetching transforms. Its effect
+    // is defined here by the test callback, not inferred from binary evidence.
     camera.transforms.by_id[transform_ids[0]].values[0] = 99.0f;
     render_main_view(context, globals, true);
     assert(globals.last_view_id == 2);
-    assert(camera.records[2].transforms[0].values[0] == 0.0f);
+    assert(callback_observation.calls == 1);
+    assert(callback_observation.this_address == 0x1088);
+    assert(callback_observation.argument_address == 0x1058);
+    assert(callback_observation.matrix_was_captured_before_callback);
+    assert(camera.records[2].transforms[0].values[0] == 77.0f);
     assert(camera.records[2].transforms[1].values[0] == 2.0f);
 
     // Eight slots only. A full camera returns 0xFFFFFFFF but still sets the

@@ -40,8 +40,11 @@ struct TransformStore {
     std::array<Matrix4, 0x21> by_id{};
 
     Matrix4 get(unsigned id) const { return by_id[id]; }
-    void invalidate(unsigned id) { by_id[id] = Matrix4{}; }
 };
+
+using ConditionalCameraCallback = void (*)(std::uintptr_t this_address,
+                                           std::uintptr_t argument_address,
+                                           void* user_data);
 
 // The two view descriptors read from camera +0x48 +0xB0 and +0xC0.
 struct RendererViewDescriptor {
@@ -148,16 +151,26 @@ struct RenderContext {
     const ViewSource* at_4 = nullptr;
     const ViewSource* at_8 = nullptr;
     Camera* camera = nullptr; // holder +0xD8, supplied by 0x10710B40
+    std::uintptr_t holder_address = 0;
+    ConditionalCameraCallback conditional_camera_callback = nullptr;
+    void* conditional_camera_user_data = nullptr;
 };
 
 // Reconstruction of 0x10754D50. The six transforms are fetched from the
 // camera, the eye is taken from the selected view source, and the resulting
 // request is sent to 0x10728E30. `force` models the boolean parameter that
-// makes the original invalidate the transform at camera +0x48 +0x10.
+// makes the original call 0x1060F670 with the observed this/argument addresses.
+// The helper's meaning remains unknown.
 void render_main_view(RenderContext& context, ViewGlobals& globals, bool force = false) {
     Camera* camera = context.camera;
     if (camera == nullptr) return;
-    if (force) camera->transforms.invalidate(transform_ids[0]);
+    if (force && context.conditional_camera_callback != nullptr) {
+        // 0x10754D50 sets ECX = holder+0x88 and passes holder+0x58.
+        // Callback semantics are supplied by the model's caller.
+        context.conditional_camera_callback(context.holder_address + 0x88,
+                                            context.holder_address + 0x58,
+                                            context.conditional_camera_user_data);
+    }
 
     const ViewSource* source = context.at_8 != nullptr ? context.at_8 : context.at_4;
 
