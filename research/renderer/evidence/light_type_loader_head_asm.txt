@@ -1,0 +1,123 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 10b9ad3c .. 10b9aece ---
+10b9ad3c  MOV ECX,dword ptr [ESI + 0x284]
+10b9ad42  PUSH 0x1
+10b9ad44  PUSH 0x4
+10b9ad46  PUSH 0x1
+10b9ad48  LEA EAX,[ESP + 0x34]
+10b9ad4c  PUSH EAX
+10b9ad4d  CALL 0x1060b260
+10b9ad52  PUSH 0x1
+10b9ad54  PUSH 0x4
+10b9ad56  PUSH 0x1
+10b9ad58  LEA ECX,[ESP + 0x20]
+10b9ad5c  PUSH ECX
+10b9ad5d  MOV ECX,dword ptr [ESI + 0x284]
+10b9ad63  CALL 0x1060b260
+10b9ad68  MOV EAX,dword ptr [ESP + 0x14]
+10b9ad6c  SUB EAX,0x1
+10b9ad6f  JZ 0x10b9ad90
+10b9ad71  SUB EAX,0x1
+10b9ad74  JZ 0x10b9ad89
+10b9ad76  SUB EAX,0x1
+10b9ad79  JZ 0x10b9ad82
+10b9ad7b  MOV EDI,0x1
+10b9ad80  JMP 0x10b9ad95
+10b9ad82  MOV EDI,0x4
+10b9ad87  JMP 0x10b9ad95
+10b9ad89  MOV EDI,0x2
+10b9ad8e  JMP 0x10b9ad95
+10b9ad90  MOV EDI,0x3
+10b9ad95  PUSH 0x228
+10b9ad9a  CALL 0x106e2930
+10b9ad9f  ADD ESP,0x4
+10b9ada2  TEST EAX,EAX
+10b9ada4  JZ 0x10b9adb2
+10b9ada6  PUSH EDI
+10b9ada7  MOV ECX,EAX
+10b9ada9  CALL 0x1075afb0
+10b9adae  MOV EDI,EAX
+10b9adb0  JMP 0x10b9adb4
+10b9adb2  XOR EDI,EDI
+10b9adb4  LEA EDX,[ESP + 0xe8]
+10b9adbb  PUSH EDX
+10b9adbc  MOV ECX,EDI
+10b9adbe  CALL 0x1072d520
+10b9adc3  MOV ECX,dword ptr [ESI + 0x284]
+10b9adc9  PUSH 0x1
+10b9adcb  PUSH 0x4
+10b9adcd  PUSH 0x1
+10b9adcf  LEA EAX,[ESP + 0x20]
+10b9add3  PUSH EAX
+10b9add4  CALL 0x1060b260
+10b9add9  MOV EAX,dword ptr [ESP + 0x14]
+10b9addd  MOVSS XMM0,dword ptr [0x10d98924]
+10b9ade5  MOV ECX,EAX
+10b9ade7  SHR ECX,0x10
+10b9adea  AND ECX,0xff
+10b9adf0  MOV EDX,EAX
+10b9adf2  CVTSI2SS XMM1,ECX
+10b9adf6  MULSS XMM1,XMM0
+10b9adfa  MOVSS dword ptr [ESP + 0x6c],XMM1
+10b9ae00  SHR EDX,0x8
+10b9ae03  AND EDX,0xff
+10b9ae09  MOV ECX,EAX
+10b9ae0b  CVTSI2SS XMM1,EDX
+10b9ae0f  MULSS XMM1,XMM0
+10b9ae13  MOVSS dword ptr [ESP + 0x70],XMM1
+10b9ae19  AND ECX,0xff
+10b9ae1f  CVTSI2SS XMM1,ECX
+10b9ae23  MULSS XMM1,XMM0
+10b9ae27  MOVSS dword ptr [ESP + 0x74],XMM1
+10b9ae2d  SHR EAX,0x18
+10b9ae30  LEA EDX,[ESP + 0x6c]
+10b9ae34  CVTSI2SS XMM1,EAX
+10b9ae38  MULSS XMM1,XMM0
+10b9ae3c  PUSH EDX
+10b9ae3d  MOV ECX,EDI
+10b9ae3f  MOVSS dword ptr [ESP + 0x7c],XMM1
+10b9ae45  CALL 0x107582d0
+10b9ae4a  MOV ECX,dword ptr [ESI + 0x284]
+10b9ae50  PUSH 0x1
+10b9ae52  PUSH 0x4
+10b9ae54  PUSH 0x1
+10b9ae56  LEA EAX,[ESP + 0x30]
+10b9ae5a  PUSH EAX
+10b9ae5b  CALL 0x1060b260
+10b9ae60  PUSH 0x1
+10b9ae62  PUSH 0x4
+10b9ae64  PUSH 0x1
+10b9ae66  LEA ECX,[ESP + 0x28]
+10b9ae6a  PUSH ECX
+10b9ae6b  MOV ECX,dword ptr [ESI + 0x284]
+10b9ae71  CALL 0x1060b260
+10b9ae76  MOV ECX,dword ptr [ESI + 0x284]
+10b9ae7c  PUSH 0x1
+10b9ae7e  PUSH 0x4
+10b9ae80  PUSH 0x1
+10b9ae82  LEA EDX,[ESP + 0x20]
+10b9ae86  PUSH EDX
+10b9ae87  CALL 0x1060b260
+10b9ae8c  FLD float ptr [ESP + 0x14]
+10b9ae90  SUB ESP,0xc
+10b9ae93  FSTP float ptr [ESP + 0x8]
+10b9ae97  MOV ECX,EDI
+10b9ae99  FLD float ptr [ESP + 0x28]
+10b9ae9d  FSTP float ptr [ESP + 0x4]
+10b9aea1  FLD float ptr [ESP + 0x30]
+10b9aea5  FSTP float ptr [ESP]
+10b9aea8  CALL 0x107584f0
+10b9aead  MOV ECX,dword ptr [ESI + 0x284]
+10b9aeb3  PUSH 0x1
+10b9aeb5  PUSH 0x4
+10b9aeb7  PUSH 0x1
+10b9aeb9  LEA EAX,[ESP + 0x20]
+10b9aebd  PUSH EAX
+10b9aebe  CALL 0x1060b260
+10b9aec3  CMP dword ptr [ESP + 0x14],0x0
+10b9aec8  SETNZ CL
+10b9aecb  PUSH ECX
+10b9aecc  MOV ECX,EDI
+10b9aece  CALL 0x107582b0

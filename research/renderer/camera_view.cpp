@@ -2,20 +2,24 @@
 // prototypeenginef.dll D331:
 //   0x10754D50  render_main_view (the caller of 0x10728E30)
 //   0x10728E30  create/update a render view, returning its slot index
-//   0x10710B40  returns the camera pointer stored at holder +0xD8
+//   0x10710B40  returns the view-record owner stored at holder +0xD8
 // Image base 0x10000000. Research model only: not the original source, not an
 // ABI overlay and not code for injection into the game.
 //
 // Evidence extracted from our own Ghidra project on 12 December 2026:
 //   research/renderer/evidence/camera_view.txt     (decompiled functions)
 //   research/renderer/evidence/camera_view_asm.txt (instruction check)
+//   research/renderer/evidence/camera_helpers_asm.txt (helper bodies)
+//   research/renderer/evidence/camera_plane_math_asm.txt (plane transform)
 // The instructions confirm MOVSS reads from +0xC0/+0xC4/+0xC8 in 0x10754D50
-// and the 0x10-byte float4 copy stride in 0x10728E30. Names of the
-// transform slots and of the metadata words are still guesses: the binary
-// only shows their offsets.
+// and the 0x10-byte float4 copy stride in 0x10728E30. The helper bodies show
+// that 0x106DCC00 builds a world-space plane for a side ID. The exact semantic
+// labels of the six returned side records and record metadata remain
+// hypotheses beyond their observed offsets.
 #include "light_selection.cpp"
 
 #include <array>
+#include <cassert>
 #include <cstddef>
 #include <cstdint>
 
@@ -25,7 +29,7 @@ constexpr unsigned max_views = 8;
 constexpr unsigned no_view = 0xFFFFFFFFu;
 constexpr unsigned view_plane_count = 6;
 
-// The six IDs passed to 0x106DCC00 by 0x10754D50. Their meaning is unknown.
+// The six side IDs passed to 0x106DCC00 by 0x10754D50.
 constexpr std::array<unsigned, view_plane_count> view_plane_ids{0x10u, 0x20u, 8u, 4u, 1u, 2u};
 
 // Each output occupies 0x10 bytes. The binary copies these four-float records
@@ -34,17 +38,26 @@ struct Float4 {
     std::array<float, 4> values{};
 };
 
-// 0x10710B40 reads camera = holder +0xD8; 0x106DCC00 writes one float4 for
-// each supplied ID. The mapping from IDs to storage is modelled directly.
-struct TransformStore {
+// The selected context object is passed as `this` to 0x106DCC00, which uses
+// GetPlane and the matrix at +0x90 to write a world plane (four floats) for
+// each side ID. Array indexing by ID is a convenient model, not an ABI layout
+// claim.
+struct WorldPlaneStore {
     std::array<Float4, 0x21> by_id{};
 
     Float4 get(unsigned id) const { return by_id[id]; }
 };
 
-using ConditionalCameraCallback = void (*)(std::uintptr_t this_address,
-                                           std::uintptr_t argument_address,
-                                           void* user_data);
+// Selected from context+8, or context+4 when +8 is null. The eye is read at
+// +0xC0/+0xC4/+0xC8; 0x106DCC00 is also called with this object as `this`.
+struct ViewSource {
+    WorldPlaneStore planes;
+    Vec3 eye{0.0f, 0.0f, 0.0f};
+};
+
+using ConditionalCopyCallback = void (*)(std::uintptr_t destination_address,
+                                         std::uintptr_t source_address,
+                                         void* user_data);
 
 // The two view descriptors read from camera +0x48 +0xB0 and +0xC0.
 struct RendererViewDescriptor {
@@ -76,7 +89,6 @@ struct ViewRecord {
 };
 
 struct Camera {
-    TransformStore transforms;
     CameraState state;
     RendererViewDescriptor primary_view;
     RendererViewDescriptor secondary_view;
@@ -142,38 +154,39 @@ unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
     return slot;
 }
 
-// The view/camera data selected by context +8, or by context +4 when +8 is
-// null. The eye is read from +0xC0/+0xC4/+0xC8 (confirmed by instructions).
-struct ViewSource {
-    Vec3 eye{0.0f, 0.0f, 0.0f};
-};
-
 struct RenderContext {
     const ViewSource* at_4 = nullptr;
     const ViewSource* at_8 = nullptr;
     Camera* camera = nullptr; // holder +0xD8, supplied by 0x10710B40
     std::uintptr_t holder_address = 0;
-    ConditionalCameraCallback conditional_camera_callback = nullptr;
-    void* conditional_camera_user_data = nullptr;
+    ConditionalCopyCallback conditional_copy_callback = nullptr;
+    void* conditional_copy_user_data = nullptr;
 };
 
-// Reconstruction of 0x10754D50. The six float4 records are fetched from the
-// camera, the eye is taken from the selected view source, and the resulting
+// Reconstruction of 0x10754D50. The six float4 records and eye are fetched
+// from the selected view source, while view records belong to the holder's
+// separate owner object, and the resulting
 // request is sent to 0x10728E30. `force` models the boolean parameter that
-// makes the original call 0x1060F670 with the observed this/argument addresses.
-// The helper's meaning remains unknown.
+// makes the original call 0x1060F670, whose body copies a byte count derived
+// as *(uint32_t*)this >> 3. A bitset interpretation is an inference, not a
+// type established directly by these instructions.
 void render_main_view(RenderContext& context, ViewGlobals& globals, bool force = false) {
     Camera* camera = context.camera;
     if (camera == nullptr) return;
-    if (force && context.conditional_camera_callback != nullptr) {
+    if (force && context.conditional_copy_callback != nullptr) {
         // 0x10754D50 sets ECX = holder+0x88 and passes holder+0x58.
-        // Callback semantics are supplied by the model's caller.
-        context.conditional_camera_callback(context.holder_address + 0x88,
-                                            context.holder_address + 0x58,
-                                            context.conditional_camera_user_data);
+        // The destination/source address expressions are observed. The
+        // The pointed-to objects' layouts and contents are outside this model.
+        context.conditional_copy_callback(context.holder_address + 0x88,
+                                          context.holder_address + 0x58,
+                                          context.conditional_copy_user_data);
     }
 
     const ViewSource* source = context.at_8 != nullptr ? context.at_8 : context.at_4;
+    // The binary dereferences this source for all six 0x106DCC00 calls and
+    // for the eye reads. Non-null is a caller precondition; null behavior is
+    // intentionally unspecified in this reconstruction.
+    assert(source != nullptr);
 
     ViewRequest request;
     request.state = &camera->state;
@@ -182,9 +195,9 @@ void render_main_view(RenderContext& context, ViewGlobals& globals, bool force =
     request.camera_word_18 = camera->word_18;
     request.light_pointer_count = (camera->pointer_end - camera->pointer_begin) / 4u;
     for (unsigned i = 0; i < view_plane_count; ++i) {
-        request.view_planes[i] = camera->transforms.get(view_plane_ids[i]);
+        request.view_planes[i] = source->planes.get(view_plane_ids[i]);
     }
-    if (source != nullptr) request.eye = source->eye;
+    request.eye = source->eye;
 
     globals.last_view_id = create_or_update_view(*camera, request);
     globals.view_ready = true;

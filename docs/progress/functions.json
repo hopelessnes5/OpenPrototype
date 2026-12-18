@@ -129,7 +129,7 @@
       "subsystem": "Камера и виды",
       "status": "model",
       "source": "research/renderer/camera_view.cpp",
-      "note": "Выбор источника ctx+8/+4, шесть float4 по 16 байт."
+      "note": "Шесть float4 (16 B) от ctx+8/+4; view-slot owner отдельно из holder+0xD8."
     },
     {
       "address": "0x10728E30",
@@ -137,7 +137,7 @@
       "subsystem": "Камера и виды",
       "status": "model",
       "source": "research/renderer/camera_view.cpp",
-      "note": "8 слотов, шаг матрицы 0x40."
+      "note": "8 слотов; view содержит 6 float4 с шагом 0x10."
     },
     {
       "address": "0x10710B40",

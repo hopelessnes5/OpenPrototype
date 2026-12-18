@@ -126,21 +126,31 @@ float distance_from_eye(const Vec3& eye, const Light& light) {
     return std::sqrt(dz * dz + dy * dy + dx * dx);
 }
 
-// The first list is filled by CollectLights: 0x107565C0 reads owner +0x18,
-// 0x10756630 reads owner +0x08, and 0x107582C0 rejects lights whose +0x158
-// byte is zero. Duplicated pointers are kept by the engine.
-void collect_candidate_lights(const std::vector<const Light*>& at_18,
-                              const std::vector<const Light*>& at_08,
+// One pass of CollectLights (0x107565C0 or the second half of 0x10756630).
+// A full output buffer is detected only when an enabled light is encountered;
+// the binary then returns its current length, not the number skipped.
+int append_enabled_candidates(const std::vector<const Light*>& source,
                               LightList& candidates) {
+    const std::size_t begin_size = candidates.entries.size();
+    for (const Light* light : source) {
+        if (!light->flag_158) continue;
+        if (candidates.entries.size() == candidates.capacity)
+            return static_cast<int>(candidates.entries.size());
+        candidates.entries.push_back(light);
+    }
+    return static_cast<int>(candidates.entries.size() - begin_size);
+}
+
+// The first pass reads owner +0x18/+0x1C; the second reads +0x08/+0x0C.
+// 0x10756630 ignores the first pass's count and returns the second pass's
+// count (or current buffer length if that pass encounters a full buffer).
+// Duplicated pointers are kept by the engine.
+int collect_candidate_lights(const std::vector<const Light*>& at_18,
+                             const std::vector<const Light*>& at_08,
+                             LightList& candidates) {
     candidates.clear();
-    for (const Light* light : at_18) {
-        if (!light->flag_158) continue;
-        candidates.push_back(light);
-    }
-    for (const Light* light : at_08) {
-        if (!light->flag_158) continue;
-        candidates.push_back(light);
-    }
+    append_enabled_candidates(at_18, candidates);
+    return append_enabled_candidates(at_08, candidates);
 }
 
 // Reconstruction of 0x10718B30. The first pass takes spots and lights with

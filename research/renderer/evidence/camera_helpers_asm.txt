@@ -1,0 +1,58 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 1060f670 .. 1060f690 ---
+1060f670  MOV EAX,dword ptr [ECX + 0x8]
+1060f673  MOV ECX,dword ptr [ECX]
+1060f675  MOV EDX,dword ptr [ESP + 0x4]
+1060f679  MOV EDX,dword ptr [EDX + 0x8]
+1060f67c  SHR ECX,0x3
+1060f67f  PUSH ECX
+1060f680  PUSH EDX
+1060f681  PUSH EAX
+1060f682  CALL 0x10a884ee
+1060f687  ADD ESP,0xc
+1060f68a  RET 0x4
+1060f690  MOV EAX,dword ptr [ESP + 0x4]
+
+--- 106dcc00 .. 106dcc20 ---
+106dcc00  MOV EDX,dword ptr [ESP + 0x8]
+106dcc04  MOV EAX,dword ptr [ESP + 0x4]
+106dcc08  PUSH EDX
+106dcc09  PUSH EAX
+106dcc0a  CALL 0x106dca40
+106dcc0f  ADD ECX,0x90
+106dcc15  PUSH ECX
+106dcc16  MOV ECX,EDX
+106dcc18  CALL 0x107d8e10
+106dcc1d  RET 0x8
+106dcc20  CMP byte ptr [ECX + 0x10],0x0
+
+--- 10728fbf .. 1072901b ---
+10728fbf  CMP EBX,EDX
+10728fc1  JNC 0x1072901b
+10728fc3  MOV ECX,dword ptr [ESP + 0x20]
+10728fc7  MOV EAX,EBX
+10728fc9  SHL EAX,0x4
+10728fcc  LEA ECX,[EAX + ECX*0x1 + 0x4]
+10728fd0  LEA EAX,[EBP*0x8 + 0x0]
+10728fd7  SUB EAX,EBP
+10728fd9  LEA EAX,[EBX + EAX*0x2 + 0x4c]
+10728fdd  SHL EAX,0x4
+10728fe0  ADD EAX,ESI
+10728fe2  SUB EDX,dword ptr [ESP + 0x18]
+10728fe6  JMP 0x10728ff0
+10728ff0  FLD float ptr [ECX + -0x4]
+10728ff3  MOVSS XMM0,dword ptr [ECX + 0x8]
+10728ff8  FSTP float ptr [EAX + -0x8]
+10728ffb  ADD ECX,0x10
+10728ffe  FLD float ptr [ECX + -0x10]
+10729001  ADD EAX,0x10
+10729004  SUB EDX,0x1
+10729007  FSTP float ptr [EAX + -0x14]
+1072900a  FLD float ptr [ECX + -0xc]
+1072900d  MOVSS dword ptr [EAX + -0xc],XMM0
+10729012  FSTP float ptr [EAX + -0x10]
+10729015  JNZ 0x10728ff0
+10729017  MOV EDX,dword ptr [ESP + 0x24]
+1072901b  MOV EAX,dword ptr [ESP + 0x28]

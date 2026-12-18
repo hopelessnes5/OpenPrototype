@@ -38,6 +38,41 @@ int main() {
                                                         &point_not_cheap}));
     assert((vertex.entries == std::vector<const Light*>{&point_near, &point_middle, &point_far}));
 
+    // CollectLights uses bounded output storage. Each source pass stops when
+    // it reaches an enabled candidate while full; the second pass still runs
+    // after the first pass filled the list, and its return value is the final
+    // buffer length on overflow.
+    LightList bounded;
+    bounded.capacity = 2;
+    const int second_pass_count = collect_candidate_lights(
+        {&ambient, &spot_light}, {&point_far, &point_near}, bounded);
+    assert((bounded.entries == std::vector<const Light*>{&ambient, &spot_light}));
+    assert(second_pass_count == 2);
+
+    bounded.capacity = 1;
+    const int one_slot_count = collect_candidate_lights(
+        {&disabled, &ambient, &spot_light}, {&point_near}, bounded);
+    assert((bounded.entries == std::vector<const Light*>{&ambient}));
+    assert(one_slot_count == 1);
+
+    bounded.capacity = 0;
+    const int zero_capacity_count = collect_candidate_lights(
+        {&disabled}, {&point_far}, bounded);
+    assert(bounded.entries.empty());
+    assert(zero_capacity_count == 0);
+
+    bounded.capacity = 4;
+    const int no_second_pass_additions = collect_candidate_lights(
+        {&ambient, &spot_light}, {&disabled, &point_near}, bounded);
+    assert((bounded.entries == std::vector<const Light*>{&ambient, &spot_light, &point_near}));
+    assert(no_second_pass_additions == 1);
+
+    bounded.capacity = 4;
+    const int second_pass_addition_after_three_first_pass = collect_candidate_lights(
+        {&ambient, &spot_light, &point_far}, {&point_near}, bounded);
+    assert((bounded.entries == std::vector<const Light*>{&ambient, &spot_light, &point_far, &point_near}));
+    assert(second_pass_addition_after_three_first_pass == 1);
+
     // PushBack drops entries when a list is full, it does not grow the list.
     candidates.capacity = 2;
     active.capacity = 3;
