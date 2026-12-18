@@ -5,7 +5,7 @@
 и не являются ABI-оверлеями. SDK в `sdk/` — заготовка сканера сигнатур;
 хуки в процесс пока не ставятся (см. [HOOK_PATTERNS.md](HOOK_PATTERNS.md)).
 
-Все адреса — `prototypeenginef.dll` D331 (SHA-256
+Адреса в таблице моделей относятся к `prototypeenginef.dll` D331 (SHA-256
 `d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071`),
 image base `0x10000000`.
 
@@ -16,7 +16,7 @@ image base `0x10000000`.
 | `research/renderer/*.cpp` | Читаемые C++-модели блоков рендера (по одной теме на файл). |
 | `research/renderer/evidence/` | Псевдокод (`*.txt`) и инструкции (`*_asm.txt`), выгруженные из локального Ghidra-проекта. |
 | `research/renderer/tests/` | Тесты моделей; `run_tests.cmd` собирает и запускает всё через MSVC. |
-| `research/renderer/scripts/` | Ghidra-скрипты выгрузки: `ExtractFunctions.java` (в `analysis/ghidra/scripts/`), `ExportInstructionRanges.java`, `FindInstructionText.java`. |
+| `research/renderer/scripts/` | Скрипты Ghidra в Git — `ExportInstructionRanges.java`, `FindInstructionText.java`. |
 | `sdk/include/openprototype/` | SDK-заготовка: `pattern_scan.hpp` (уникальное совпадение сигнатуры), `engine_layout.hpp` (RVA-контракт). |
 | `sdk/tests/` | Офлайн-тест сканера на синтетическом образе. |
 | `docs/progress/functions.json` | Реестр адресов: статус `model` = есть C++-модель и тест. |
@@ -28,7 +28,8 @@ image base `0x10000000`.
 
 ```text
 PassContext ──► render_main_view (0x10754D50)
-                    │  камера ctx+8/+4, глаз +0xC0/+0xC4/+0xC8, 6 float4
+                    │  выбранный объект вида ctx+8/+4: глаз +0xC0..+0xC8 и 6 float4;
+                    │  отдельный владелец view-slot из holder+0xD8
                     ▼
               create view (0x10728E30) ──► 8 слотов записей
 PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
@@ -58,11 +59,12 @@ PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
 
 | Файл | Адреса | Что воспроизводит |
 | --- | --- | --- |
+| [light_ctor.cpp](../research/renderer/light_ctor.cpp) | `0x1075AFB0` | Инициализация полей и ветви по [типу света](../research/renderer/light_type_origin.ru.md). |
 | `light_fields.cpp` | `0x107582D0`, `0x10758310/350`, `0x107583C0/410`, `0x107584F0` | Setters полей Light и маски `+0x174`. |
 | `light_collection.cpp` | `0x10718B30` (ранняя схема) | Три списка и сортировка малых диапазонов. |
-| `light_selection.cpp` | `0x10718B30`, `0x10718A00`→`std::sort` | Уточнённая модель Fill; типы, cheap, decay. |
+| `light_selection.cpp` | `0x10718B30`, `0x10718A00`→`std::sort` | Два прохода сбора с общей ёмкостью, возврат второй фазы, затем Fill и сортировка. |
 | `vertex_lights.cpp` | `0x10718170`, `0x10717C60`; масштабы `0x10717990/D0` | Загрузка 5 вершинных констант, `w = 1/(range²)`. |
-| `camera_view.cpp` | `0x10754D50`, `0x10728E30`, `0x10710B40` | Главная камера и создание view. |
+| `camera_view.cpp` | `0x10754D50`, `0x10728E30`, `0x10710B40` | Источник глаза и плоскостей, отдельный владелец слота, условное копирование через callback. |
 | `visibility_frustum.cpp` | `0x107283A0` | Frustum-тест по маскам, box, плоскостям. |
 | `collect_lights.cpp` | `0x107565C0`, `0x10756630`, `0x107582C0` | Два прохода сбора кандидатов. |
 | `spot_cone.cpp` | `0x10758D10`, `0x10758B20/B50` | Коэффициенты конуса при бите `0x20`. |
@@ -80,16 +82,16 @@ PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
 
 ## Evidence
 
-- `*_asm.txt` — инструкции (проверка смещений); остальные `*.txt` — псевдокод.
+- `*_asm.txt` — инструкции (проверка смещений); проверяйте также `*-asm.txt`. В `light_ctor_rea.txt` собраны материалы REA.
 - `light-getters-asm.txt` — сырые байты геттеров и статических float, прочитаны из DLL read-only.
 - Полные Ghidra-базы лежат локально в `analysis/ghidra/` и в репозиторий не входят.
 
-## Инструменты: REA 7.2.0
+## Историческая конфигурация анализа REA 7.2.0
 
 - Установлен из `F:\rea-rea-agents-7.2.0.zip` в `F:\Tools\rea-rea-agents-7.2.0`
   (`npm ci` + `build:cached`, Node 24), зарегистрирован в OpenCode
   (`opencode.json` → `scripts\rea.mjs`), `rea doctor`: opencode aligned,
-  Ghidra 12.2 healthy. Старый 7.1.0 оставлен для отката, живой MCP — 7.2.0.
+  Ghidra 12.2 healthy. Старый 7.1.0 оставлен для отката, на момент выгрузки использовался MCP 7.2.0.
 - Инструкции REA, которые применяем: по псевдокоду без отладочной информации
   фиксировать layout типами (`define_native_data_types`) и прототипом, а
   имена полей считать гипотезой (`signature_source: user_defined`) и сверять

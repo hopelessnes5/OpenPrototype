@@ -9,6 +9,10 @@
 и [light-helpers.txt](../research/renderer/evidence/light-helpers.txt).
 Читаемая модель: [light_collection.cpp](../research/renderer/light_collection.cpp).
 
+## Как читать журнал
+
+[Разбор загрузчика и конструктора](../research/renderer/light_type_origin.ru.md) связывает входное слово с полем `+0x18C`. Для сравнения поведения двух фаз сбора см. [тест отбора](../research/renderer/tests/light_selection_test.cpp) и [тест сбора](../research/renderer/tests/collect_lights_test.cpp). Выводы тестов ниже относятся к этапам добавления моделей. Полный текущий состав задаёт [run_tests.cmd](../research/renderer/tests/run_tests.cmd).
+
 ## Что наблюдается в двоичном коде
 
 В `0x10718B30` сбрасываются концы трёх массивов указателей объекта
@@ -48,6 +52,34 @@
 `+0x158`, ограничены вместимостью выходного массива и не устраняют
 повторяющиеся указатели. Смысл этого байта и происхождение двух исходных
 диапазонов по-прежнему не установлены.
+
+### Проверка фильтра кандидатов по `+0x158`
+
+Повторно выгружены инструкции из сохранённой базы для геттера
+`0x107582C0`, первого прохода `0x107565C0` и объединяющего
+`0x10756630`; полный короткий листинг:
+[light_158_collection_asm.txt](../research/renderer/evidence/light_158_collection_asm.txt).
+Экспорт ограничен этими диапазонами и выполнен с `-readOnly -noanalysis`.
+
+`0x107582C0` читает байт `this+0x158` и возвращает его
+(`0x107582C0..0x107582C6`). `0x107565C0` обходит указатели из диапазона
+владельца `+0x18..+0x1C` с шагом 4 байта, вызывает геттер для каждого объекта
+и пропускает записи с нулевым флагом. `0x10756630` сначала вызывает этот
+проход, затем тем же способом обходит диапазон `+0x08..+0x0C`. Ненулевой
+флаг разрешает добавление указателя в выходной `LightList`; дубликаты не
+сравниваются. При достижении конца выходного буфера запись не производится,
+и функция сразу возвращает текущую заполненность буфера (разность end-begin,
+делённую на 4), а не число оставшихся подходящих источников. Если буфер не
+переполнен, возвращается число добавленных проходом записей.
+
+После сверки `collect_candidate_lights()` в `light_selection.cpp` уточнён:
+проходы теперь ограничивают запись ёмкостью `LightList`, останавливаются при
+первом подходящем источнике после заполнения и сохраняют наблюдаемое значение
+возврата второго прохода (`0x10756630`). Пограничные ёмкости, два входных
+диапазона и ненулевые/нулевые записи проверяются в
+`tests/light_selection_test.cpp`. Эти инструкции подтверждают только
+предикат «байт ненулевой» и механизм вставки, но не семантику флага,
+происхождение исходных диапазонов или runtime-поведение.
 
 Точечный поиск инструкций в интервале `0x10700000..0x10800000` и проверка
 кандидатов обнаружили setter `0x107582B0`, записывающий переданный байт
@@ -238,7 +270,7 @@ DLL D331 сопоставила адреса с шаблонами VC8 STL: `0x1
 
 [Тест](../research/renderer/tests/vertex_lights_test.cpp) проверяет очистку
 слотов, расчёт затухания и цвета, оба режима масштаба, режим выключенного
-выбора и ограничение в пять источников. Текущий вывод
+выбора и ограничение в пять источников. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -268,26 +300,39 @@ spot_cone_test: PASS
 переносит шесть записей по 16 байт. Сам helper принимает count как аргумент;
 модель ограничена наблюдаемой формой этого caller и хранит элементы как
 `float4`, не как матрицы 4x4.
-Внешний проект называет `0x106DCC00` `Camera::GetWorldPlane`, что согласуется
-с четырьмя float на запись, но это имя остаётся гипотезой до сверки тела
-функции в DLL. По этому материалу написана
+В дополнительном [инструкционном экспорте](../research/renderer/evidence/camera_helpers_asm.txt)
+тело `0x106DCC00` подтверждает вызов `0x106DCA40(this, side, out)`, затем
+`0x107D8E10(out, this+0x90)`; ветви `0x106DCA40` записывают нормаль и `d`
+для стороны, а `0x107D8D50` использует компоненты нормали, `d` и строку
+переноса матрицы для вычисления преобразованной плоскости
+([зависимые инструкции](../research/renderer/evidence/camera_plane_math_asm.txt),
+`0x107D8D50–0x107D8DFE`). Выходные `float4` поэтому
+получаются из выбранного `context+8/+4` объекта. Отдельный владелец view-slot,
+возвращаемый `0x10710B40`, используется для записи view, не как источник этих
+шести значений. Стороннее имя `pure3d::Camera::GetWorldPlane` согласуется с
+инструкциями, но остаётся внешней гипотезой о символе/типе. По этому материалу написана
 [модель](../research/renderer/camera_view.cpp) `render_main_view` и создания
 записи view: шесть `float4` с ID `0x10, 0x20, 8, 4, 1, 2`, восемь слотов,
 возврат `0xFFFFFFFF` при отсутствии свободного слота, запись глаза и
-метаданных, установка флага готовности. Назначение самих ID матриц и слов
-метаданных остаётся гипотезой: по инструкциям видны только смещения.
+метаданных, установка флага готовности. ID — side masks из `0x106DCA40`;
+словам метаданных здесь даны нейтральные имена по смещениям.
 
 [Тест](../research/renderer/tests/camera_view_test.cpp) проверяет выбор
-источника, перенос глаза и шести `float4`, условный callback, заполнение восьми
+источника, перенос глаза и шести `float4`, вызов bitset-copy callback,
+заполнение восьми
 слотов и поведение при переполнении. Уточнение модели: при ненулевом
 булевом параметре инструкции передают в `0x1060F670` `ECX = holder+0x88`
-и аргумент `holder+0x58` ([инструкции](../research/renderer/evidence/camera_view_asm.txt),
-`0x10754D6E–0x10754D78`). Поэтому модель вызывает callback с этими двумя
-адресами; callback задан самой моделью/тестом. Семантика `0x1060F670` и
-`0x106DCC00` по-прежнему не установлена; элементы описаны нейтральным типом
-`float4`, а матричная интерпретация удалена. Полный прогон
+и аргумент `holder+0x58` (`camera_view_asm.txt`, `0x10754D6E–0x10754D78`).
+Тело `0x1060F670` копирует `*(uint32_t*)this >> 3` байт от указателя
+`arg+0x8` в указатель `this+0x8`
+([экспорт](../research/renderer/evidence/camera_helpers_asm.txt),
+`0x1060F670–0x1060F68A`), имя `BitSet::CopyFrom` взято из внешней реконструкции и остаётся гипотезой.
+Модельный callback получает оба адреса, но не выдумывает layout объектов bitset.
+Предусловие вызова — ненулевой выбранный источник. При пустом `context+8` код разыменовывает запасной указатель из `context+4`.
+Стороннее имя класса не доказывает точное исходное имя, а layout bitset не
+моделируется. Элементы записей описаны типом `float4`, не матрицами. Полный прогон
 `research/renderer/tests/run_tests.cmd` завершился
-с кодом 0; `git diff --check` ошибок не дал. Текущий вывод
+с кодом 0; `git diff --check` ошибок не дал. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -319,7 +364,7 @@ spot_cone_test: PASS
 [Модель](../research/renderer/collect_lights.cpp) воспроизводит оба прохода и
 эти правила возврата; [тест](../research/renderer/tests/collect_lights_test.cpp)
 проверяет фильтр по `+0x158`, порядок двух источников, дубликаты, ограничение
-ёмкости и пустые входы. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+ёмкости и пустые входы. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -369,7 +414,7 @@ decay-геттеров получают `ECX = light+0x108`; `0x10758B20` воз
 [Модель](../research/renderer/shader_matrix_build.cpp) и
 [тест](../research/renderer/tests/shader_matrix_build_test.cpp) проверяют
 запись вектора, все индексы матриц и отсутствие записи в индексы 3/7/11.
-Текущий вывод `research/renderer/tests/run_tests.cmd`:
+Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -411,7 +456,7 @@ light_ctor_test: PASS
 
 [Модель](../research/renderer/shader_spot_tail.cpp) и
 [тест](../research/renderer/tests/shader_spot_tail_test.cpp) проверяют формулы
-конуса, запись углов, shadow-слово и clearing. Текущий вывод
+конуса, запись углов, shadow-слово и clearing. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -452,7 +497,7 @@ shader_spot_tail_test: PASS
 [Модель](../research/renderer/shader_light_constants.cpp) и
 [тест](../research/renderer/tests/shader_light_constants_test.cpp) проверяют
 разделение цвета, нулевую ветку, положение/направление, обратные значения и
-флаги типов. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+флаги типов. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -491,7 +536,7 @@ shader_light_constants_test: PASS
 [Модель](../research/renderer/pddi_light_upload.cpp) воспроизводит четыре
 записи и ветвления через injectable-сервисы;
 [тест](../research/renderer/tests/pddi_light_upload_test.cpp) проверяет цвет,
-направление, положение, диапазон и shadow-ветку. Текущий вывод
+направление, положение, диапазон и shadow-ветку. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -527,7 +572,7 @@ pddi_light_upload_test: PASS
 [Модель](../research/renderer/userdata_assignment.cpp) и
 [тест](../research/renderer/tests/userdata_assignment_test.cpp) проверяют
 порядок AddRef/Release, замену тем же объектом, присваивание нуля и очистку.
-Текущий вывод `research/renderer/tests/run_tests.cmd`:
+Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -566,7 +611,7 @@ userdata_assignment_test: PASS
 внутренние подробности потока и vtable остаются за injectable-сервисами.
 [Тест](../research/renderer/tests/inventory_texture_test.cpp) проверяет
 переключатель чтения, `has_next`, `advance`, оба пути `read_tag`, `end` и
-загрузку текстуры. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+загрузку текстуры. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -601,7 +646,7 @@ inventory_texture_test: PASS
 [Модель](../research/renderer/light_blend_controller.cpp) и
 [тест](../research/renderer/tests/light_blend_controller_test.cpp) проверяют
 взвешенное накопление, насыщение байтов, упаковку цвета и условие включения.
-Текущий вывод `research/renderer/tests/run_tests.cmd`:
+Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -634,7 +679,7 @@ light_blend_controller_test: PASS
 
 [Тест](../research/renderer/tests/light_loader_test.cpp) проверяет распаковку
 упакованного цвета, все основные теги, вложенные циклы, default-ветку и
-порядок чтения значений. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+порядок чтения значений. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -668,7 +713,7 @@ setters; имена самих меток остаются внешней гип
 [Модель](../research/renderer/light_animation.cpp) и
 [тест](../research/renderer/tests/light_animation_test.cpp) проверяют
 избирательность dispatch, распаковку цвета, откат времени при телепорте и
-отсутствие обновлений при нулевом свете. Текущий вывод
+отсутствие обновлений при нулевом свете. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -705,7 +750,7 @@ light_animation_test: PASS
 ёмкость 64, группы по три и оба пути отрисовки через injectable-сервисы;
 [тест](../research/renderer/tests/pddi_light_batch_test.cpp) проверяет сброс
 флагов, фильтр по радиусу и типу, нумерацию слотов, частичную группу и
-переключение пути. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+переключение пути. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -737,7 +782,7 @@ fallback `+0x04` и аргумент `+0x0C` в `0x1076E5A0`, а также го
 [Модель](../research/renderer/light_frame_driver.cpp) описывает порядок и
 ветвление через injectable-сервисы; [тест](../research/renderer/tests/light_frame_driver_test.cpp)
 проверяет порядок вызовов, включение и пропуск подготовки, выбор `+8`/`+4`
-и обход списка. Текущий вывод `research/renderer/tests/run_tests.cmd`:
+и обход списка. Вывод на этом этапе `research/renderer/tests/run_tests.cmd`:
 
 ```text
 light_collection_test: PASS
@@ -782,7 +827,7 @@ light_frame_driver_test: PASS
 
 [Тест](../research/renderer/tests/visibility_frustum_test.cpp) проверяет
 отбор по размеру и корректности box, отсечение плоскостью, пустую входную
-маску, второй 32-битный шаг и вырожденный box. Текущий вывод
+маску, второй 32-битный шаг и вырожденный box. Вывод на этом этапе
 `research/renderer/tests/run_tests.cmd`:
 
 ```text
@@ -797,7 +842,9 @@ collect_lights_test: PASS
 spot_cone_test: PASS
 ```
 
-## Что делает плагин
+## Внешнее сравнение с плагином на момент исследования
+
+Ссылки этого раздела требуют соседнего репозитория. Описанные фильтры относятся к плагину и не входят в модели OpenPrototype.
 
 1. После вызова оригинальной функции плагин копирует указатели преимущественно
    из первого массива `+0x04/+0x08`; к двум остальным обращается только если
