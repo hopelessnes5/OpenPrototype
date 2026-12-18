@@ -12,4 +12,7 @@ for %%T in (light_collection light_fields light_selection light_sort_equivalence
     "%OUT_DIR%\%%T_test.exe" || exit /b 1
     echo %%T_test: PASS
 )
+cl /nologo /EHsc /W3 /Fe:"%OUT_DIR%\sdk_pattern_scan_test.exe" "%TESTS_DIR%..\..\..\sdk\tests\pattern_scan_test.cpp" >nul || exit /b 1
+"%OUT_DIR%\sdk_pattern_scan_test.exe" || exit /b 1
+echo sdk_pattern_scan_test: PASS
 endlocal
