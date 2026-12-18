@@ -18,16 +18,26 @@ OUT_SVG = DOCS / "progress.svg"
 
 STATUS_LABEL = {
     "model": "Модель (C++)",
+    "covered": "Покрыто другой моделью",
     "planned": "Только evidence",
 }
+STATUS_COLOR = {
+    "model": "#2ea043",
+    "covered": "#58a6ff",
+    "planned": "#6e7681",
+}
+# Order for legend/footer
+STATUS_ORDER = ["model", "covered", "planned"]
 MODEL_STATUS = "model"
+COVERED_STATUS = "covered"
 GREEN = "#2ea043"
+BLUE = "#58a6ff"
 GREY = "#6e7681"
 
 WIDTH = 1000
 MARGIN = 16
 GAP = 16
-TITLE = "C++-модели в реестре"
+TITLE = "Изученные адреса рендера"
 
 
 def load_register():
@@ -60,11 +70,19 @@ def module_key(entry):
     return stem or "unknown"
 
 
+def counts(entries):
+    c = Counter(e["status"] for e in entries)
+    return c.get("model", 0), c.get("covered", 0), c.get("planned", 0), len(entries)
+
+
 def score(entries):
-    modeled = sum(1 for e in entries if e["status"] == MODEL_STATUS)
-    pct = 100.0 * modeled / len(entries)
-    # comma as decimal separator to match project style
-    return f"{pct:.1f}%  ({modeled}/{len(entries)})".replace(".", ",")
+    m, c, p, t = counts(entries)
+    parts = [f"модель {m}"]
+    if c:
+        parts.append(f"покрыто {c}")
+    if p:
+        parts.append(f"evidence {p}")
+    return " · ".join(parts) + f" / {t}"
 
 
 def prettify_module(name, width_px, font_size):
@@ -154,8 +172,9 @@ def partition_blocks(modules, x, y, w, h):
 
 def render_module_block(name, entries, x, y, w, h, out):
     out.append(f'<g><title>{escape(name)} — {escape(score(entries))}</title>')
-    # model entries first, then by address
-    ordered = sorted(entries, key=lambda e: (e["status"] != MODEL_STATUS, int(e["address"], 16)))
+    # model entries first, then covered, then planned, then by address
+    status_rank = {s: i for i, s in enumerate(STATUS_ORDER)}
+    ordered = sorted(entries, key=lambda e: (status_rank.get(e["status"], 99), int(e["address"], 16)))
     n = len(ordered)
     rows = min(n, max(1, round((n * h / w) ** 0.5))) if w > 0 else 1
     rows = max(1, rows)
@@ -169,7 +188,7 @@ def render_module_block(name, entries, x, y, w, h, out):
         for col, entry in enumerate(line):
             x0 = x + col * w // m
             x1 = x + (col + 1) * w // m
-            color = GREEN if entry["status"] == MODEL_STATUS else GREY
+            color = STATUS_COLOR.get(entry["status"], GREY)
             tip = (
                 f'{entry["address"]}  {entry["name"]} — {STATUS_LABEL[entry["status"]]}'
                 f' · {entry["source"]}'
@@ -220,18 +239,21 @@ def text(x, y, content, size=16, anchor="start"):
 def render(entries):
     groups = group_by_subsystem(entries)
     total = len(entries)
-    modeled = sum(1 for e in entries if e["status"] == MODEL_STATUS)
+    model_n, covered_n, planned_n, _ = counts(entries)
 
     parts = []
     # header
-    parts.append(text(MARGIN, 32, TITLE, 21))
-    parts.append('<rect x="410" y="7" width="222" height="36" rx="5" fill="#1b4529"/>')
-    parts.append(text(521, 32, score(entries), 22, anchor="middle"))
+    parts.append(text(MARGIN, 32, TITLE, 20))
+    badge = f"Моделей {model_n} · покрыто {covered_n} · всего {total}"
+    parts.append('<rect x="370" y="8" width="310" height="34" rx="5" fill="#1b4529"/>')
+    parts.append(text(525, 32, badge, 15, anchor="middle"))
     # legend
-    parts.append(f'<rect x="665" y="17" width="16" height="16" fill="{GREEN}"/>')
-    parts.append(text(689, 31, "Модель", 16))
-    parts.append(f'<rect x="758" y="17" width="16" height="16" fill="{GREY}"/>')
-    parts.append(text(782, 31, "Остальные адреса", 16))
+    parts.append(f'<rect x="700" y="17" width="14" height="14" fill="{GREEN}"/>')
+    parts.append(text(718, 30, "Модель", 13))
+    parts.append(f'<rect x="775" y="17" width="14" height="14" fill="{BLUE}"/>')
+    parts.append(text(793, 30, "Покрыто", 13))
+    parts.append(f'<rect x="858" y="17" width="14" height="14" fill="{GREY}"/>')
+    parts.append(text(876, 30, "Evidence", 13))
 
     y = 55
     i = 0
@@ -275,17 +297,18 @@ def render(entries):
         y += 43 + grid_h
 
     # footer
-    counts = Counter(e["status"] for e in entries)
-    modeled_n = counts.get("model", 0)
-    other_n = total - modeled_n
-    breakdown = f"Модель — {modeled_n}   ·   Остальные адреса — {other_n}"
-    parts.append(text(MARGIN, y + 18, breakdown, 15))
+    model_n, covered_n, planned_n, _ = counts(entries)
+    breakdown = (
+        f"Модель (C++) — {model_n}   ·   Покрыто другой моделью — {covered_n}"
+        f"   ·   Только evidence — {planned_n}   ·   Всего в реестре — {total}"
+    )
+    parts.append(text(MARGIN, y + 18, breakdown, 14))
     y += 26
     parts.append(text(
         MARGIN,
         y + 18,
-        "Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.",
-        15,
+        "Одна ячейка — один адрес из evidence этого проекта (не весь реверс игры). Карта не оценивает работоспособность в игре.",
+        13,
     ))
     height = y + 34
 
