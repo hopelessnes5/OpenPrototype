@@ -21,7 +21,7 @@ SDK-заготовка паттерн-хуков. Модели пока не в�
 паттернам — отдельный этап ([SDK](docs/HOOK_PATTERNS.md) пока разрешает сигнатуры
 только офлайн). Реестр ведётся вручную по моделям и evidence; карта обновляется
 командой `python tools/progress_map.py` из корня репозитория.
-История по дням: [docs/history.html](docs/history.html) (генерируется `python tools/progress_history.py`).
+[История прогресса](https://hopelessnes5.github.io/OpenPrototype/history.html).
 
 ## Проверка моделей
 
