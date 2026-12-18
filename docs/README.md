@@ -24,6 +24,7 @@
 - [progress.svg](progress.svg) — карта реестра адресов
   ([functions.json](progress/functions.json)); обновление:
   `python tools/progress_map.py`.
+- [history.html](history.html) — история по дням ([history.json](history.json)); обновляется: `python tools/progress_history.py`.
 
 ## Исследования и исходные данные
 

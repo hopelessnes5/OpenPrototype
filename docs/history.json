@@ -1,0 +1,47 @@
+[
+  {
+    "date": "2026-12-11",
+    "commit": "a08dff26a0dde065154829c44a52b6a3e57dae5d",
+    "done": 7,
+    "total": 43,
+    "percent": 16.3,
+    "covered": 1,
+    "change": null
+  },
+  {
+    "date": "2026-12-12",
+    "commit": "076e7a510a5778f1a5800c1ed4ee8af3c95db4de",
+    "done": 18,
+    "total": 53,
+    "percent": 34.0,
+    "covered": 6,
+    "change": 11
+  },
+  {
+    "date": "2026-12-13",
+    "commit": "a155a750f568ef1753c258b4c007f2a7cb8e9bbc",
+    "done": 22,
+    "total": 56,
+    "percent": 39.3,
+    "covered": 7,
+    "change": 4
+  },
+  {
+    "date": "2026-12-17",
+    "commit": "8935138063a67ce44579fb691ac429267a3020a2",
+    "done": 36,
+    "total": 70,
+    "percent": 51.4,
+    "covered": 7,
+    "change": 14
+  },
+  {
+    "date": "2026-12-18",
+    "commit": "de6773048ade3e4f3f923de07e60f34aa787078b",
+    "done": 37,
+    "total": 70,
+    "percent": 52.9,
+    "covered": 7,
+    "change": 1
+  }
+]

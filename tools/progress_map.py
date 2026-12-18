@@ -1,7 +1,7 @@
 ﻿"""Render the OpenPrototype function register as a standalone SVG.
 
+Treemap + tile-grid layout inspired by AnyPS5's progress map (own implementation).
 Reads docs/progress/functions.json and writes docs/progress.svg.
-The register is maintained by hand; this script only visualizes it.
 """
 from __future__ import annotations
 
@@ -21,22 +21,21 @@ STATUS_LABEL = {
     "covered": "Покрыто другой моделью",
     "planned": "Только evidence",
 }
-STATUS_COLOR = {
-    "model": "#2ea043",
-    "covered": "#58a6ff",
-    "planned": "#6e7681",
-}
+STATUS_COLOR = {"model": "#2ea043", "covered": "#58a6ff", "planned": "#6e7681"}
 STATUS_ORDER = ["model", "covered", "planned"]
-MODEL_STATUS = "model"
-COVERED_STATUS = "covered"
-GREEN = "#2ea043"
-BLUE = "#58a6ff"
-GREY = "#6e7681"
+GREEN, BLUE, GREY = "#2ea043", "#58a6ff", "#6e7681"
+BG, TEXT = "#0d1117", "#ffffff"
 
 WIDTH = 1000
 MARGIN = 16
-GAP = 16
-TITLE = "Изученные адреса рендера"
+GAP = 10
+PANEL_W = 484          # two panels + gap + margins = 16+484+10+484+6? we'll compute
+MAP_H = 280
+HEADER = 28
+GRID_COLS = 8
+GRID_TILE_W = 0  # computed
+GRID_TILE_H = 48
+GRID_GAP = 4
 
 
 def load_register():
@@ -55,13 +54,6 @@ def load_register():
     return entries
 
 
-def group_by_subsystem(entries):
-    groups = defaultdict(list)
-    for e in entries:
-        groups[e["subsystem"]].append(e)
-    return sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-
-
 def module_key(entry):
     src = entry.get("source", "")
     stem = Path(src.split("#")[0]).stem
@@ -73,8 +65,15 @@ def counts(entries):
     return c.get("model", 0), c.get("covered", 0), c.get("planned", 0), len(entries)
 
 
-def score(entries):
-    """Full breakdown for tooltips/titles."""
+def pct(model_n, total):
+    return 100.0 * model_n / total if total else 0.0
+
+
+def pct_str(model_n, total):
+    return f"{pct(model_n, total):.1f}%".replace(".", ",")
+
+
+def full_breakdown(entries):
     m, c, p, t = counts(entries)
     parts = [f"Модель {m}"]
     if c:
@@ -84,14 +83,109 @@ def score(entries):
     return " · ".join(parts) + f" / {t}"
 
 
-def short_score(entries):
-    """Compact panel caption: modelled/total."""
+def heading_line(name, entries):
     m, _c, _p, t = counts(entries)
-    return f"{m}/{t}"
+    return f"{name}: {pct_str(m, t)} ({m}/{t})"
 
 
-def prettify_module(name, width_px, font_size):
-    """Return a whole label that fits, or None if it doesn't."""
+def group_by_subsystem(entries):
+    groups = defaultdict(list)
+    for e in entries:
+        groups[e["subsystem"]].append(e)
+    return sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+
+
+def group_by_module(entries):
+    by = defaultdict(list)
+    for e in entries:
+        by[module_key(e)].append(e)
+    # keep stable order: larger first, then name
+    return sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+
+
+# --- squarify (own implementation) ---
+def _worst(row_areas, side):
+    s = sum(row_areas)
+    if s == 0 or side == 0:
+        return float("inf")
+    side2 = side * side
+    s2 = s * s
+    worst = 0.0
+    for a in row_areas:
+        if a == 0:
+            return float("inf")
+        r = max(side2 * a / s2, s2 / (side2 * a))
+        if r > worst:
+            worst = r
+    return worst
+
+
+def squarify(values, x, y, w, h):
+    """Return list of (x,y,w,h) for values, filling the rect."""
+    total = sum(values)
+    if total <= 0 or w <= 0 or h <= 0:
+        return [(x, y, 0, 0) for _ in values]
+    areas = [v * w * h / total for v in values]
+    rects = []
+    row = []
+    row_vals = []
+    i = 0
+    while i < len(areas):
+        a = areas[i]
+        side = min(w, h)
+        candidate = row + [a]
+        if not row or _worst(candidate, side) <= _worst(row, side):
+            row.append(a)
+            row_vals.append(values[i])
+            i += 1
+            continue
+        # place row
+        x, y, w, h = _place_row(row, x, y, w, h, rects)
+        row = []
+        row_vals = []
+    if row:
+        _place_row(row, x, y, w, h, rects)
+    return rects
+
+
+def _place_row(row, x, y, w, h, rects):
+    s = sum(row)
+    if w >= h:
+        thickness = s / h if h else 0
+        offset = 0.0
+        for a in row:
+            length = a / thickness if thickness else 0
+            rects.append((x, y + offset, thickness, length))
+            offset += length
+        return (x + thickness, y, w - thickness, h)
+    else:
+        thickness = s / w if w else 0
+        offset = 0.0
+        for a in row:
+            length = a / thickness if thickness else 0
+            rects.append((x + offset, y, length, thickness))
+            offset += length
+        return (x, y + thickness, w, h - thickness)
+
+
+# --- drawing helpers ---
+def esc(s):
+    return escape(str(s))
+
+
+def text(x, y, content, size, anchor="start", fill=TEXT):
+    return (
+        f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}" '
+        f'text-anchor="{anchor}">{esc(content)}</text>'
+    )
+
+
+def label_fits(label, width_px, font_size, pad=8):
+    # conservative estimate as requested
+    return len(label) * font_size * 0.62 <= (width_px - pad)
+
+
+def short_module_label(name, width_px, font_size):
     label = name.replace("_", " ")
     replacements = {
         "light frame driver": "frame driver",
@@ -114,10 +208,7 @@ def prettify_module(name, width_px, font_size):
         "camera view": "camera",
     }
     label = replacements.get(label, label)
-    # conservative width estimate: 0.62 * font_size per char, 8px padding
-    char_w = font_size * 0.62
-    capacity = max(0, int((width_px - 8) / char_w))
-    if len(label) <= capacity:
+    if label_fits(label, width_px, font_size):
         return label
     short = {
         "selection": "select",
@@ -136,108 +227,111 @@ def prettify_module(name, width_px, font_size):
         "vertex": "vertex",
         "userdata": "user",
         "camera": "camera",
+        "pddi": "pddi",
     }
     short_label = short.get(label)
-    if short_label and len(short_label) <= capacity:
+    if short_label and label_fits(short_label, width_px, font_size):
         return short_label
-    # whole-or-nothing: no mid-word truncation
     return None
 
 
-def partition_blocks(modules, x, y, w, h):
-    """Recursively bisect module groups along the longer side."""
-    if len(modules) == 1:
-        name, items = modules[0]
-        yield name, items, x, y, w, h
-        return
-    total = sum(len(items) for _, items in modules)
-    best_split = 1
-    best_imbalance = total
-    acc = 0
-    for i, (_, items) in enumerate(modules[:-1], 1):
-        acc += len(items)
-        imbalance = abs(total - 2 * acc)
-        if imbalance < best_imbalance:
-            best_imbalance = imbalance
-            best_split = i
-    left = modules[:best_split]
-    right = modules[best_split:]
-    left_count = sum(len(items) for _, items in left)
-    if w >= h:
-        cut = round(w * left_count / total) if total else w // 2
-        cut = max(1, min(w - 1, cut))
-        yield from partition_blocks(left, x, y, cut, h)
-        yield from partition_blocks(right, x + cut, y, w - cut, h)
-    else:
-        cut = round(h * left_count / total) if total else h // 2
-        cut = max(1, min(h - 1, cut))
-        yield from partition_blocks(left, x, y, w, cut)
-        yield from partition_blocks(right, x, y + cut, w, h - cut)
+def cell_color(entry):
+    return STATUS_COLOR.get(entry["status"], GREY)
 
 
-def render_module_block(name, entries, x, y, w, h, out):
-    out.append(f'<g><title>{escape(name)} — {escape(score(entries))}</title>')
-    status_rank = {s: i for i, s in enumerate(STATUS_ORDER)}
-    ordered = sorted(entries, key=lambda e: (status_rank.get(e["status"], 99), int(e["address"], 16)))
+def render_cells(entries, x, y, w, h, gap=2):
+    """Render per-entry cells in a grid, ordered model/covered/planned."""
+    if not entries or w <= 0 or h <= 0:
+        return []
+    rank = {s: i for i, s in enumerate(STATUS_ORDER)}
+    ordered = sorted(entries, key=lambda e: (rank.get(e["status"], 99), int(e["address"], 16)))
     n = len(ordered)
-    rows = min(n, max(1, round((n * h / w) ** 0.5))) if w > 0 else 1
-    rows = max(1, rows)
-    for row in range(rows):
-        y0 = y + row * h // rows
-        y1 = y + (row + 1) * h // rows
-        i0 = row * n // rows
-        i1 = (row + 1) * n // rows
+    # choose rows so cells are as square as possible
+    rows = max(1, min(n, round((n * h / w) ** 0.5)))
+    parts = []
+    for r in range(rows):
+        i0 = r * n // rows
+        i1 = (r + 1) * n // rows
         line = ordered[i0:i1]
-        m = len(line)
-        for col, entry in enumerate(line):
-            x0 = x + col * w // m
-            x1 = x + (col + 1) * w // m
-            color = STATUS_COLOR.get(entry["status"], GREY)
+        cols = len(line)
+        if cols == 0:
+            continue
+        cell_h = h / rows
+        for c, entry in enumerate(line):
+            cell_w = w / cols
+            cx = x + c * cell_w
+            cy = y + r * cell_h
+            # gap inside cell (keep at least 1px fill)
+            gx = gap / 2 if cell_w > gap + 2 else 0
+            gy = gap / 2 if cell_h > gap + 2 else 0
+            rx = cx + gx
+            ry = cy + gy
+            rw = max(1, cell_w - gx * 2)
+            rh = max(1, cell_h - gy * 2)
             tip = (
                 f'{entry["address"]}  {entry["name"]} — {STATUS_LABEL[entry["status"]]}'
                 f' · {entry["source"]}'
             )
-            out.append(
-                f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" '
-                f'fill="{color}"><title>{escape(tip)}</title></rect>'
+            parts.append(
+                f'<rect x="{rx:.2f}" y="{ry:.2f}" width="{rw:.2f}" height="{rh:.2f}" '
+                f'fill="{cell_color(entry)}" stroke="{BG}" stroke-width="0.5">'
+                f'<title>{esc(tip)}</title></rect>'
             )
-    out.append(
-        f'<path d="M{x} {y}h{w}v{h}h-{w}Z" fill="none" '
-        f'stroke="#0d1117" stroke-width="3"/>'
+    return parts
+
+
+def render_tile(name, entries, x, y, w, h, font_size=12):
+    parts = []
+    parts.append(f'<g><title>{esc(name)} — {esc(full_breakdown(entries))}</title>')
+    # border
+    parts.append(
+        f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
+        f'fill="none" stroke="{BG}" stroke-width="2"/>'
     )
-    font_size = 14 if (w > 85 and h >= 24) else 11
-    label = prettify_module(name, w, font_size)
-    if label and h >= 14 and w >= 20:
-        baseline = min(y + font_size + 3, y + h - 3)
-        out.append(
-            f'<text x="{x + 4}" y="{baseline}" font-size="{font_size}" '
-            f'pointer-events="none" style="stroke-width:3">{escape(label)}</text>'
-        )
-    out.append('</g>')
+    # cells inside with padding for border
+    pad = 2
+    parts.extend(render_cells(entries, x + pad, y + pad, w - pad * 2, h - pad * 2, gap=2))
+    # label
+    label = short_module_label(name, w, font_size)
+    if label and h >= 18:
+        parts.append(text(x + 5, y + font_size + 3, label, font_size))
+    parts.append('</g>')
+    return parts
 
 
-def render_panel(name, entries, x, y, w, grid_h, large, out):
-    font = 19 if large else 15
-    # panel group with full breakdown tooltip (no information lost)
-    out.append(f'<g><title>{escape(name)} — {escape(score(entries))}</title>')
-    out.append(text(x, y + 21, name, font))
-    out.append(text(x + w, y + 21, short_score(entries), font, anchor="end"))
-    by_module = defaultdict(list)
-    for e in entries:
-        by_module[module_key(e)].append(e)
-    modules = sorted(by_module.items(), key=lambda kv: (-len(kv[1]), kv[0]))
-    for mod_name, mod_entries, bx, by, bw, bh in partition_blocks(modules, x, y + 30, w, grid_h):
-        if bw <= 0 or bh <= 0:
+def render_treemap_panel(subsystem, entries, x, y, w, h):
+    parts = []
+    # heading
+    parts.append(text(x + 4, y + 20, heading_line(subsystem, entries), 16))
+    modules = group_by_module(entries)
+    values = [len(m[1]) for m in modules]
+    tile_y = y + HEADER
+    tile_h = h - HEADER
+    rects = squarify(values, x, tile_y, w, tile_h)
+    for (mod_name, mod_entries), (tx, ty, tw, th) in zip(modules, rects):
+        if tw <= 0 or th <= 0:
             continue
-        render_module_block(mod_name, mod_entries, bx, by, bw, bh, out)
-    out.append('</g>')
+        parts.extend(render_tile(mod_name, mod_entries, tx, ty, tw, th, font_size=12))
+    return parts, rects, (x, tile_y, w, tile_h)
 
 
-def text(x, y, content, size=16, anchor="start"):
-    return (
-        f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}">'
-        f"{escape(content)}</text>"
-    )
+def render_tile_grid_panel(subsystem, entries, x, y, total_w):
+    parts = []
+    parts.append(text(x + 4, y + 20, heading_line(subsystem, entries), 15))
+    modules = group_by_module(entries)
+    cols = GRID_COLS
+    tile_w = (total_w - (cols - 1) * GRID_GAP) / cols
+    tile_h = GRID_TILE_H
+    top = y + HEADER
+    for idx, (mod_name, mod_entries) in enumerate(modules):
+        col = idx % cols
+        row = idx // cols
+        tx = x + col * (tile_w + GRID_GAP)
+        ty = top + row * (tile_h + GRID_GAP)
+        parts.extend(render_tile(mod_name, mod_entries, tx, ty, tile_w, tile_h, font_size=11))
+    rows = ceil(len(modules) / cols) if modules else 0
+    height = HEADER + rows * tile_h + max(0, rows - 1) * GRID_GAP
+    return parts, height
 
 
 def render(entries):
@@ -246,98 +340,92 @@ def render(entries):
     model_n, covered_n, planned_n, _ = counts(entries)
 
     parts = []
-    # header
-    parts.append(text(MARGIN, 32, TITLE, 20))
-    # compact badge: short text that fits comfortably
-    badge = f"{model_n}/{total} моделей"
-    badge_w = 150
-    badge_x = 405
-    parts.append(f'<rect x="{badge_x}" y="8" width="{badge_w}" height="34" rx="5" fill="#1b4529"/>')
-    parts.append(text(badge_x + badge_w // 2, 32, badge, 18, anchor="middle"))
-    # legend (placed right of badge with clear gaps)
-    parts.append(f'<rect x="590" y="17" width="14" height="14" fill="{GREEN}"/>')
-    parts.append(text(608, 30, "Модель", 13))
-    parts.append(f'<rect x="680" y="17" width="14" height="14" fill="{BLUE}"/>')
-    parts.append(text(698, 30, "Покрыто", 13))
-    parts.append(f'<rect x="775" y="17" width="14" height="14" fill="{GREY}"/>')
-    parts.append(text(793, 30, "Evidence", 13))
+    # top heading (AnyPS5 style, no badge)
+    top_y = 28
+    overall = f"Модели C++*: {pct_str(model_n, total)} ({model_n}/{total})"
+    parts.append(text(MARGIN, top_y, overall, 20))
+    # legend at top-right / under heading row
+    legend_y = top_y - 4
+    # place legend to the right, ensure no collision
+    lx = 560
+    parts.append(f'<rect x="{lx}" y="{legend_y-11}" width="14" height="14" fill="{GREEN}"/>')
+    parts.append(text(lx + 18, legend_y, "Модель", 13))
+    parts.append(f'<rect x="{lx+80}" y="{legend_y-11}" width="14" height="14" fill="{BLUE}"/>')
+    parts.append(text(lx+98, legend_y, "Покрыто", 13))
+    parts.append(f'<rect x="{lx+175}" y="{legend_y-11}" width="14" height="14" fill="{GREY}"/>')
+    parts.append(text(lx+193, legend_y, "Только evidence", 13))
 
-    y = 55
-    i = 0
-    while i < len(groups):
-        large = (i == 0)
-        band_size = 2 if large else 3
-        band = groups[i:i + band_size]
-        available = (WIDTH - 2 * MARGIN) - GAP * (len(band) - 1)
-        min_w = 365 if large else 272
-        extra = available - min_w * len(band)
-        if extra < 0:
-            min_w = available // max(1, len(band))
-            extra = available - min_w * len(band)
-        band_total = sum(len(items) for _, items in band)
-        scale = 30 if large else 27
-        grid_h = max(42, ceil(band_total * (scale ** 2) / max(1, available)))
+    # two large treemap panels
+    panel_top = top_y + 18
+    panel_w = (WIDTH - MARGIN * 2 - GAP) / 2  # 479
+    panel_h = MAP_H
+    panel_areas = []
 
-        x = MARGIN
-        cumulative = 0
-        widths = []
-        for idx, (_name, items) in enumerate(band):
-            cumulative += len(items)
-            next_edge = MARGIN + (idx + 1) * min_w + idx * GAP + (extra * cumulative // max(1, band_total))
-            w = next_edge - x
-            widths.append(w)
-            x = next_edge + GAP
-        right_edge = MARGIN + sum(widths) + GAP * (len(widths) - 1)
-        drift = (WIDTH - MARGIN) - right_edge
-        if widths:
-            widths[-1] += drift
+    if len(groups) >= 1:
+        name, ents = groups[0]
+        p, rects, area = render_treemap_panel(name, ents, MARGIN, panel_top, panel_w, panel_h)
+        parts.extend(p)
+        panel_areas.append((name, rects, area))
+    if len(groups) >= 2:
+        name, ents = groups[1]
+        p, rects, area = render_treemap_panel(name, ents, MARGIN + panel_w + GAP, panel_top, panel_w, panel_h)
+        parts.extend(p)
+        panel_areas.append((name, rects, area))
 
-        x = MARGIN
-        for (name, items), w in zip(band, widths):
-            render_panel(name, items, x, y, w, grid_h, large, parts)
-            x += w + GAP
+    y = panel_top + panel_h + 18
 
-        i += len(band)
-        y += 43 + grid_h
+    # remaining subsystems as tile grids
+    for name, ents in groups[2:]:
+        p, h = render_tile_grid_panel(name, ents, MARGIN, y, WIDTH - MARGIN * 2)
+        parts.extend(p)
+        y += h + 14
 
-    model_n, covered_n, planned_n, _ = counts(entries)
+    # footer: breakdown then footnotes
     breakdown = (
         f"Модель (C++) — {model_n}   ·   Покрыто другой моделью — {covered_n}"
         f"   ·   Только evidence — {planned_n}   ·   Всего в реестре — {total}"
     )
-    parts.append(text(MARGIN, y + 18, breakdown, 14))
-    y += 26
+    parts.append(text(MARGIN, y + 14, breakdown, 13))
+    y += 22
     parts.append(text(
-        MARGIN,
-        y + 18,
-        "Одна ячейка — один адрес из evidence этого проекта (не весь реверс игры). Карта не оценивает работоспособность в игре.",
-        13,
+        MARGIN, y + 14,
+        "* Доля считается от адресов из evidence этого проекта (70 записей), а не от всего реверса игры.",
+        12,
     ))
-    height = y + 34
+    y += 18
+    parts.append(text(
+        MARGIN, y + 14,
+        "Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.",
+        12,
+    ))
+    height = y + 30
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" '
         f'width="{WIDTH}" height="{height}" role="img">',
-        f"<title>{escape(TITLE)} — {escape(score(entries))}</title>",
+        f"<title>{esc('Изученные адреса рендера')} — {esc(full_breakdown(entries))}</title>",
         "<style>"
         "text{font-family:Arial,sans-serif;font-weight:600;fill:white;"
-        "stroke:#0d1117;stroke-width:2;paint-order:stroke}"
-        "rect{stroke:#0d1117;stroke-width:1.5}"
+        "stroke:#0d1117;stroke-width:3;paint-order:stroke}"
         "</style>",
-        f'<rect width="100%" height="100%" fill="#0d1117"/>',
+        f'<rect width="100%" height="100%" fill="{BG}"/>',
         *parts,
         "</svg>",
         "",
     ]
-    return "\n".join(svg)
+    return "\n".join(svg), panel_areas, groups
 
 
 def main():
     entries = load_register()
-    svg = render(entries)
+    svg, panel_areas, groups = render(entries)
     OUT_SVG.write_text(svg, encoding="utf-8")
-    modeled = sum(1 for e in entries if e["status"] == MODEL_STATUS)
-    print(f"Wrote {OUT_SVG} ({modeled}/{len(entries)} modelled, {len(group_by_subsystem(entries))} subsystems)")
+    m, c, p, t = counts(entries)
+    print(f"Wrote {OUT_SVG} ({m}/{t} modelled, {len(groups)} subsystems)")
+    for name, rects, (ax, ay, aw, ah) in panel_areas:
+        area_sum = sum(rw*rh for _,_,rw,rh in rects)
+        panel_area = aw*ah
+        print(f"panel {name}: tiles={len(rects)} tile_area={area_sum:.1f} panel_area={panel_area:.1f} diff={area_sum-panel_area:.1f}")
 
 
 if __name__ == "__main__":

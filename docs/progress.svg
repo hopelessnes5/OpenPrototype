@@ -1,232 +1,220 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 954" width="1000" height="954" role="img">
 <title>Изученные адреса рендера — Модель 37 · Покрыто 7 · Evidence 26 / 70</title>
-<style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:2;paint-order:stroke}rect{stroke:#0d1117;stroke-width:1.5}</style>
+<style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:3;paint-order:stroke}</style>
 <rect width="100%" height="100%" fill="#0d1117"/>
-<text x="16" y="32" font-size="20" text-anchor="start">Изученные адреса рендера</text>
-<rect x="405" y="8" width="150" height="34" rx="5" fill="#1b4529"/>
-<text x="480" y="32" font-size="18" text-anchor="middle">37/70 моделей</text>
-<rect x="590" y="17" width="14" height="14" fill="#2ea043"/>
-<text x="608" y="30" font-size="13" text-anchor="start">Модель</text>
-<rect x="680" y="17" width="14" height="14" fill="#58a6ff"/>
-<text x="698" y="30" font-size="13" text-anchor="start">Покрыто</text>
-<rect x="775" y="17" width="14" height="14" fill="#6e7681"/>
-<text x="793" y="30" font-size="13" text-anchor="start">Evidence</text>
-<g><title>Поля света — Модель 8 · Покрыто 5 · Evidence 8 / 21</title>
-<text x="16" y="76" font-size="19" text-anchor="start">Поля света</text>
-<text x="494" y="76" font-size="19" text-anchor="end">8/21</text>
+<text x="16.00" y="28.00" font-size="20" fill="#ffffff" text-anchor="start">Модели C++*: 52,9% (37/70)</text>
+<rect x="560" y="13" width="14" height="14" fill="#2ea043"/>
+<text x="578.00" y="24.00" font-size="13" fill="#ffffff" text-anchor="start">Модель</text>
+<rect x="640" y="13" width="14" height="14" fill="#58a6ff"/>
+<text x="658.00" y="24.00" font-size="13" fill="#ffffff" text-anchor="start">Покрыто</text>
+<rect x="735" y="13" width="14" height="14" fill="#6e7681"/>
+<text x="753.00" y="24.00" font-size="13" fill="#ffffff" text-anchor="start">Только evidence</text>
+<text x="20.00" y="66.00" font-size="16" fill="#ffffff" text-anchor="start">Поля света: 38,1% (8/21)</text>
 <g><title>light_fields — Модель 6 / 6</title>
-<rect x="16" y="85" width="22" height="42" fill="#2ea043"><title>0x107582D0  Light::SetColour — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<rect x="38" y="85" width="23" height="42" fill="#2ea043"><title>0x10758310  Light::SetPosition — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<rect x="61" y="85" width="23" height="42" fill="#2ea043"><title>0x10758350  Light::SetDirection — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<rect x="84" y="85" width="23" height="42" fill="#2ea043"><title>0x107583C0  Light cone setter 120 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<rect x="107" y="85" width="23" height="42" fill="#2ea043"><title>0x10758410  Light cone setter 124 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<rect x="130" y="85" width="23" height="42" fill="#2ea043"><title>0x107584F0  Light values 194 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
-<path d="M16 85h137v42h-137Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="20" y="102" font-size="14" pointer-events="none" style="stroke-width:3">fields</text>
+<rect x="16.00" y="74.00" width="136.86" height="252.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="77.00" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107582D0  Light::SetColour — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="85.43" y="77.00" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758310  Light::SetPosition — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="19.00" y="159.67" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758350  Light::SetDirection — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="85.43" y="159.67" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107583C0  Light cone setter 120 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="19.00" y="242.33" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758410  Light cone setter 124 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<rect x="85.43" y="242.33" width="64.43" height="80.67" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107584F0  Light values 194 — Модель (C++) · research/renderer/light_fields.cpp</title></rect>
+<text x="21.00" y="89.00" font-size="12" fill="#ffffff" text-anchor="start">fields</text>
 </g>
 <g><title>light-field-methods — Модель 0 · Evidence 4 / 4</title>
-<rect x="153" y="85" width="22" height="42" fill="#6e7681"><title>0x10758A40  Light timestamp/counter setter — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
-<rect x="175" y="85" width="23" height="42" fill="#6e7681"><title>0x10758AC0  Light decay block init — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
-<rect x="198" y="85" width="23" height="42" fill="#6e7681"><title>0x10758B00  Light decay field setter — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
-<rect x="221" y="85" width="23" height="42" fill="#6e7681"><title>0x1075A7A0  Light block copy/assign — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
-<path d="M153 85h91v42h-91Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="152.86" y="74.00" width="159.67" height="144.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="155.86" y="77.00" width="75.83" height="68.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758A40  Light timestamp/counter setter — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
+<rect x="233.69" y="77.00" width="75.83" height="68.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758AC0  Light decay block init — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
+<rect x="155.86" y="147.00" width="75.83" height="68.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758B00  Light decay field setter — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
+<rect x="233.69" y="147.00" width="75.83" height="68.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1075A7A0  Light block copy/assign — Только evidence · research/renderer/evidence/light-field-methods.txt</title></rect>
+<text x="157.86" y="89.00" font-size="12" fill="#ffffff" text-anchor="start">light-field-methods</text>
 </g>
 <g><title>light-state-functions — Модель 0 · Evidence 3 / 3</title>
-<rect x="244" y="85" width="22" height="42" fill="#6e7681"><title>0x107582B0  Light::SetEnabled — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
-<rect x="266" y="85" width="23" height="42" fill="#6e7681"><title>0x1075A900  Light constructor (default) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
-<rect x="289" y="85" width="23" height="42" fill="#6e7681"><title>0x1075AC10  Light constructor (from param) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
-<path d="M244 85h68v42h-68Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="152.86" y="218.00" width="159.67" height="108.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="155.86" y="221.00" width="49.89" height="102.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x107582B0  Light::SetEnabled — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
+<rect x="207.75" y="221.00" width="49.89" height="102.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1075A900  Light constructor (default) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
+<rect x="259.63" y="221.00" width="49.89" height="102.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1075AC10  Light constructor (from param) — Только evidence · research/renderer/evidence/light-state-functions.txt</title></rect>
 </g>
 <g><title>spot_cone — Модель 0 · Покрыто 2 / 2</title>
-<rect x="312" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B20  Spot decay getter A — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
-<rect x="335" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B50  Spot decay getter B — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
-<path d="M312 85h46v42h-46Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="316" y="99" font-size="11" pointer-events="none" style="stroke-width:3">cone</text>
+<rect x="312.52" y="74.00" width="121.65" height="94.50" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="315.52" y="77.00" width="56.83" height="88.50" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x10758B20  Spot decay getter A — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
+<rect x="374.35" y="77.00" width="56.83" height="88.50" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x10758B50  Spot decay getter B — Покрыто другой моделью · research/renderer/spot_cone.cpp</title></rect>
+<text x="317.52" y="89.00" font-size="12" fill="#ffffff" text-anchor="start">spot cone</text>
 </g>
 <g><title>light-helpers — Модель 0 · Evidence 1 / 1</title>
-<rect x="358" y="85" width="23" height="42" fill="#6e7681"><title>0x107582A0  Light::GetUserData — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
-<path d="M358 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="434.17" y="74.00" width="60.83" height="94.50" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="437.17" y="77.00" width="54.83" height="88.50" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x107582A0  Light::GetUserData — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
 </g>
 <g><title>light_collection — Модель 0 · Покрыто 1 / 1</title>
-<rect x="381" y="85" width="22" height="42" fill="#58a6ff"><title>0x10758340  Light::GetPosition — Покрыто другой моделью · research/renderer/light_collection.cpp</title></rect>
-<path d="M381 85h22v42h-22Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="312.52" y="168.50" width="72.99" height="78.75" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="315.52" y="171.50" width="66.99" height="72.75" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x10758340  Light::GetPosition — Покрыто другой моделью · research/renderer/light_collection.cpp</title></rect>
+<text x="317.52" y="183.50" font-size="12" fill="#ffffff" text-anchor="start">sort</text>
 </g>
 <g><title>light_ctor — Модель 1 / 1</title>
-<rect x="403" y="85" width="23" height="42" fill="#2ea043"><title>0x1075AFB0  Light constructor (copy/init) — Модель (C++) · research/renderer/light_ctor.cpp</title></rect>
-<path d="M403 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="312.52" y="247.25" width="72.99" height="78.75" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="315.52" y="250.25" width="66.99" height="72.75" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1075AFB0  Light constructor (copy/init) — Модель (C++) · research/renderer/light_ctor.cpp</title></rect>
 </g>
 <g><title>light_selection — Модель 0 · Покрыто 1 / 1</title>
-<rect x="426" y="85" width="23" height="42" fill="#58a6ff"><title>0x107584D0  Light::GetDecay — Покрыто другой моделью · research/renderer/light_selection.cpp</title></rect>
-<path d="M426 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="385.51" y="168.50" width="54.74" height="105.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="388.51" y="171.50" width="48.74" height="99.00" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x107584D0  Light::GetDecay — Покрыто другой моделью · research/renderer/light_selection.cpp</title></rect>
+<text x="390.51" y="183.50" font-size="12" fill="#ffffff" text-anchor="start">select</text>
 </g>
 <g><title>userdata_assignment — Модель 1 / 1</title>
-<rect x="449" y="85" width="22" height="42" fill="#2ea043"><title>0x10758BE0  User data assignment — Модель (C++) · research/renderer/userdata_assignment.cpp</title></rect>
-<path d="M449 85h22v42h-22Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="440.26" y="168.50" width="54.74" height="105.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="443.26" y="171.50" width="48.74" height="99.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758BE0  User data assignment — Модель (C++) · research/renderer/userdata_assignment.cpp</title></rect>
+<text x="445.26" y="183.50" font-size="12" fill="#ffffff" text-anchor="start">user</text>
 </g>
 <g><title>vertex_lights — Модель 0 · Покрыто 1 / 1</title>
-<rect x="471" y="85" width="23" height="42" fill="#58a6ff"><title>0x10758B10  Light decay/range getter — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
-<path d="M471 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="385.51" y="273.50" width="109.49" height="52.50" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="388.51" y="276.50" width="103.49" height="46.50" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x10758B10  Light decay/range getter — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
+<text x="390.51" y="288.50" font-size="12" fill="#ffffff" text-anchor="start">vertex</text>
 </g>
-</g>
-<g><title>Свет и отбор — Модель 9 · Покрыто 1 · Evidence 10 / 20</title>
-<text x="510" y="76" font-size="19" text-anchor="start">Свет и отбор</text>
-<text x="984" y="76" font-size="19" text-anchor="end">9/20</text>
+<text x="509.00" y="66.00" font-size="16" fill="#ffffff" text-anchor="start">Свет и отбор: 45,0% (9/20)</text>
 <g><title>light-large-sort — Модель 0 · Evidence 7 / 7</title>
-<rect x="510" y="85" width="23" height="42" fill="#6e7681"><title>0x10718070  Light sort helper (large) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="533" y="85" width="24" height="42" fill="#6e7681"><title>0x10718200  Light sort helper (partition) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="557" y="85" width="24" height="42" fill="#6e7681"><title>0x10718290  Light sort helper (median) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="581" y="85" width="23" height="42" fill="#6e7681"><title>0x10718390  Light sort helper (quick) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="604" y="85" width="24" height="42" fill="#6e7681"><title>0x10718970  Light sort helper (insert) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="628" y="85" width="24" height="42" fill="#6e7681"><title>0x10718A00  Light sort dispatcher — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<rect x="652" y="85" width="24" height="42" fill="#6e7681"><title>0x10718AF0  Light sort entry — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
-<path d="M510 85h166v42h-166Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="514" y="102" font-size="14" pointer-events="none" style="stroke-width:3">light-large-sort</text>
+<rect x="505.00" y="74.00" width="167.65" height="252.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="508.00" y="77.00" width="79.83" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718070  Light sort helper (large) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="589.83" y="77.00" width="79.83" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718200  Light sort helper (partition) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="508.00" y="159.67" width="79.83" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718290  Light sort helper (median) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="589.83" y="159.67" width="79.83" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718390  Light sort helper (quick) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="508.00" y="242.33" width="52.55" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718970  Light sort helper (insert) — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="562.55" y="242.33" width="52.55" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718A00  Light sort dispatcher — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<rect x="617.10" y="242.33" width="52.55" height="80.67" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10718AF0  Light sort entry — Только evidence · research/renderer/evidence/light-large-sort.txt</title></rect>
+<text x="510.00" y="89.00" font-size="12" fill="#ffffff" text-anchor="start">light-large-sort</text>
 </g>
 <g><title>light_frame_driver — Модель 3 · Покрыто 1 / 4</title>
-<rect x="676" y="85" width="23" height="42" fill="#2ea043"><title>0x10754690  Context node walk — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
-<rect x="699" y="85" width="24" height="42" fill="#2ea043"><title>0x1076E5A0  Conditional light preparation — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
-<rect x="723" y="85" width="24" height="42" fill="#2ea043"><title>0x1076E5C0  Light frame driver — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
-<rect x="747" y="85" width="24" height="42" fill="#58a6ff"><title>0x107545E0  Shadow/light flag test — Покрыто другой моделью · research/renderer/light_frame_driver.cpp</title></rect>
-<path d="M676 85h95v42h-95Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="680" y="102" font-size="14" pointer-events="none" style="stroke-width:3">frame</text>
+<rect x="672.65" y="74.00" width="167.65" height="144.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="675.65" y="77.00" width="79.83" height="68.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10754690  Context node walk — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="757.48" y="77.00" width="79.83" height="68.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1076E5A0  Conditional light preparation — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="675.65" y="147.00" width="79.83" height="68.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1076E5C0  Light frame driver — Модель (C++) · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="757.48" y="147.00" width="79.83" height="68.00" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x107545E0  Shadow/light flag test — Покрыто другой моделью · research/renderer/light_frame_driver.cpp</title></rect>
+<text x="677.65" y="89.00" font-size="12" fill="#ffffff" text-anchor="start">frame driver</text>
 </g>
 <g><title>collect_lights — Модель 3 / 3</title>
-<rect x="771" y="85" width="23" height="42" fill="#2ea043"><title>0x107565C0  CollectLights pass +0x18 — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
-<rect x="794" y="85" width="24" height="42" fill="#2ea043"><title>0x10756630  CollectLights (+0x08) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
-<rect x="818" y="85" width="24" height="42" fill="#2ea043"><title>0x107582C0  Light enable getter (+0x158) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
-<path d="M771 85h71v42h-71Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="775" y="99" font-size="11" pointer-events="none" style="stroke-width:3">collect</text>
+<rect x="672.65" y="218.00" width="167.65" height="108.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="675.65" y="221.00" width="52.55" height="102.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107565C0  CollectLights pass +0x18 — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<rect x="730.20" y="221.00" width="52.55" height="102.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10756630  CollectLights (+0x08) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<rect x="784.75" y="221.00" width="52.55" height="102.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107582C0  Light enable getter (+0x158) — Модель (C++) · research/renderer/collect_lights.cpp</title></rect>
+<text x="677.65" y="233.00" font-size="12" fill="#ffffff" text-anchor="start">collect</text>
 </g>
 <g><title>light-helpers — Модель 0 · Evidence 1 / 1</title>
-<rect x="842" y="85" width="24" height="42" fill="#6e7681"><title>0x10710B10  Light scene getter (+0xE0) — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
-<path d="M842 85h24v42h-24Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="840.30" y="74.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="843.30" y="77.00" width="65.85" height="78.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10710B10  Light scene getter (+0xE0) — Только evidence · research/renderer/evidence/light-helpers.txt</title></rect>
 </g>
 <g><title>light-sort — Модель 0 · Evidence 1 / 1</title>
-<rect x="866" y="85" width="24" height="42" fill="#6e7681"><title>0x10717920  Selection/scene accessor — Только evidence · research/renderer/evidence/light-sort.txt</title></rect>
-<path d="M866 85h24v42h-24Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="912.15" y="74.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="915.15" y="77.00" width="65.85" height="78.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717920  Selection/scene accessor — Только evidence · research/renderer/evidence/light-sort.txt</title></rect>
 </g>
 <g><title>light_collection — Модель 1 / 1</title>
-<rect x="890" y="85" width="23" height="42" fill="#2ea043"><title>0x10718740  std::_Insertion_sort1 (LightDistance) — Модель (C++) · research/renderer/light_collection.cpp</title></rect>
-<path d="M890 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="840.30" y="158.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="843.30" y="161.00" width="65.85" height="78.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10718740  std::_Insertion_sort1 (LightDistance) — Модель (C++) · research/renderer/light_collection.cpp</title></rect>
+<text x="845.30" y="173.00" font-size="12" fill="#ffffff" text-anchor="start">sort</text>
 </g>
 <g><title>light_selection — Модель 1 / 1</title>
-<rect x="913" y="85" width="24" height="42" fill="#2ea043"><title>0x10718B30  LightSelection::Fill — Модель (C++) · research/renderer/light_selection.cpp</title></rect>
-<path d="M913 85h24v42h-24Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="912.15" y="158.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="915.15" y="161.00" width="65.85" height="78.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10718B30  LightSelection::Fill — Модель (C++) · research/renderer/light_selection.cpp</title></rect>
+<text x="917.15" y="173.00" font-size="12" fill="#ffffff" text-anchor="start">select</text>
 </g>
 <g><title>pddi_light_batch — Модель 0 · Evidence 1 / 1</title>
-<rect x="937" y="85" width="24" height="42" fill="#6e7681"><title>0x1075B390  Light sphere getter — Только evidence · research/renderer/evidence/pddi_light_batch.txt</title></rect>
-<path d="M937 85h24v42h-24Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="840.30" y="242.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="843.30" y="245.00" width="65.85" height="78.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1075B390  Light sphere getter — Только evidence · research/renderer/evidence/pddi_light_batch.txt</title></rect>
+<text x="845.30" y="257.00" font-size="12" fill="#ffffff" text-anchor="start">batch</text>
 </g>
 <g><title>spot_cone — Модель 1 / 1</title>
-<rect x="961" y="85" width="23" height="42" fill="#2ea043"><title>0x10758D10  Spot cone coefficients — Модель (C++) · research/renderer/spot_cone.cpp</title></rect>
-<path d="M961 85h23v42h-23Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="912.15" y="242.00" width="71.85" height="84.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="915.15" y="245.00" width="65.85" height="78.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758D10  Spot cone coefficients — Модель (C++) · research/renderer/spot_cone.cpp</title></rect>
+<text x="917.15" y="257.00" font-size="12" fill="#ffffff" text-anchor="start">cone</text>
 </g>
-</g>
-<g><title>Загрузка констант — Модель 4 · Покрыто 1 · Evidence 3 / 8</title>
-<text x="16" y="161" font-size="15" text-anchor="start">Загрузка констант</text>
-<text x="329" y="161" font-size="15" text-anchor="end">4/8</text>
+<text x="20.00" y="364.00" font-size="15" fill="#ffffff" text-anchor="start">Загрузка констант: 50,0% (4/8)</text>
 <g><title>vertex_lights — Модель 2 · Покрыто 1 · Evidence 1 / 4</title>
-<rect x="16" y="170" width="39" height="42" fill="#2ea043"><title>0x10717C60  UploadLight — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="55" y="170" width="39" height="42" fill="#2ea043"><title>0x10718170  UploadVertexLights — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="94" y="170" width="39" height="42" fill="#58a6ff"><title>0x107179D0  Vertex-light scale B — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="133" y="170" width="39" height="42" fill="#6e7681"><title>0x10717BB0  Vertex light sort helper — Только evidence · research/renderer/evidence/vertex_lights.txt</title></rect>
-<path d="M16 170h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="20" y="187" font-size="14" pointer-events="none" style="stroke-width:3">vertex</text>
+<rect x="16.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="375.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10717C60  UploadLight — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="47.38" y="375.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10718170  UploadVertexLights — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="75.75" y="375.00" width="26.38" height="42.00" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x107179D0  Vertex-light scale B — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="104.12" y="375.00" width="26.38" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717BB0  Vertex light sort helper — Только evidence · research/renderer/evidence/vertex_lights.txt</title></rect>
+<text x="21.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">vertex</text>
 </g>
 <g><title>vertex_light_scales — Модель 0 · Evidence 2 / 2</title>
-<rect x="172" y="170" width="39" height="42" fill="#6e7681"><title>0x10717950  Vertex-light scale source getter — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
-<rect x="211" y="170" width="39" height="42" fill="#6e7681"><title>0x10717990  Vertex-light scale A — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
-<path d="M172 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="137.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717950  Vertex-light scale source getter — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
+<rect x="197.25" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717990  Vertex-light scale A — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
 </g>
 <g><title>pddi_light_batch — Модель 1 / 1</title>
-<rect x="250" y="170" width="40" height="42" fill="#2ea043"><title>0x10766470  pddi light batch submission — Модель (C++) · research/renderer/pddi_light_batch.cpp</title></rect>
-<path d="M250 170h40v42h-40Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="259.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="262.00" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10766470  pddi light batch submission — Модель (C++) · research/renderer/pddi_light_batch.cpp</title></rect>
+<text x="264.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">pddi batch</text>
 </g>
 <g><title>pddi_light_upload — Модель 1 / 1</title>
-<rect x="290" y="170" width="39" height="42" fill="#2ea043"><title>0x1076B040  pddi light upload — Модель (C++) · research/renderer/pddi_light_upload.cpp</title></rect>
-<path d="M290 170h39v42h-39Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="380.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="383.50" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1076B040  pddi light upload — Модель (C++) · research/renderer/pddi_light_upload.cpp</title></rect>
+<text x="385.50" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">pddi upload</text>
 </g>
-</g>
-<g><title>Шейдерный путь — Модель 4 · Evidence 4 / 8</title>
-<text x="345" y="161" font-size="15" text-anchor="start">Шейдерный путь</text>
-<text x="659" y="161" font-size="15" text-anchor="end">4/8</text>
+<text x="20.00" y="454.00" font-size="15" fill="#ffffff" text-anchor="start">Шейдерный путь: 50,0% (4/8)</text>
 <g><title>shader_matrix_build — Модель 3 / 3</title>
-<rect x="345" y="170" width="39" height="42" fill="#2ea043"><title>0x107CEC80  Rotation matrix build — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="384" y="170" width="39" height="42" fill="#2ea043"><title>0x107CF1D0  Matrix vector store — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="423" y="170" width="40" height="42" fill="#2ea043"><title>0x107CF1F0  Spot matrix init — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<path d="M345 170h118v42h-118Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="349" y="187" font-size="14" pointer-events="none" style="stroke-width:3">matrix</text>
+<rect x="16.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CEC80  Rotation matrix build — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="56.83" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1D0  Matrix vector store — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="94.67" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1F0  Spot matrix init — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<text x="21.00" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">matrix</text>
 </g>
 <g><title>shader_constant_upload — Модель 0 · Evidence 2 / 2</title>
-<rect x="463" y="170" width="39" height="42" fill="#6e7681"><title>0x10754810  Shadow setup (pddi path) — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
-<rect x="502" y="170" width="39" height="42" fill="#6e7681"><title>0x107A8E20  Shadow finish/upload helper — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
-<path d="M463 170h78v42h-78Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="137.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10754810  Shadow setup (pddi path) — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
+<rect x="197.25" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x107A8E20  Shadow finish/upload helper — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
 </g>
 <g><title>shader_light_factors — Модель 0 · Evidence 2 / 2</title>
-<rect x="541" y="170" width="39" height="42" fill="#6e7681"><title>0x10758760  Light::GetFactor — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
-<rect x="580" y="170" width="40" height="42" fill="#6e7681"><title>0x1076B020  Shadow flag getter — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
-<path d="M541 170h79v42h-79Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="259.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="262.00" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758760  Light::GetFactor — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
+<rect x="318.75" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1076B020  Shadow flag getter — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
 </g>
 <g><title>shader_light_constants — Модель 1 / 1</title>
-<rect x="620" y="170" width="39" height="42" fill="#2ea043"><title>0x107A7400  Shader light constants — Модель (C++) · research/renderer/shader_light_constants.cpp</title></rect>
-<path d="M620 170h39v42h-39Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="380.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="383.50" y="465.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107A7400  Shader light constants — Модель (C++) · research/renderer/shader_light_constants.cpp</title></rect>
+<text x="385.50" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">constants</text>
 </g>
-</g>
-<g><title>Загрузка ресурсов — Модель 6 · Evidence 1 / 7</title>
-<text x="675" y="161" font-size="15" text-anchor="start">Загрузка ресурсов</text>
-<text x="984" y="161" font-size="15" text-anchor="end">6/7</text>
+<text x="20.00" y="544.00" font-size="15" fill="#ffffff" text-anchor="start">Загрузка ресурсов: 85,7% (6/7)</text>
 <g><title>inventory_texture — Модель 5 / 5</title>
-<rect x="675" y="170" width="44" height="42" fill="#2ea043"><title>0x1060B260  Inventory read_value — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="719" y="170" width="44" height="42" fill="#2ea043"><title>0x1060B8A0  Inventory has_next — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="763" y="170" width="44" height="42" fill="#2ea043"><title>0x1060B8E0  Inventory advance — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="807" y="170" width="44" height="42" fill="#2ea043"><title>0x1060BA90  Inventory end_property — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
-<rect x="851" y="170" width="45" height="42" fill="#2ea043"><title>0x1060BAE0  Inventory read_tag — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
-<path d="M675 170h221v42h-221Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="679" y="187" font-size="14" pointer-events="none" style="stroke-width:3">inventory</text>
+<rect x="16.00" y="552.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="555.00" width="20.70" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1060B260  Inventory read_value — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="41.70" y="555.00" width="20.70" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1060B8A0  Inventory has_next — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="64.40" y="555.00" width="20.70" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1060B8E0  Inventory advance — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="87.10" y="555.00" width="20.70" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1060BA90  Inventory end_property — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="109.80" y="555.00" width="20.70" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1060BAE0  Inventory read_tag — Модель (C++) · research/renderer/inventory_texture.cpp</title></rect>
+<text x="21.00" y="566.00" font-size="11" fill="#ffffff" text-anchor="start">inventory</text>
 </g>
 <g><title>inventory_helpers — Модель 0 · Evidence 1 / 1</title>
-<rect x="896" y="170" width="44" height="42" fill="#6e7681"><title>0x1072D520  Inventory thunk — Только evidence · research/renderer/evidence/inventory_helpers.txt</title></rect>
-<path d="M896 170h44v42h-44Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="137.50" y="552.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="555.00" width="111.50" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1072D520  Inventory thunk — Только evidence · research/renderer/evidence/inventory_helpers.txt</title></rect>
 </g>
 <g><title>light_loader — Модель 1 / 1</title>
-<rect x="940" y="170" width="44" height="42" fill="#2ea043"><title>0x10B9ACD0  Light loader property dispatch — Модель (C++) · research/renderer/light_loader.cpp</title></rect>
-<path d="M940 170h44v42h-44Z" fill="none" stroke="#0d1117" stroke-width="3"/>
+<rect x="259.00" y="552.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="262.00" y="555.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10B9ACD0  Light loader property dispatch — Модель (C++) · research/renderer/light_loader.cpp</title></rect>
+<text x="264.00" y="566.00" font-size="11" fill="#ffffff" text-anchor="start">loader</text>
 </g>
-</g>
-<g><title>Камера и виды — Модель 3 / 3</title>
-<text x="16" y="246" font-size="15" text-anchor="start">Камера и виды</text>
-<text x="348" y="246" font-size="15" text-anchor="end">3/3</text>
+<text x="20.00" y="634.00" font-size="15" fill="#ffffff" text-anchor="start">Камера и виды: 100,0% (3/3)</text>
 <g><title>camera_view — Модель 3 / 3</title>
-<rect x="16" y="255" width="110" height="42" fill="#2ea043"><title>0x10710B40  Camera getter (+0xD8) — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
-<rect x="126" y="255" width="111" height="42" fill="#2ea043"><title>0x10728E30  Create/update view record — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
-<rect x="237" y="255" width="111" height="42" fill="#2ea043"><title>0x10754D50  render_main_view — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
-<path d="M16 255h332v42h-332Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="20" y="272" font-size="14" pointer-events="none" style="stroke-width:3">camera</text>
+<rect x="16.00" y="642.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="645.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10710B40  Camera getter (+0xD8) — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<rect x="56.83" y="645.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10728E30  Create/update view record — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<rect x="94.67" y="645.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10754D50  render_main_view — Модель (C++) · research/renderer/camera_view.cpp</title></rect>
+<text x="21.00" y="656.00" font-size="11" fill="#ffffff" text-anchor="start">camera</text>
 </g>
-</g>
-<g><title>Анимация света — Модель 2 / 2</title>
-<text x="364" y="246" font-size="15" text-anchor="start">Анимация света</text>
-<text x="676" y="246" font-size="15" text-anchor="end">2/2</text>
+<text x="20.00" y="724.00" font-size="15" fill="#ffffff" text-anchor="start">Анимация света: 100,0% (2/2)</text>
 <g><title>light_animation — Модель 1 / 1</title>
-<rect x="364" y="255" width="156" height="42" fill="#2ea043"><title>0x107B2FD0  LightAnimationController update — Модель (C++) · research/renderer/light_animation.cpp</title></rect>
-<path d="M364 255h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="368" y="272" font-size="14" pointer-events="none" style="stroke-width:3">animation</text>
+<rect x="16.00" y="732.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="735.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107B2FD0  LightAnimationController update — Модель (C++) · research/renderer/light_animation.cpp</title></rect>
+<text x="21.00" y="746.00" font-size="11" fill="#ffffff" text-anchor="start">animation</text>
 </g>
 <g><title>light_blend_controller — Модель 1 / 1</title>
-<rect x="520" y="255" width="156" height="42" fill="#2ea043"><title>0x107B3320  Blending light animation controller — Модель (C++) · research/renderer/light_blend_controller.cpp</title></rect>
-<path d="M520 255h156v42h-156Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="524" y="272" font-size="14" pointer-events="none" style="stroke-width:3">blend ctrl</text>
+<rect x="137.50" y="732.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="735.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107B3320  Blending light animation controller — Модель (C++) · research/renderer/light_blend_controller.cpp</title></rect>
+<text x="142.50" y="746.00" font-size="11" fill="#ffffff" text-anchor="start">blend ctrl</text>
 </g>
-</g>
-<g><title>Видимость — Модель 1 / 1</title>
-<text x="692" y="246" font-size="15" text-anchor="start">Видимость</text>
-<text x="984" y="246" font-size="15" text-anchor="end">1/1</text>
+<text x="20.00" y="814.00" font-size="15" fill="#ffffff" text-anchor="start">Видимость: 100,0% (1/1)</text>
 <g><title>visibility_frustum — Модель 1 / 1</title>
-<rect x="692" y="255" width="292" height="42" fill="#2ea043"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
-<path d="M692 255h292v42h-292Z" fill="none" stroke="#0d1117" stroke-width="3"/>
-<text x="696" y="272" font-size="14" pointer-events="none" style="stroke-width:3">visibility</text>
+<rect x="16.00" y="822.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="825.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
+<text x="21.00" y="836.00" font-size="11" fill="#ffffff" text-anchor="start">visibility</text>
 </g>
-</g>
-<text x="16" y="328" font-size="14" text-anchor="start">Модель (C++) — 37   ·   Покрыто другой моделью — 7   ·   Только evidence — 26   ·   Всего в реестре — 70</text>
-<text x="16" y="354" font-size="13" text-anchor="start">Одна ячейка — один адрес из evidence этого проекта (не весь реверс игры). Карта не оценивает работоспособность в игре.</text>
+<text x="16.00" y="898.00" font-size="13" fill="#ffffff" text-anchor="start">Модель (C++) — 37   ·   Покрыто другой моделью — 7   ·   Только evidence — 26   ·   Всего в реестре — 70</text>
+<text x="16.00" y="920.00" font-size="12" fill="#ffffff" text-anchor="start">* Доля считается от адресов из evidence этого проекта (70 записей), а не от всего реверса игры.</text>
+<text x="16.00" y="938.00" font-size="12" fill="#ffffff" text-anchor="start">Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.</text>
 </svg>
