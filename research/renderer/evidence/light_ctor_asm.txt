@@ -1,0 +1,141 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- 1075afb0 .. 1075b30c ---
+1075afb0  PUSH ESI
+1075afb1  MOV ESI,ECX
+1075afb3  CALL 0x1072d4b0
+1075afb8  XORPS XMM1,XMM1
+1075afbb  MOVSS XMM0,dword ptr [0x10d98924]
+1075afc3  MOV dword ptr [ESI],0x10e5e8a8
+1075afc9  MOVSS dword ptr [ESI + 0x10],XMM1
+1075afce  MOVSS dword ptr [ESI + 0x14],XMM1
+1075afd3  MOVSS dword ptr [ESI + 0x18],XMM1
+1075afd8  MOVZX EAX,byte ptr [0x111bba26]
+1075afdf  CVTSI2SS XMM2,EAX
+1075afe3  MULSS XMM2,XMM0
+1075afe7  MOVSS dword ptr [ESI + 0xc8],XMM2
+1075afef  MOVZX ECX,byte ptr [0x111bba25]
+1075aff6  CVTSI2SS XMM2,ECX
+1075affa  MULSS XMM2,XMM0
+1075affe  MOVSS dword ptr [ESI + 0xcc],XMM2
+1075b006  MOV EDX,dword ptr [0x111bba24]
+1075b00c  AND EDX,0xff
+1075b012  CVTSI2SS XMM2,EDX
+1075b016  MULSS XMM2,XMM0
+1075b01a  MOVSS dword ptr [ESI + 0xd0],XMM2
+1075b022  MOVZX EAX,byte ptr [0x111bba27]
+1075b029  CVTSI2SS XMM2,EAX
+1075b02d  MULSS XMM2,XMM0
+1075b031  MOVSS dword ptr [ESI + 0xd4],XMM2
+1075b039  MOVSS XMM2,dword ptr [0x10d946e0]
+1075b041  MOVSS dword ptr [ESI + 0xd8],XMM1
+1075b049  MOVSS dword ptr [ESI + 0xdc],XMM1
+1075b051  MOVSS dword ptr [ESI + 0xe0],XMM1
+1075b059  MOVSS dword ptr [ESI + 0xe4],XMM1
+1075b061  MOVSS dword ptr [ESI + 0xe8],XMM1
+1075b069  MOVSS dword ptr [ESI + 0xec],XMM2
+1075b071  MOVSS dword ptr [ESI + 0xf0],XMM1
+1075b079  MOVSS dword ptr [ESI + 0xf4],XMM2
+1075b081  MOVSS dword ptr [ESI + 0xf8],XMM1
+1075b089  LEA ECX,[ESI + 0x108]
+1075b08f  MOVSS dword ptr [ESI + 0xfc],XMM2
+1075b097  MOVSS dword ptr [ESI + 0x100],XMM1
+1075b09f  MOVSS dword ptr [ESI + 0x104],XMM1
+1075b0a7  CALL 0x10758ac0
+1075b0ac  MOVSS XMM0,dword ptr [0x10d94cc4]
+1075b0b4  MOVSS dword ptr [ESI + 0x12c],XMM0
+1075b0bc  MOVSS XMM0,dword ptr [0x10da442c]
+1075b0c4  MOVSS dword ptr [ESI + 0x11c],XMM1
+1075b0cc  MOVSS dword ptr [ESI + 0x128],XMM1
+1075b0d4  MOVSS dword ptr [ESI + 0x13c],XMM1
+1075b0dc  XOR EAX,EAX
+1075b0de  MOV dword ptr [ESI + 0x134],EAX
+1075b0e4  MOV dword ptr [ESI + 0x138],EAX
+1075b0ea  MOVSS dword ptr [ESI + 0x140],XMM1
+1075b0f2  MOVSS dword ptr [ESI + 0x144],XMM1
+1075b0fa  MOVSS dword ptr [ESI + 0x148],XMM2
+1075b102  MOVSS dword ptr [ESI + 0x14c],XMM2
+1075b10a  MOV dword ptr [ESI + 0x150],EAX
+1075b110  MOV dword ptr [ESI + 0x154],EAX
+1075b116  MOV byte ptr [ESI + 0x158],0x1
+1075b11d  MOV byte ptr [ESI + 0x160],AL
+1075b123  MOV dword ptr [ESI + 0x164],0x400
+1075b12d  MOVSS dword ptr [ESI + 0x168],XMM1
+1075b135  MOVSS dword ptr [ESI + 0x16c],XMM0
+1075b13d  MOV byte ptr [ESI + 0x170],AL
+1075b143  MOV dword ptr [ESI + 0x178],EAX
+1075b149  MOVSS dword ptr [ESI + 0x180],XMM2
+1075b151  MOVSS dword ptr [ESI + 0x184],XMM2
+1075b159  MOV byte ptr [ESI + 0x190],0x1
+1075b160  OR EDX,0xffffffff
+1075b163  MOV dword ptr [ESI + 0x174],EDX
+1075b169  MOVSS dword ptr [ESI + 0x194],XMM2
+1075b171  MOVSS dword ptr [ESI + 0x198],XMM1
+1075b179  MOVSS dword ptr [ESI + 0x19c],XMM1
+1075b181  MOVSS dword ptr [ESI + 0x1c0],XMM1
+1075b189  MOVSS dword ptr [ESI + 0x1bc],XMM1
+1075b191  MOVSS dword ptr [ESI + 0x1b8],XMM1
+1075b199  MOVSS dword ptr [ESI + 0x1b4],XMM1
+1075b1a1  MOVSS dword ptr [ESI + 0x1b0],XMM1
+1075b1a9  MOVSS dword ptr [ESI + 0x1ac],XMM1
+1075b1b1  MOVSS dword ptr [ESI + 0x1a8],XMM1
+1075b1b9  MOVSS dword ptr [ESI + 0x1a4],XMM1
+1075b1c1  MOVSS dword ptr [ESI + 0x1a0],XMM1
+1075b1c9  MOVSS dword ptr [ESI + 0x1e4],XMM1
+1075b1d1  MOVSS dword ptr [ESI + 0x1e0],XMM1
+1075b1d9  MOVSS dword ptr [ESI + 0x1dc],XMM1
+1075b1e1  MOVSS dword ptr [ESI + 0x1d8],XMM1
+1075b1e9  MOVSS dword ptr [ESI + 0x1d4],XMM1
+1075b1f1  MOVSS dword ptr [ESI + 0x1d0],XMM1
+1075b1f9  MOVSS dword ptr [ESI + 0x1cc],XMM1
+1075b201  MOVSS dword ptr [ESI + 0x1c8],XMM1
+1075b209  MOVSS dword ptr [ESI + 0x1c4],XMM1
+1075b211  MOVSS dword ptr [ESI + 0x208],XMM1
+1075b219  MOVSS dword ptr [ESI + 0x204],XMM1
+1075b221  MOVSS dword ptr [ESI + 0x200],XMM1
+1075b229  MOVSS dword ptr [ESI + 0x1fc],XMM1
+1075b231  MOVSS dword ptr [ESI + 0x1f8],XMM1
+1075b239  MOVSS dword ptr [ESI + 0x1f4],XMM1
+1075b241  MOVSS dword ptr [ESI + 0x1f0],XMM1
+1075b249  MOVSS dword ptr [ESI + 0x1ec],XMM1
+1075b251  MOVSS dword ptr [ESI + 0x1e8],XMM1
+1075b259  MOV dword ptr [ESI + 0x20c],EDX
+1075b25f  MOV EDX,dword ptr [ESP + 0x8]
+1075b263  MOV dword ptr [ESI + 0x18c],EDX
+1075b269  SUB EDX,0x2
+1075b26c  MOV dword ptr [ESI + 0x210],EAX
+1075b272  MOV word ptr [ESI + 0x214],0xffff
+1075b27b  MOV byte ptr [ESI + 0x216],AL
+1075b281  MOV dword ptr [ESI + 0x15c],EAX
+1075b287  JZ 0x1075b2e2
+1075b289  SUB EDX,0x1
+1075b28c  JZ 0x1075b2d8
+1075b28e  SUB EDX,0x1
+1075b291  JZ 0x1075b2a5
+1075b293  MOVSS XMM0,dword ptr [0x10e5e7a8]
+1075b29b  MOVSS dword ptr [ESI + 0x128],XMM2
+1075b2a3  JMP 0x1075b2ea
+1075b2a5  MOVSS XMM0,dword ptr [0x10db8218]
+1075b2ad  MOVSS dword ptr [ESI + 0x120],XMM0
+1075b2b5  MOVSS XMM0,dword ptr [0x10dc240c]
+1075b2bd  PUSH EAX
+1075b2be  MOVSS dword ptr [ESI + 0x124],XMM0
+1075b2c6  CALL 0x10758b00
+1075b2cb  MOV ECX,ESI
+1075b2cd  CALL 0x10758a40
+1075b2d2  MOV EAX,ESI
+1075b2d4  POP ESI
+1075b2d5  RET 0x4
+1075b2d8  MOVSS XMM0,dword ptr [0x10e5e7a8]
+1075b2e0  JMP 0x1075b2ea
+1075b2e2  MOVSS XMM0,dword ptr [0x10d94ff8]
+1075b2ea  PUSH EAX
+1075b2eb  MOVSS dword ptr [ESI + 0x120],XMM0
+1075b2f3  MOVSS dword ptr [ESI + 0x124],XMM1
+1075b2fb  CALL 0x10758b00
+1075b300  MOV ECX,ESI
+1075b302  CALL 0x10758a40
+1075b307  MOV EAX,ESI
+1075b309  POP ESI
+1075b30a  RET 0x4
