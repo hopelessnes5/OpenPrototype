@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="16" y="32" fill="#e6edf3" font-family="sans-serif" font-size="20">OpenPrototype — адреса с C++-моделью</text>
+<text x="16" y="50" fill="#8b949e" font-family="sans-serif" font-size="12">Зелёный = есть читаемая модель и тест (34/34). Статус не означает хук в игру.</text>
+<text x="16" y="72" fill="#e6edf3" font-family="sans-serif" font-size="15">Свет и отбор</text>
+<text x="964" y="72" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (9/9)</text>
+<rect x="16" y="82" width="14" height="14" fill="#2ea043"><title>0x10718B30 LightSelection::Fill — Есть C++-модель и тест · research/renderer/light_selection.cpp</title></rect>
+<rect x="36" y="82" width="14" height="14" fill="#2ea043"><title>0x10718740 std::_Insertion_sort1 (LightDistance) — Есть C++-модель и тест · research/renderer/light_collection.cpp</title></rect>
+<rect x="56" y="82" width="14" height="14" fill="#2ea043"><title>0x107565C0 CollectLights pass +0x18 — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
+<rect x="76" y="82" width="14" height="14" fill="#2ea043"><title>0x10756630 CollectLights (+0x08) — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
+<rect x="96" y="82" width="14" height="14" fill="#2ea043"><title>0x107582C0 Light enable getter (+0x158) — Есть C++-модель и тест · research/renderer/collect_lights.cpp</title></rect>
+<rect x="116" y="82" width="14" height="14" fill="#2ea043"><title>0x10758D10 Spot cone coefficients — Есть C++-модель и тест · research/renderer/spot_cone.cpp</title></rect>
+<rect x="136" y="82" width="14" height="14" fill="#2ea043"><title>0x1076E5C0 Light frame driver — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="156" y="82" width="14" height="14" fill="#2ea043"><title>0x1076E5A0 Conditional light preparation — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
+<rect x="176" y="82" width="14" height="14" fill="#2ea043"><title>0x10754690 Context node walk — Есть C++-модель и тест · research/renderer/light_frame_driver.cpp</title></rect>
+<text x="16" y="136" fill="#e6edf3" font-family="sans-serif" font-size="15">Поля света</text>
+<text x="964" y="136" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (7/7)</text>
+<rect x="16" y="146" width="14" height="14" fill="#2ea043"><title>0x107582D0 Light::SetColour — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="36" y="146" width="14" height="14" fill="#2ea043"><title>0x10758310 Light::SetPosition — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="56" y="146" width="14" height="14" fill="#2ea043"><title>0x10758350 Light::SetDirection — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="76" y="146" width="14" height="14" fill="#2ea043"><title>0x107583C0 Light cone setter 120 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="96" y="146" width="14" height="14" fill="#2ea043"><title>0x10758410 Light cone setter 124 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="116" y="146" width="14" height="14" fill="#2ea043"><title>0x107584F0 Light values 194 — Есть C++-модель и тест · research/renderer/light_fields.cpp</title></rect>
+<rect x="136" y="146" width="14" height="14" fill="#2ea043"><title>0x10758BE0 User data assignment — Есть C++-модель и тест · research/renderer/userdata_assignment.cpp</title></rect>
+<text x="16" y="200" fill="#e6edf3" font-family="sans-serif" font-size="15">Загрузка констант</text>
+<text x="964" y="200" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
+<rect x="16" y="210" width="14" height="14" fill="#2ea043"><title>0x10718170 UploadVertexLights — Есть C++-модель и тест · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="36" y="210" width="14" height="14" fill="#2ea043"><title>0x10717C60 UploadLight — Есть C++-модель и тест · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="56" y="210" width="14" height="14" fill="#2ea043"><title>0x10766470 pddi light batch submission — Есть C++-модель и тест · research/renderer/pddi_light_batch.cpp</title></rect>
+<rect x="76" y="210" width="14" height="14" fill="#2ea043"><title>0x1076B040 pddi light upload — Есть C++-модель и тест · research/renderer/pddi_light_upload.cpp</title></rect>
+<text x="16" y="264" fill="#e6edf3" font-family="sans-serif" font-size="15">Шейдерный путь</text>
+<text x="964" y="264" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
+<rect x="16" y="274" width="14" height="14" fill="#2ea043"><title>0x107A7400 Shader light constants — Есть C++-модель и тест · research/renderer/shader_light_constants.cpp</title></rect>
+<rect x="36" y="274" width="14" height="14" fill="#2ea043"><title>0x107CF1D0 Matrix vector store — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="56" y="274" width="14" height="14" fill="#2ea043"><title>0x107CF1F0 Spot matrix init — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="76" y="274" width="14" height="14" fill="#2ea043"><title>0x107CEC80 Rotation matrix build — Есть C++-модель и тест · research/renderer/shader_matrix_build.cpp</title></rect>
+<text x="16" y="328" fill="#e6edf3" font-family="sans-serif" font-size="15">Загрузка ресурсов</text>
+<text x="964" y="328" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (4/4)</text>
+<rect x="16" y="338" width="14" height="14" fill="#2ea043"><title>0x10B9ACD0 Light loader property dispatch — Есть C++-модель и тест · research/renderer/light_loader.cpp</title></rect>
+<rect x="36" y="338" width="14" height="14" fill="#2ea043"><title>0x1060B8A0 Inventory has_next — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="56" y="338" width="14" height="14" fill="#2ea043"><title>0x1060B8E0 Inventory advance — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
+<rect x="76" y="338" width="14" height="14" fill="#2ea043"><title>0x1060BA90 Inventory end_property — Есть C++-модель и тест · research/renderer/inventory_texture.cpp</title></rect>
+<text x="16" y="392" fill="#e6edf3" font-family="sans-serif" font-size="15">Камера и виды</text>
+<text x="964" y="392" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (3/3)</text>
+<rect x="16" y="402" width="14" height="14" fill="#2ea043"><title>0x10754D50 render_main_view — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
+<rect x="36" y="402" width="14" height="14" fill="#2ea043"><title>0x10728E30 Create/update view record — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
+<rect x="56" y="402" width="14" height="14" fill="#2ea043"><title>0x10710B40 Camera getter (+0xD8) — Есть C++-модель и тест · research/renderer/camera_view.cpp</title></rect>
+<text x="16" y="456" fill="#e6edf3" font-family="sans-serif" font-size="15">Анимация света</text>
+<text x="964" y="456" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (2/2)</text>
+<rect x="16" y="466" width="14" height="14" fill="#2ea043"><title>0x107B2FD0 LightAnimationController update — Есть C++-модель и тест · research/renderer/light_animation.cpp</title></rect>
+<rect x="36" y="466" width="14" height="14" fill="#2ea043"><title>0x107B3320 Blending light animation controller — Есть C++-модель и тест · research/renderer/light_blend_controller.cpp</title></rect>
+<text x="16" y="520" fill="#e6edf3" font-family="sans-serif" font-size="15">Видимость</text>
+<text x="964" y="520" fill="#8b949e" font-family="sans-serif" font-size="13" text-anchor="end">100,0%  (1/1)</text>
+<rect x="16" y="530" width="14" height="14" fill="#2ea043"><title>0x107283A0 visibility::RunTest — Есть C++-модель и тест · research/renderer/visibility_frustum.cpp</title></rect>
+</svg>
