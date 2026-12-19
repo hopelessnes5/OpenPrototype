@@ -441,33 +441,36 @@ h1,h2{{margin:0 0 12px 0}}
 p{{max-width:920px}}
 a{{color:#58a6ff}}
 svg{{max-width:100%;height:auto;display:block;margin:16px 0}}
-table{{border-collapse:collapse;width:100%;max-width:920px;margin-top:16px}}
+.table-scroll{{max-width:100%;overflow-x:auto;margin-top:16px;-webkit-overflow-scrolling:touch}}
+table{{border-collapse:collapse;width:100%;min-width:640px;max-width:920px}}
 th,td{{border:1px solid #30363d;padding:6px 10px;text-align:left}}
 th{{background:#161b22}}
 code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 .muted{{color:#8b949e}}
+.site-nav{{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 16px}}
 </style>
 </head><body>
 <h1>История прогресса</h1>
+<nav class="site-nav" aria-label="Навигация"><a href="https://hopelessnes5.github.io/">Главная сайта</a><a href="https://github.com/hopelessnes5/OpenPrototype">Репозиторий OpenPrototype</a></nav>
 <p class="muted">История реестра моделей рендера OpenPrototype; это метрика состояния реестра, а не прогресс реверса всей игры.</p>
 {chart_svg}
 {daily_svg}
 <p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/history.json">history.json</a>. Карта: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/progress.svg">progress.svg</a>.</p>
 <h2>Точки по дням</h2>
-<table>
+<div class="table-scroll" role="region" aria-label="Точки прогресса по дням" tabindex="0"><table>
 <thead><tr><th>Дата</th><th>Коммит</th><th>Модели C++ (готово/всего)</th><th>%</th><th>Изменение</th><th>Покрыто</th></tr></thead>
 <tbody>
 {rows_html}
 </tbody>
-</table>
+</table></div>
 <h2>Архив прежней метрики</h2>
 <p>Эти архивные точки взяты из прежней опубликованной версии страницы. Старый метод считал адреса функций, найденные в evidence на дату коммита и ограниченные тогдашним текущим реестром; статусы и наличие исходника модели проверялись по тому текущему реестру. Новый ряд выше использует реестр каждого исторического коммита. Метрики различаются, поэтому архивные значения нельзя напрямую сравнивать с новым рядом.</p>
-<table>
+<div class="table-scroll" role="region" aria-label="Архив прежней метрики" tabindex="0"><table>
 <thead><tr><th>Дата</th><th>Коммит</th><th>Модели / evidence</th><th>%</th><th>Покрыто</th></tr></thead>
 <tbody>
 {archive_rows}
 </tbody>
-</table>
+</table></div>
 </body></html>
 """
 

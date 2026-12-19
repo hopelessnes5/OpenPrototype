@@ -26,6 +26,14 @@ class ProgressHistoryTests(unittest.TestCase):
             self.assertIn(short_sha, html)
             self.assertIn(count, html)
 
+    def test_mobile_table_scrollers_and_site_navigation(self):
+        html = progress_history.page([])
+        self.assertEqual(html.count('class="table-scroll"'), 2)
+        self.assertIn("overflow-x:auto", html)
+        self.assertIn('href="https://hopelessnes5.github.io/"', html)
+        self.assertIn('href="https://github.com/hopelessnes5/OpenPrototype"', html)
+        self.assertIn('aria-label="Точки прогресса по дням"', html)
+
     def test_publish_copies_only_html(self):
         root = progress_history.ROOT
         temp_root = root / "analysis"
