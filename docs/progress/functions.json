@@ -244,6 +244,14 @@
       "note": "Теги 0x13001..0x13012; inventory вынесен в сервисы."
     },
     {
+      "address": "0x10B9ACEC..0x10B9AECE",
+      "name": "Light type origin and classification chain",
+      "subsystem": "Поля света",
+      "status": "model",
+      "source": "research/renderer/light_classification.cpp",
+      "note": "Непроверенные внешние имена типов/полей помечены как гипотезы; модель связывает поток, конструктор, +0x158, +0xD4 и user data."
+    },
+    {
       "address": "0x1060B8A0",
       "name": "Inventory has_next",
       "subsystem": "Загрузка ресурсов",

@@ -158,6 +158,21 @@ base `0x10000000`. Проверен весь листинг функции; мо
 констант, поведение вызываемых функций или runtime-результат в игре; внутренние
 шаги base/decay/финализации остаются вне модели.
 
+## Цепочка классификации света `0x10B9ACEC..0x10B9AECE`
+
+Добавлена [модель](../research/renderer/light_classification.cpp), которая
+соединяет чтение имени и type-word из потока, mapping `1→3`, `2→2`, `3→4`,
+иначе `1`, выделение `0x228` и вызов конструктора `0x1075AFB0`, затем поля
+`+0x158`, `+0xD4` и user data до потребителей в отборе и vertex upload.
+Использованы только собственные evidence: `light_type_loader_head_asm.txt`,
+`light_ctor_asm.txt`, `light-collection-asm.txt`, `vertex_lights.txt`.
+Внешние названия типов (ambient/directional/point/spot), `cheap` и
+`DecayRange::kind` помечены в модели как гипотезы; код использует позиционные
+имена. [Тест](../research/renderer/tests/light_classification_test.cpp)
+проверяет mapping, значения конструктора, фильтр `+0x158` и перенос цвета.
+Прогон `research/renderer/tests/run_tests.cmd` завершается успешно, включая
+`light_classification_test: PASS`.
+
 ## Методы изменения полей и возможная ошибка интенсивности
 
 В [light-field-methods.txt](../research/renderer/evidence/light-field-methods.txt)
