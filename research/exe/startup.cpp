@@ -20,13 +20,21 @@ namespace exe_startup {
 //   startup modeled below. Source-path strings in the binary name
 //   "..\\..\\..\\code\\main\\mainwin32.cpp" (string evidence, not a build proof).
 //
+// Proven by raw instructions (independent check, prototypef.exe D331):
+//   * The EXE expects caller-cleanup/cdecl at its indirect call sites: 0x4019F2
+//     `add esp,8` cleans the extra SystemParametersInfo dword plus the
+//     EngineInitialize argument; Keyboard uses add esp,0x14, Mouse add esp,0xC,
+//     Service+Focus share one add esp,0xC. DLL-side compliance is NOT proven.
+//   * The 3-DWORD context is contiguous at base+0x6C/+0x70/+0x74 and the call
+//     passes &field[0]. Field +0x00 comes from the fourth CRT argument
+//     (wShowWindow / nCmdShow), +0x04 and +0x08 are the CreateWindowExA HWND.
+//   * EngineTerminate is resolved and null-tested but never called in this path.
+//   * DAT_00403230 = "f.dll", DAT_00403240 = "Tool" (raw data).
+//
 // NOT proven / hypothesis:
-//   * Exact C signatures/ABI of the six engine exports. Ghidra shows indirect
-//     calls through FARPROC values; the argument shapes below are a readable
-//     model of observed call sites, not a recovered ABI contract.
-//   * The 3-DWORD payload passed to EngineInitialize is observed as three stack
-//     slots (param_3/cmdline, hwnd, hwnd) at the call site; field meaning beyond
-//     "cmdline / window handle / window handle" is not proven.
+//   * Exact C signatures of the six engine exports; the typedefs below mirror
+//     observed argument counts and EXE-side cleanup only.
+//   * How the DLL interprets the context fields or whether it honours cdecl.
 //   * CRT details (security cookie, initterm, SEH, _acmdln parsing) are
 //     summarized, not line-modeled.
 //
@@ -38,11 +46,11 @@ namespace exe_startup {
 //   Anything beyond those call sites (inside the DLL) is outside this evidence.
 
 struct EngineInitPayload {
-    // Observed layout at 0x004019c6..0x004019d1: three 32-bit values pushed as
-    // a pointer argument to EngineInitialize. Names are descriptive only.
-    const char* command_line = nullptr; // param_3 (observed)
-    void* window_handle = nullptr;      // pHVar10 / local_fb0 (observed)
-    void* window_handle_2 = nullptr;    // pHVar10 / local_fac (observed duplicate)
+    // Observed contiguous layout at base+0x6C/+0x70/+0x74; the pointer passed
+    // to EngineInitialize is &show_window (0x4019DD lea edx,[esp+0x70]).
+    int show_window = 0;                // fourth CRT arg, EAX at 0x402428
+    void* window_handle = nullptr;      // CreateWindowExA result, EBP at 0x40198B
+    void* window_handle_2 = nullptr;    // same HWND stored twice
 };
 
 struct WindowClassInfo {
@@ -74,9 +82,8 @@ enum class StartupResult : int {
     Exited = 1, // model-only: represents _exit(0) at end of message loop
 };
 
-// Hypothesized typedefs for indirect calls (ABI UNPROVEN). The real EXE calls
-// through FARPROC with no visible prototype; these match observed argument
-// counts/shapes only.
+// Typedefs mirror the argument counts and the EXE-side caller cleanup proven
+// by raw instructions. DLL-side ABI compliance remains unproven.
 using EngineInitializeFn = int (*)(EngineInitPayload* payload);
 using EngineTerminateFn = int (*)();
 using EngineServiceFn = int (*)(unsigned int quit_flag, unsigned int inactive);
@@ -325,7 +332,7 @@ inline StartupResult run_exe_startup(StartupServices& svc, StartupState& out) {
     svc.system_parameters_info_store();
     svc.apply_system_parameters_filter(0);
 
-    EngineInitPayload payload{cmdline, hwnd, hwnd};
+    EngineInitPayload payload{show_cmd, hwnd, hwnd};
     // --- LAST PROVEN BOUNDARY (indirect call): EngineInitialize(&payload) ---
     int init_rc = engine_initialize(&payload);
     out.initialize_called = true;
@@ -389,9 +396,11 @@ inline StartupResult run_exe_startup(StartupServices& svc, StartupState& out) {
 }
 
 // --- Entry / CRT thin model -------------------------------------------------
-// Observed: entry (0x004025B7) calls ___security_init_cookie() then
-// ___tmainCRTStartup(). CRT (0x004022F6) performs runtime init/arg parsing and
-// calls FUN_004012D0(hInstance=0x400000, 0, cmdLine, showWindow) then exits.
+// Observed: entry (0x004025B7) calls ___security_init_cookie() then performs
+// a tail jump (E9) to ___tmainCRTStartup (0x004022F6), not call+return as the
+// decompiler suggests. CRT calls FUN_004012D0 with four dwords pushed at
+// 0x402428..0x40242C: 0x400000, 0, cmdline-tail, wShowWindow; it stores EAX at
+// 0x4050B8 and exits. Internals of CRT are not reproduced.
 // We model only that control transfer; CRT internals are not reproduced.
 inline StartupResult crt_startup_and_run(StartupServices& svc, StartupState& out) {
     // CRT would do initterm/SEH/cmdline parsing here (observed in 0x4022F6).

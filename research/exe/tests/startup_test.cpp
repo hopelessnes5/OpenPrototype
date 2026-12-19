@@ -238,8 +238,8 @@ void test_success_path_and_loop_iteration() {
     };
     assert(contains_in_order(svc.log.calls, expected_order));
 
-    // Payload boundary (observed: cmdline, hwnd, hwnd).
-    assert(g_last_payload.command_line == svc.cmd.c_str());
+    // Payload boundary proven by raw bytes: wShowWindow, hwnd, hwnd.
+    assert(g_last_payload.show_window == svc.show_cmd);
     assert(g_last_payload.window_handle == svc.fake_hwnd);
     assert(g_last_payload.window_handle_2 == svc.fake_hwnd);
     assert(g_last_keyboard_caps == 1);
