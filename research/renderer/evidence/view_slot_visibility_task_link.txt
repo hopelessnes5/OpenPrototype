@@ -1,0 +1,35 @@
+﻿Static read-only camera-view / visibility-task link, prototypeenginef.dll D331
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+PE32 x86, image base 0x10000000.
+
+1. Camera producer (saved evidence camera_view_asm.txt):
+- 0x10728E82 IMUL EAX,EAX,0xE0; slot record base is owner + slot*0xE0.
+- 0x10728E89 LEA EDI,[EAX+ESI]; EDI is record base.
+- 0x10728E96 MOV EDX,[0x11281860] (registered task-function ID global).
+- 0x10728E9C PUSH EAX (view-owned source buffer pointer, computed from owner + slot*12 + 0x300)
+- 0x10728EAA PUSH EBX (EDI+0x4A0: task data / slot record)
+- 0x10728EB2 PUSH EDX (task function ID)
+- 0x10728EB7 CALL 0x10B7F9D0 (AsyncTaskJob::Set name is external-project hypothesis).
+- At 0x10729162 pushes 0 then calls 0x10B7FA80 at 0x10729164 (Submit name likewise external hypothesis).
+
+2. View record fields written by 0x10728E30 (saved evidence camera_view.txt; absolute owner-relative offsets):
+- record begins +0x4A0; per-slot stride 0xE0.
+- +0x548 receives param_5 (plane count); +0x54C receives param_8.
+- six 16-byte values begin at +0x4C0.
+- +0x550 receives *(param_3+8).
+- +0x554/+0x558/+0x55C receive three words from param_6.
+- +0x560 receives param_7.
+- +0x574 receives return from 0x1063A6F0.
+Relative to passed task data base record=owner+slot*0xE0+0x4A0, these are offsets +0xA8,+0xAC,+0xB0,+0xB4/+0xB8/+0xBC,+0xC0,+0xD4.
+
+3. Registered callback path, directly disassembled from DLL:
+- 0x10726540 registers function 0x10729A90 under string pure3dVisibilityOcclusionTest, writing its ID to global 0x11281860 (see view_task_registration_11281860.txt).
+- 0x10729A9C calls 0x107283A0 with the task data pointer and callback.
+- 0x107283A0 reads task-data [+0x14] as boxCount, [+0x08] input bits, [+0x0C] output bits, [+0x10] boxes; [+0xAC] minimum size; [+0xA8] plane count; plane records from [+0x18] in 0x10-byte steps. This is visible in instructions 0x107283A8, 0x107283AB, 0x107283AE, 0x10728432-0x10728439, 0x1072848D, 0x107284D5-0x107284ED and 0x1072855F-0x10728564.
+- 0x10729AA1 reads task-data [+0xD4]; 0x10729AAD..0x10729AC5 reads [+0x00], [+0x0C], [+0xB0], address [+0xB4], [+0xC0]; 0x10729ACB calls 0x107298B0. The exact semantic type of the callback tail fields is not needed for the frustum consumer proof.
+
+Important offset discrepancy:
+- Camera producer copies six 16-byte values beginning at owner+0x4C0. With task data base owner+slot*0xE0+0x4A0, this is task-data +0x20 through +0x7F; it stores the count at task-data +0xA8.
+- Worker 0x107283A0 begins plane reads at task-data +0x18, advancing by 0x10 per plane, for count at +0xA8. Exact instruction sequence: 0x107284ED `lea eax,[ebx+0x1c]`; 0x107284F3 reads `[eax-4]` (= data+0x18); 0x1072855F adds 0x10 to the plane pointer.
+- The 8 bytes at task-data +0x18/+0x1C (owner+0x4B8/+0x4BC) are not written by the shown 0x10728E30 producer body. Thus matching plane count and callback task ID do not prove that the six copied float4 values are the planes consumed by this worker; their ranges are offset by 8 bytes. Data identity/compatibility requires further evidence.
+- Task registration and execution timing are not established dynamically. Static evidence proves the camera passes the registered ID and record pointer to the task setup, and that the registered callback calls the frustum worker on its data argument; it does not resolve the 8-byte layout discrepancy or prove runtime execution for this camera path.

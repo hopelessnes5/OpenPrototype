@@ -54,7 +54,10 @@ struct EngineServices {
     // Actual binary: GetUserData at 0x107582A0 returns *(light+0x210),
     // then __RTDynamicCast to ProtoLightUserData. Null or field +0x18 == 1 passes.
     virtual const ProtoLightUserData* try_cast_proto_userdata(Light& light) = 0;
-    // 0x10718AF0 forwards the pair range to 0x10718A00. Ordering is not yet proven.
+    // 0x10718AF0 forwards (Light*, float distance) pairs to 0x10718A00.
+    // 0x10718740 confirms ascending insertion order for finite distances on
+    // ranges of up to 32 entries. Large-range ordering and NaN behaviour,
+    // including tie ordering across sort paths, are not fully verified.
     virtual void order_distance_entries(std::vector<DistanceEntry>& pairs) = 0;
 };
 

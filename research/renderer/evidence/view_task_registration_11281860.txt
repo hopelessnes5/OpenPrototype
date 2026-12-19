@@ -1,0 +1,74 @@
+﻿Static read-only Capstone facts for prototypeenginef.dll D331
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+PE32 x86; image base 0x10000000.
+
+Registration function 0x10726540:
+10726540 push 0x1128185c
+10726545 push 0x107285b0
+1072654a push 0x10e5c174
+1072654f call 0x10b80220
+10726554 push 0x11281860
+10726559 push 0x10729a90
+1072655e push 0x10e5c154
+10726563 call 0x10b80220
+10726568 add esp, 0x18
+1072656b ret
+Decoded ASCII strings (the file records no raw byte dump): VA 0x10E5C174: `pure3dVisibilityTest`; VA 0x10E5C154: `pure3dVisibilityOcclusionTest`.
+
+Bounded helper 0x10B80220:
+10B80220 push edi
+10B80221 mov edi, dword ptr [esp + 8]
+10B80225 push edi
+10B80226 call 0x10B800E0
+10B8022B mov edx, eax
+10B8022D add esp, 4
+10B80230 test edx, edx
+10B80232 je 0x10B80259
+10B80234 push edx
+10B80235 call 0x10B80120
+10B8023A add esp, 4
+10B8023D cmp dword ptr [esp + 0xc], eax
+10B80241 jne 0x10B80254
+10B80243 mov eax, dword ptr [esp + 0x10]
+10B80247 test eax, eax
+10B80249 je 0x10B8024D
+10B8024B mov dword ptr [eax], edx
+10B8024D mov eax, 1
+10B80252 pop edi
+10B80253 ret
+This store establishes that the third argument supplied by the registration call (address 0x11281860 in the second call) is an output location for the registered function ID when the helper reaches the success branch. The ID value is not statically constant here.
+
+Unregister references:
+0x10726570 reads [0x1128185C] and [0x11281860], passes each to 0x10B80140, then returns at 0x1072658A.
+
+Registered callback candidate 0x10729A90:
+10729A90 push esi
+10729A91 mov esi, dword ptr [esp + 8]
+10729A95 push edi
+10729A96 mov edi, dword ptr [esp + 0x10]
+10729A9A push edi
+10729A9B push esi
+10729A9C call 0x107283A0
+10729AA1 mov eax, dword ptr [esi + 0xd4]
+10729AA7 push eax
+10729AA8 call 0x1063A710
+10729AAD mov ecx, dword ptr [esi]
+10729AAF mov edx, dword ptr [esi + 0xb0]
+10729AB5 mov eax, dword ptr [esi + 0xc]
+10729AB8 add esp, 0xc
+10729ABB push ecx
+10729ABC push edx
+10729ABD push eax
+10729ABE lea ecx, [esi + 0xb4]
+10729AC4 push ecx
+10729AC5 mov ecx, dword ptr [esi + 0xc0]
+10729ACB call 0x107298B0
+10729AD0 mov edx, dword ptr [esi]
+10729AD2 push edx
+10729AD3 mov ecx, edi
+10729AD5 call 0x10B7F2E0
+10729ADA pop edi
+10729ADB pop esi
+10729ADC ret
+
+Camera producer facts remain in evidence/camera_view_asm.txt at 0x10728E96-0x10728EB7: it reads [0x11281860] and calls 0x10B7F9D0 with view record +0x4A0 and a source pointer; later it calls 0x10B7FA80. Registration proves 0x11281860 is used as registered task-function ID storage, but not that callback 0x10729A90 consumes this view record. The callback body accesses offsets including +0xB0/+0xB4/+0xC0/+0xD4 and dispatches to 0x107298B0; no mapping of those fields to the camera record is established here. Whether the camera passes compatible data, whether task ID registration succeeds, and whether any later callback reads the six float4 records remain unresolved.

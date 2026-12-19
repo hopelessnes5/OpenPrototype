@@ -52,6 +52,39 @@ image base `0x10000000`). Модельные тесты не подтвержд�
 read-watchpoint по `+0x4C0/+0x548/+0x554` в работающем кадре; такие runtime-тесты
 не проводились.
 
+Уточнение по `0x10B7F9D0` / `0x10B7FA80`: сохранённый дизассемблер
+[`camera_view_asm.txt`](../research/renderer/evidence/camera_view_asm.txt), инструкции
+`0x10728E96–0x10728EB7` и `0x10729156–0x10729164`, показывает чтение
+`[0x11281860]`, передачу указателя на запись `slot+0x4A0` и буфера из view-объекта
+в вызов `0x10B7F9D0`, а позднее — вызов `0x10B7FA80(0)` после записи полей view.
+Псевдокод тех же вызовов находится в [`camera_view.txt`](../research/renderer/evidence/camera_view.txt)
+около `FUN_10728E30`; он согласуется с указанными адресами и аргументами.
+
+Внешний `prototype_decomp` называет эти адреса `core::AsyncTaskJob::Set` и
+`AsyncTaskJob::Submit` (`F:/repos/prototype_decomp/src/code/core/src/asynctasknode.cpp`
+около строки 240 и `.../asynctask.cpp` около строки 423; объявление —
+`F:/repos/prototype_decomp/src/code/core/asynctask.h` около строки 135). Эти имена
+остаются внешней гипотезой: собственные сохранённые xref-выгрузки содержат только
+употребление `DAT_11281860` в вызове `0x10728E30` (`camera_view.txt`, около строки 88;
+`light-order-camera.txt`, около строки 356; тот же фрагмент дублируется в
+`analysis/ghidra/light-order-camera.txt`). Дополнительное evidence
+[`view_task_registration_11281860.txt`](../research/renderer/evidence/view_task_registration_11281860.txt)
+показывает регистрацию callback `0x10729A90` под именем
+`pure3dVisibilityOcclusionTest`; при успешной регистрации helper записывает
+полученный ID по адресу `0x11281860`. Это условный факт регистрации и назначения
+ID, а не доказательство, что callback получает или читает запись view. Инициализация
+глобала до регистрации, динамический тип задачи, выполнение callback и consumer
+данных view в проверенных evidence не установлены. Поэтому связь task с view и
+viewport остаётся недоказанной.
+
+Дальнейшая статическая сверка
+[`view_slot_visibility_task_link.txt`](../research/renderer/evidence/view_slot_visibility_task_link.txt)
+обнаружила существенное расхождение: producer копирует шесть float4 начиная с
+относительного `+0x20`, тогда как worker `0x107283A0` читает записи с
+`+0x18`, также с шагом `0x10`. Число записей берётся по `+0xA8`.
+Это не доказывает, что worker читает именно скопированные producer данные:
+назначение пропуска в восемь байт и совместимость структур требуют проверки.
+
 ## Что остаётся гипотезой
 
 - Названия шести float4-записей «плоскостями» и смыслы ID `0x10/0x20/8/4/1/2`

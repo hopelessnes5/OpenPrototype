@@ -13,7 +13,10 @@
 //   research/renderer/evidence/camera_plane_math_asm.txt (plane transform)
 // The instructions confirm MOVSS reads from +0xC0/+0xC4/+0xC8 in 0x10754D50
 // and the 0x10-byte float4 copy stride in 0x10728E30. The helper bodies show
-// that 0x106DCC00 builds a world-space plane for a side ID. The exact semantic
+// that 0x106DCC00 builds a world-space plane for a side ID. This model limits
+// the helper call shape to the six values passed by 0x10754D50; it omits other
+// observed side effects in 0x10728E30, including calls to 0x1063D290,
+// 0x1063D280, 0x1063A6F0, 0x1063D390, and 0x10B7FA80. The exact semantic
 // labels of the six returned side records and record metadata remain
 // hypotheses beyond their observed offsets.
 #include "light_selection.cpp"
@@ -118,11 +121,13 @@ struct ViewRequest {
     std::uint32_t param_8 = 0;
 };
 
-// Model of the observed 0x10754D50 call to 0x10728E30, whose count is always
+// Partial model of the observed 0x10754D50 call to 0x10728E30, whose count is
 // six. The original helper accepts a count; this model intentionally exposes
-// only the six-float4 call shape verified for this caller. Eight slots are
-// reserved at camera +0x1F4; a full camera returns 0xFFFFFFFF. The binary
-// never frees a slot in this function, so this model does not either.
+// only the six-value call shape verified for this caller. It models slot
+// selection and selected record fields, not the helper's other observed side
+// effects. Eight slots are reserved at camera +0x1F4; a full camera returns
+// 0xFFFFFFFF. The binary never frees a slot in this function, so this model
+// does not either.
 unsigned create_or_update_view(Camera& camera, const ViewRequest& request) {
     unsigned slot = max_views;
     for (unsigned candidate = 0; candidate < max_views; ++candidate) {
@@ -166,7 +171,10 @@ struct RenderContext {
 // Reconstruction of 0x10754D50. The six float4 records and eye are fetched
 // from the selected view source, while view records belong to the holder's
 // separate owner object, and the resulting
-// request is sent to 0x10728E30. `force` models the boolean parameter that
+// request is sent to 0x10728E30. The evidence does not establish behavior for
+// a null owner or selected source; this model's owner-null early return and
+// source non-null assertion are conveniences, not reconstructed null cases.
+// `force` models the boolean parameter that
 // makes the original call 0x1060F670, whose body copies a byte count derived
 // as *(uint32_t*)this >> 3. A bitset interpretation is an inference, not a
 // type established directly by these instructions.
