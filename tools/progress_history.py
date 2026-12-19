@@ -406,6 +406,24 @@ def page(points: list[dict]) -> str:
         )
     rows_html = "\n".join(rows)
 
+    # Archived points from the previously published evidence/current-register
+    # method. Keep them separate: those values are not comparable to the
+    # per-commit historical-register series generated above.
+    archive = [
+        ("2026-12-11", "a08dff26a0", 7, 43, "16,3%", 1),
+        ("2026-12-12", "076e7a510a", 18, 53, "34,0%", 6),
+        ("2026-12-13", "a155a750f5", 22, 56, "39,3%", 7),
+        ("2026-12-17", "8935138063", 36, 70, "51,4%", 7),
+        ("2026-12-18", "de6773048a", 37, 70, "52,9%", 7),
+    ]
+    archive_rows = "\n".join(
+        "<tr>"
+        f"<td>{day}</td><td><code>{commit}</code></td>"
+        f"<td>{done}/{total}</td><td>{percent}</td><td>{covered}</td>"
+        "</tr>"
+        for day, commit, done, total, percent, covered in archive
+    )
+
     chart_svg = chart(points)
     daily_svg = daily_chart(points)
     reg_total = points[-1]["total"] if points else 0
@@ -434,7 +452,7 @@ code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 <p class="muted">История реестра моделей рендера OpenPrototype; это метрика состояния реестра, а не прогресс реверса всей игры.</p>
 {chart_svg}
 {daily_svg}
-<p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="history.json">history.json</a>. Карта: <a href="progress.svg">progress.svg</a>.</p>
+<p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/history.json">history.json</a>. Карта: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/progress.svg">progress.svg</a>.</p>
 <h2>Точки по дням</h2>
 <table>
 <thead><tr><th>Дата</th><th>Коммит</th><th>Модели C++ (готово/всего)</th><th>%</th><th>Изменение</th><th>Покрыто</th></tr></thead>
@@ -442,15 +460,24 @@ code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 {rows_html}
 </tbody>
 </table>
+<h2>Архив прежней метрики</h2>
+<p>Эти архивные точки взяты из прежней опубликованной версии страницы. Старый метод считал адреса функций, найденные в evidence на дату коммита и ограниченные тогдашним текущим реестром; статусы и наличие исходника модели проверялись по тому текущему реестру. Новый ряд выше использует реестр каждого исторического коммита. Метрики различаются, поэтому архивные значения нельзя напрямую сравнивать с новым рядом.</p>
+<table>
+<thead><tr><th>Дата</th><th>Коммит</th><th>Модели / evidence</th><th>%</th><th>Покрыто</th></tr></thead>
+<tbody>
+{archive_rows}
+</tbody>
+</table>
 </body></html>
 """
 
 
 def publish_outputs(out_html: Path, out_json: Path, publish_dir: Path) -> None:
-    """Copy generated history and the current progress map to a site directory."""
+    """Publish the page; the data and map stay in OpenPrototype."""
     publish_dir.mkdir(parents=True, exist_ok=True)
-    for source in (out_html, out_json, ROOT / "docs" / "progress.svg"):
-        shutil.copy2(source, publish_dir / source.name)
+    target = publish_dir / out_html.name
+    if out_html.resolve() != target.resolve():
+        shutil.copy2(out_html, target)
 
 
 def main():
@@ -508,7 +535,7 @@ def main():
     if args.publish_dir:
         publish_dir = Path(args.publish_dir)
         publish_outputs(out_html, out_json, publish_dir)
-        print(f"Published history and progress map to {publish_dir}")
+        print(f"Published history page to {publish_dir}")
 
     print(f"Wrote {out_json}")
     print(f"Wrote {out_html}")

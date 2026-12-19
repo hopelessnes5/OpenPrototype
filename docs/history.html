@@ -77,13 +77,25 @@ text{font-family:Arial,sans-serif;fill:#e6edf3}
 <text x="820" y="50" font-size="12" font-weight="bold" fill="#e6edf3">Последние 1 дн. +6</text>
 <text x="820" y="68" font-size="12" fill="#8b949e">Последний шаг +6</text>
 </svg>
-<p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="history.json">history.json</a>. Карта: <a href="progress.svg">progress.svg</a>.</p>
+<p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/history.json">history.json</a>. Карта: <a href="https://github.com/hopelessnes5/OpenPrototype/blob/master/docs/progress.svg">progress.svg</a>.</p>
 <h2>Точки по дням</h2>
 <table>
 <thead><tr><th>Дата</th><th>Коммит</th><th>Модели C++ (готово/всего)</th><th>%</th><th>Изменение</th><th>Покрыто</th></tr></thead>
 <tbody>
-<tr><td>2026-12-19</td><td><code>76b1243b75</code></td><td>43/74</td><td>58,1%</td><td>+6</td><td>7</td></tr>
+<tr><td>2026-12-19</td><td><code>959665543f</code></td><td>43/74</td><td>58,1%</td><td>+6</td><td>7</td></tr>
 <tr><td>2026-12-18</td><td><code>7bfa5e1162</code></td><td>37/70</td><td>52,9%</td><td>n/a</td><td>7</td></tr>
+</tbody>
+</table>
+<h2>Архив прежней метрики</h2>
+<p>Эти архивные точки взяты из прежней опубликованной версии страницы. Старый метод считал адреса функций, найденные в evidence на дату коммита и ограниченные тогдашним текущим реестром; статусы и наличие исходника модели проверялись по тому текущему реестру. Новый ряд выше использует реестр каждого исторического коммита. Метрики различаются, поэтому архивные значения нельзя напрямую сравнивать с новым рядом.</p>
+<table>
+<thead><tr><th>Дата</th><th>Коммит</th><th>Модели / evidence</th><th>%</th><th>Покрыто</th></tr></thead>
+<tbody>
+<tr><td>2026-12-11</td><td><code>a08dff26a0</code></td><td>7/43</td><td>16,3%</td><td>1</td></tr>
+<tr><td>2026-12-12</td><td><code>076e7a510a</code></td><td>18/53</td><td>34,0%</td><td>6</td></tr>
+<tr><td>2026-12-13</td><td><code>a155a750f5</code></td><td>22/56</td><td>39,3%</td><td>7</td></tr>
+<tr><td>2026-12-17</td><td><code>8935138063</code></td><td>36/70</td><td>51,4%</td><td>7</td></tr>
+<tr><td>2026-12-18</td><td><code>de6773048a</code></td><td>37/70</td><td>52,9%</td><td>7</td></tr>
 </tbody>
 </table>
 </body></html>
