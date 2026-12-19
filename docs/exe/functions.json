@@ -31,9 +31,9 @@
       "address": "0x004012D0",
       "name": "FUN_004012D0 (engine loader / main)",
       "subsystem": "EXE startup",
-      "status": "planned",
-      "source": "analysis/ghidra/exe-startup.txt:4-265",
-      "note": "Формирует имя DLL, вызывает LoadLibraryA, разрешает шесть экспортов, создаёт окно и запускает цикл. Модель и тест готовятся отдельной задачей."
+      "status": "model",
+      "source": "research/exe/startup.cpp",
+      "note": "Читаемая модель загрузки DLL, шести экспортов, окна, цикла сообщений и ветвей ошибки. ABI косвенных вызовов остаётся недоказанным; граница зафиксирована в модели."
     },
     {
       "address": "0x00401E10",
