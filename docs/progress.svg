@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1044" width="1000" height="1044" role="img">
-<title>Изученные адреса рендера — Модель 44 · Покрыто 7 · Evidence 23 / 74</title>
+<title>Изученные адреса рендера — Модель 45 · Покрыто 7 · Evidence 23 / 75</title>
 <style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:3;paint-order:stroke}</style>
 <rect width="100%" height="100%" fill="#0d1117"/>
-<text x="16.00" y="28.00" font-size="20" fill="#ffffff" text-anchor="start">Модели C++*: 59,5% (44/74)</text>
+<text x="16.00" y="28.00" font-size="20" fill="#ffffff" text-anchor="start">Модели C++*: 60,0% (45/75)</text>
 <rect x="560" y="13" width="14" height="14" fill="#2ea043"/>
 <text x="578.00" y="24.00" font-size="13" fill="#ffffff" text-anchor="start">Модель</text>
 <rect x="640" y="13" width="14" height="14" fill="#58a6ff"/>
@@ -226,19 +226,24 @@
 <rect x="140.50" y="735.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107B3320  Blending light animation controller — Модель (C++) · research/renderer/light_blend_controller.cpp</title></rect>
 <text x="142.50" y="746.00" font-size="11" fill="#ffffff" text-anchor="start">blend ctrl</text>
 </g>
-<text x="20.00" y="814.00" font-size="15" fill="#ffffff" text-anchor="start">Видимость: 100,0% (1/1)</text>
-<g><title>visibility_frustum — Модель 1 / 1</title>
-<rect x="16.00" y="822.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="19.00" y="825.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
-<text x="21.00" y="836.00" font-size="11" fill="#ffffff" text-anchor="start">visibility</text>
-</g>
-<text x="20.00" y="904.00" font-size="15" fill="#ffffff" text-anchor="start">Камера и viewport: 100,0% (1/1)</text>
+<text x="20.00" y="814.00" font-size="15" fill="#ffffff" text-anchor="start">Камера и viewport: 100,0% (2/2)</text>
 <g><title>float4_copy — Модель 1 / 1</title>
-<rect x="16.00" y="912.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="19.00" y="915.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1061DB20  pddiViewRect::Set (four float copy) — Модель (C++) · research/renderer/float4_copy.cpp</title></rect>
-<text x="21.00" y="926.00" font-size="11" fill="#ffffff" text-anchor="start">float4 copy</text>
+<rect x="16.00" y="822.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="825.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1061DB20  pddiViewRect::Set (four float copy) — Модель (C++) · research/renderer/float4_copy.cpp</title></rect>
+<text x="21.00" y="836.00" font-size="11" fill="#ffffff" text-anchor="start">float4 copy</text>
 </g>
-<text x="16.00" y="988.00" font-size="13" fill="#ffffff" text-anchor="start">Модель (C++) — 44   ·   Покрыто другой моделью — 7   ·   Только evidence — 23   ·   Всего в реестре — 74</text>
+<g><title>view_task_setup — Модель 1 / 1</title>
+<rect x="137.50" y="822.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="825.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10B7F3E0  View task setup helper — Модель (C++) · research/renderer/view_task_setup.cpp</title></rect>
+<text x="142.50" y="836.00" font-size="11" fill="#ffffff" text-anchor="start">view task setup</text>
+</g>
+<text x="20.00" y="904.00" font-size="15" fill="#ffffff" text-anchor="start">Видимость: 100,0% (1/1)</text>
+<g><title>visibility_frustum — Модель 1 / 1</title>
+<rect x="16.00" y="912.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="915.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
+<text x="21.00" y="926.00" font-size="11" fill="#ffffff" text-anchor="start">visibility</text>
+</g>
+<text x="16.00" y="988.00" font-size="13" fill="#ffffff" text-anchor="start">Модель (C++) — 45   ·   Покрыто другой моделью — 7   ·   Только evidence — 23   ·   Всего в реестре — 75</text>
 <text x="16.00" y="1010.00" font-size="12" fill="#ffffff" text-anchor="start">* Доля считается от адресов из evidence этого проекта (70 записей), а не от всего реверса игры.</text>
 <text x="16.00" y="1028.00" font-size="12" fill="#ffffff" text-anchor="start">Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.</text>
 </svg>

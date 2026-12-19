@@ -1,0 +1,76 @@
+prototypeenginef.dll D331; PE32 x86; image base 0x10000000.
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+Read-only extraction from the original DLL; PE section mapping, Capstone x86-32.
+
+The caller at 0x10728E9C..0x10728EB7 passes three stack arguments to
+0x10B7F9D0: A1 is the value of [0x11281860], A2 is the address of the
+slot record, A3 is the separate slot-associated buffer pointer. ECX points
+at a separate per-slot object; see camera_view_asm.txt for the caller.
+
+10B7F9D0  56                  push esi
+10B7F9D1  57                  push edi
+10B7F9D2  8B F1               mov esi, ecx
+10B7F9D4  E8 C7 FF FF FF      call 0x10B7F9A0
+10B7F9D9  8D 7E 20            lea edi, [esi + 0x20]
+10B7F9DC  8B CF               mov ecx, edi
+10B7F9DE  C7 06 01 00 00 00   mov dword ptr [esi], 1
+10B7F9E4  E8 97 FA FF FF      call 0x10B7F480
+10B7F9E9  8B 4C 24 10         mov ecx, dword ptr [esp + 0x10]
+10B7F9ED  8B 54 24 0C         mov edx, dword ptr [esp + 0x0C]
+10B7F9F1  50                  push eax
+10B7F9F2  8B 44 24 18         mov eax, dword ptr [esp + 0x18]
+10B7F9F6  50                  push eax
+10B7F9F7  51                  push ecx
+10B7F9F8  52                  push edx
+10B7F9F9  8B CF               mov ecx, edi
+10B7F9FB  E8 E0 F9 FF FF      call 0x10B7F3E0
+10B7FA00  83 C6 10            add esi, 0x10
+10B7FA03  56                  push esi
+10B7FA04  8B CF               mov ecx, edi
+10B7FA06  E8 85 FA FF FF      call 0x10B7F490
+10B7FA0B  5F                  pop edi
+10B7FA0C  5E                  pop esi
+10B7FA0D  C2 0C 00            ret 0xC
+
+10B7F3E0  56                  push esi
+10B7F3E1  57                  push edi
+10B7F3E2  8B 7C 24 0C         mov edi, dword ptr [esp + 0x0C]
+10B7F3E6  85 FF               test edi, edi
+10B7F3E8  8B F1               mov esi, ecx
+10B7F3EA  74 2E               je 0x10B7F41A
+10B7F3EC  57                  push edi
+10B7F3ED  E8 7E 0D 00 00      call 0x10B80170
+10B7F3F2  83 C4 04            add esp, 4
+10B7F3F5  85 C0               test eax, eax
+10B7F3F7  89 46 04            mov dword ptr [esi + 4], eax
+10B7F3FA  74 1E               je 0x10B7F41A
+10B7F3FC  8B 44 24 10         mov eax, dword ptr [esp + 0x10]
+10B7F400  8B 4C 24 14         mov ecx, dword ptr [esp + 0x14]
+10B7F404  8B 54 24 18         mov edx, dword ptr [esp + 0x18]
+10B7F408  89 3E               mov dword ptr [esi], edi
+10B7F40A  89 46 08            mov dword ptr [esi + 8], eax
+10B7F40D  5F                  pop edi
+10B7F40E  89 4E 0C            mov dword ptr [esi + 0x0C], ecx
+10B7F411  89 56 10            mov dword ptr [esi + 0x10], edx
+10B7F414  B0 01               mov al, 1
+10B7F416  5E                  pop esi
+10B7F417  C2 10 00            ret 0x10
+10B7F41A  5F                  pop edi
+10B7F41B  32 C0               xor al, al
+10B7F41D  5E                  pop esi
+10B7F41E  C2 10 00            ret 0x10
+
+After the two callee-saved pushes in 0x10B7F9D0, stack offsets +0x0C,
++0x10, +0x14 contain A1, A2, A3. The first push at 0x10B7F9F1 changes
+ESP by four, so the load at +0x18 retrieves A3. The call passes the helper
+(A1, A2, A3, prior 0x10B7F480 result), with ECX = original ECX + 0x20.
+After the helper's two pushes, its offsets +0x0C/+0x10/+0x14/+0x18 refer
+to those four arguments in order. If A1 and lookup 0x10B80170(A1) are
+nonzero, the helper writes A1 at [ECX], the lookup result at [ECX+4],
+A2 unchanged at [ECX+8], A3 unchanged at [ECX+0xC], and the fourth
+argument at [ECX+0x10]. On the failure path, the latter stores do not occur.
+
+Thus the supplied slot-record pointer is stored unchanged at offset +0x28
+from the original ECX object, conditional on the helper's checks. This
+does not prove a later callback receives that pointer unchanged or explain
+the +0x18/+0x20 record-layout discrepancy. Runtime execution is unverified.

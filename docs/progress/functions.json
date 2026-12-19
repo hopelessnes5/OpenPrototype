@@ -594,6 +594,14 @@
       "status": "model",
       "source": "research/renderer/float4_copy.cpp",
       "note": "Наблюдаемая запись четырёх float по смещениям +0, +4, +8 и +0xC; семантика прямоугольника не подтверждена."
+    },
+    {
+      "address": "0x10B7F3E0",
+      "name": "View task setup helper",
+      "subsystem": "Камера и viewport",
+      "status": "model",
+      "source": "research/renderer/view_task_setup.cpp",
+      "note": "Модель записей и ветвей отказа по инструкциям DLL; поиск ID непрозрачен, выполнение callback не подтверждено."
     }
   ]
 }
