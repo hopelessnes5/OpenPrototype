@@ -6,7 +6,7 @@
 
 Материалы в `analysis/` доступны только локально и отсутствуют в чистом клоне. [Реестр рендера](progress/functions.json) охватывает DLL и не учитывает процедуры EXE; для EXE выделен отдельный [реестр](exe/functions.json) с хешем `6d5b…d548`, image base `0x00400000` и явной границей косвенных вызовов.
 
-Первичные для этого описания артефакты: [REA evidence](../analysis/rea/prototypef-rea-evidence.json), [Ghidra startup export](../analysis/ghidra/exe-startup.txt), [Ghidra адресные функции](../analysis/ghidra/exe-functions.txt) и [README Ghidra-материалов](../analysis/ghidra/README.ru.md). REA evidence помечает наблюдения как `shipped-artifact`, `observed`; его ограничения включают неполноту инвентаризации строк и возможное отсутствие оригинальных имён/типов. Декомпиляция ниже — реконструкция потока управления, а не исходный код.
+Первичные для этого описания артефакты: [REA evidence](../analysis/rea/prototypef-rea-evidence.json), [Ghidra startup export](../analysis/ghidra/exe-startup.txt), [Ghidra адресные функции](../analysis/ghidra/exe-functions.txt), [RAW-байты](research/exe/evidence/startup_raw_asm.txt) и [README Ghidra-материалов](../analysis/ghidra/README.ru.md). REA evidence помечает наблюдения как `shipped-artifact`, `observed`; его ограничения включают неполноту инвентаризации строк и возможное отсутствие оригинальных имён/типов. Декомпиляция ниже — реконструкция потока управления, а не исходный код.
 
 ## Точка входа и загрузка движка
 

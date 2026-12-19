@@ -8,6 +8,7 @@
     "analysis/ghidra/exe-functions.txt",
     "analysis/ghidra/exe-startup.txt",
     "analysis/rea/prototypef-rea-evidence.json",
+    "research/exe/evidence/startup_raw_asm.txt",
     "docs/EXE_STARTUP_RESEARCH.ru.md"
   ],
   "functions": [
