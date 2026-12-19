@@ -1,0 +1,28 @@
+Program: prototypef.exe
+SHA-256: 6d5b92b9dfcdf5edfdee9b63c1eb8a3ac8369ca5622b71fc2e44c11bc21fd548
+Image base: 0x00400000
+Read-only raw byte check on 19 December 2026. PE sections: .text VA=0x1000
+raw=0x1000, .rdata VA=0x3000 raw=0x3000, .data, .rsrc, .bind (5 sections).
+REA's "6 segments" counts the synthetic Headers block plus these five.
+
+--- CRT call site ---
+402428  50              PUSH EAX        (fourth arg: wShowWindow / nCmdShow)
+402429  56              PUSH ESI        (command-line tail)
+40242A  6A 00           PUSH 0
+40242C  68 00 00 40 00  PUSH 0x400000   (module)
+402431  E8 9A EE FF FF  CALL 0x004012D0  (rel32 -0x1166 from 0x402436)
+402436  A3 B8 50 40 00  MOV [0x4050B8],EAX
+
+--- EngineInitialize context pointer and caller cleanup ---
+4019DD  8D 54 24 70     LEA EDX,[ESP+0x70]  -> &first of three contiguous slots
+4019E1  52              PUSH EDX
+4019F2  83 C4 08        ADD ESP,8           (cdecl-style caller cleanup at EXE side)
+401632  C2 10 00        RET 0x10            (FUN_004012D0 itself: four args)
+
+--- raw data strings ---
+403230  "f.dll"   (DAT_00403230)
+403240  "Tool"    (DAT_00403240)
+
+Limits: these bytes prove only the EXE side. The loaded DLL's ABI compliance,
+the meaning of the first context DWORD inside the DLL, and runtime branch
+outcomes remain unproven. The initial raw check also confirmed the file hash.
