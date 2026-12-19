@@ -36,6 +36,7 @@ SDK-заготовка паттерн-хуков. Модели пока не в�
 | [Карта проекта](docs/PROJECT_MAP.md) | Структура репозитория, поток света/камеры, границы применимости |
 | [Свет: отбор и сортировка](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | `LightSelection::Fill`, `CollectLights`, драйвер кадра, конус прожектора |
 | [Камера и видимость](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | `render_main_view`, создание view, frustum-worker |
+| [Камера и координаты](docs/CAMERA_COORDINATES.ru.md) | подтверждённые матрицы/plane, границы проекции и синхронизации кадра |
 | [Загрузка констант и шейдеры](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | Vertex lights, pddi batch/upload, шейдерные константы, spot-ветка, матрицы |
 | [Анимация и загрузка свойств](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | Оба контроллера света, dispatch загрузчика, inventory и текстуры |
 | [Хуки по паттернам](docs/HOOK_PATTERNS.md) | Контракт SDK: уникальная сигнатура, валидация CALL, layout, трамплины |
