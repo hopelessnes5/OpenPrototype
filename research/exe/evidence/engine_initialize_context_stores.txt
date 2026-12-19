@@ -1,0 +1,21 @@
+prototypef.exe; PE32 x86; image base 0x00400000.
+SHA-256: 6d5b92b9dfcdf5edfdee9b63c1eb8a3ac8369ca5622b71fc2e44c11bc21fd548
+Read-only extraction from the original EXE using PE section mapping and
+Capstone x86-32. Addresses are preferred virtual addresses.
+
+004019DD  8D 54 24 70    lea edx, [esp + 0x70]
+004019E1  52             push edx
+004019E2  89 6C 24 7C    mov dword ptr [esp + 0x7C], ebp
+004019E6  89 6C 24 78    mov dword ptr [esp + 0x78], ebp
+004019EA  89 4C 24 74    mov dword ptr [esp + 0x74], ecx
+004019EE  FF 54 24 1C    call dword ptr [esp + 0x1C]
+004019F2  83 C4 08       add esp, 8
+004019F5  84 C0          test al, al
+
+Let S denote ESP immediately before the push at 0x4019E1. The passed pointer
+is S+0x70. After that push, ESP is S-4, so the three stores write EBP at
+S+0x78, EBP at S+0x74, and ECX at S+0x70, respectively. In memory order the
+three DWORDs are ECX, EBP, EBP. These instructions establish register values,
+not the semantic identities of ECX or EBP. The startup decompilation
+separately associates the latter with the window handle; the exact role of
+the third slot in the engine remains unresolved.

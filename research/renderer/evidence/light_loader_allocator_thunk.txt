@@ -1,0 +1,30 @@
+prototypeenginef.dll D331; PE32 x86; image base 0x10000000.
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+Read-only extraction from the original DLL; PE section mapping, Capstone x86-32.
+
+10B9AD9A  E8 91 7B B4 FF    call 0x106E2930
+10B9AD9F  83 C4 04          add esp, 4
+10B9ADA2  85 C0             test eax, eax
+10B9ADA4  74 0C             je 0x10B9ADB2
+10B9ADA6  57                push edi
+10B9ADA7  8B C8             mov ecx, eax
+10B9ADA9  E8 02 02 BC FF    call 0x1075AFB0
+
+106E2930  E9 3B C6 0F 00    jmp 0x107DEF70
+
+107DEF70  80 3D 80 32 28 11 00  cmp byte ptr [0x11283280], 0
+107DEF77  75 03                   jne 0x107DEF7C
+107DEF79  33 C0                   xor eax, eax
+107DEF7B  C3                      ret
+107DEF7C  8B 44 24 04             mov eax, dword ptr [esp + 4]
+107DEF80  50                      push eax
+107DEF81  E8 6A B7 E5 FF          call 0x1063A6F0
+107DEF86  50                      push eax
+107DEF87  E8 C4 B8 E5 FF          call 0x1063A850
+107DEF8C  83 C4 08                add esp, 8
+107DEF8F  C3                      ret
+
+The direct call targets a jump stub whose destination is 0x107DEF70. Thus
+the Listing and the decompiler's thunk name describe the same call chain.
+The branch returns zero when the global byte is zero. The complete behaviour
+of 0x1063A6F0 and 0x1063A850, and the meaning of the global, remain unresolved.
