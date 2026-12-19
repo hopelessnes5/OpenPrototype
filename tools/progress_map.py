@@ -41,6 +41,7 @@ GRID_GAP = 4
 def load_register():
     data = json.loads(REGISTER.read_text(encoding="utf-8"))
     entries = data["functions"]
+    validate_register_text(entries)
     seen = set()
     for e in entries:
         addr = e["address"].lower()
@@ -52,6 +53,18 @@ def load_register():
     if not entries:
         raise ValueError("Register is empty")
     return entries
+
+
+def validate_register_text(entries):
+    """Reject visible replacement placeholders in user-facing register text."""
+    fields = ("name", "subsystem", "note")
+    for entry in entries:
+        for field in fields:
+            value = entry.get(field, "")
+            if isinstance(value, str) and "???" in value:
+                raise ValueError(
+                    f"Literal '???' placeholder in {field} for {entry.get('address', '<unknown address>')}"
+                )
 
 
 def address_sort_key(address):
