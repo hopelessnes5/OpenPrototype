@@ -33,6 +33,7 @@ SDK-заготовка паттерн-хуков. Модели пока не в�
 | --- | --- |
 | [Запуск EXE](docs/EXE_STARTUP_RESEARCH.ru.md) | Загрузка DLL, шесть экспортов и читаемая [модель](research/exe/startup.cpp) с тестом |
 | [Тип света](research/renderer/light_type_origin.ru.md) | Чтение из потока, конструктор и ветвление по +0x18C |
+| [Жизненный цикл света](docs/LIGHT_LIFECYCLE.ru.md) | От потока и конструктора до отбора и шейдеров |
 | [Карта проекта](docs/PROJECT_MAP.md) | Структура репозитория, поток света/камеры, границы применимости |
 | [Свет: отбор и сортировка](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | `LightSelection::Fill`, `CollectLights`, драйвер кадра, конус прожектора |
 | [Камера и видимость](docs/LIGHT_PIPELINE_RESEARCH.ru.md) | `render_main_view`, создание view, frustum-worker |
