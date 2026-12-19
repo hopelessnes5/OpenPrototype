@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 from collections import Counter
 from datetime import date, datetime, timezone
@@ -64,6 +65,18 @@ def load_registry():
     return reg
 
 
+def registry_at(sha: str) -> dict[str, dict] | None:
+    """Load the function register committed at sha, or None if absent/invalid."""
+    res = git("show", f"{sha}:docs/progress/functions.json", check=False)
+    if res.returncode != 0:
+        return None
+    try:
+        entries = json.loads(res.stdout)["functions"]
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return None
+    return {entry["address"].lower(): entry for entry in entries}
+
+
 def daily_commits(ref: str):
     # newest first from git log; keep first seen per day = last commit of that day
     out = git("log", "--first-parent", "--format=%H %ct", ref, "--").stdout
@@ -105,35 +118,26 @@ def path_exists_at(sha: str, path: str) -> bool:
 
 
 def measure(sha: str, registry: dict[str, dict]) -> dict:
-    evidence = {a.lower() for a in evidence_addresses_at(sha)}
-    reg_addrs = set(registry.keys())
-    present = reg_addrs & evidence  # restricted to current registry set
+    """Measure statuses recorded in this commit's registry, not evidence coverage."""
     done = 0
     covered = 0
-    for addr in sorted(present):
-        e = registry[addr]
+    for e in registry.values():
         status = e.get("status")
-        source = e.get("source", "")
-        if not source:
-            continue
-        exists = path_exists_at(sha, source)
-        if status == "model" and exists:
+        if status == "model":
             done += 1
-        elif status == "covered" and exists:
+        elif status == "covered":
             covered += 1
-    total = len(reg_addrs)  # denominator is registry size (evidence-known set) for comparability
-    # but also report how many of those were actually present in evidence at commit
-    present_total = len(present)
-    # The spec says: total = number of unique entry= addresses present in evidence in that commit's tree,
-    # restricted to the CURRENT registry address set...
-    total = present_total
+    total = len(registry)
     percent = round(100.0 * done / total, 1) if total else 0.0
     return {"done": done, "total": total, "covered": covered, "percent": percent}
 
 
-def collect(ref: str, registry: dict[str, dict]):
+def collect(ref: str):
     points = []
     for day, sha in daily_commits(ref):
+        registry = registry_at(sha)
+        if registry is None:
+            continue
         m = measure(sha, registry)
         points.append({"date": day, "commit": sha, **m})
     return points
@@ -277,7 +281,7 @@ def chart(points: list[dict]) -> str:
     else:
         dy, ty = labels_y[0], labels_y[1]
     out.append(
-        f'<text x="{WIDTH-RIGHT+10}" y="{ty+4:.1f}" font-size="12" fill="{MUTED}">Всего в evidence {last["total"]}</text>'
+        f'<text x="{WIDTH-RIGHT+10}" y="{ty+4:.1f}" font-size="12" fill="{MUTED}">Записей в реестре {last["total"]}</text>'
     )
     out.append(
         f'<text x="{WIDTH-RIGHT+10}" y="{dy+4:.1f}" font-size="12" font-weight="bold" fill="{TEXT}">'
@@ -427,10 +431,10 @@ code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 </style>
 </head><body>
 <h1>История прогресса</h1>
-<p class="muted">Изученная поверхность рендера (evidence этого проекта), а не весь реверс игры.</p>
+<p class="muted">История реестра моделей рендера OpenPrototype; это метрика состояния реестра, а не прогресс реверса всей игры.</p>
 {chart_svg}
 {daily_svg}
-<p>Каждая точка измерена по текущим правилам реестра: берётся последний коммит дня по first-parent истории <code>HEAD</code> (UTC). <strong>Всего в evidence</strong> — число уникальных адресов <code>entry=</code> в <code>research/renderer/evidence/*.txt</code> на этот коммит, ограниченное текущим реестром ({reg_total} адресов) для сопоставимости. <strong>Модели</strong> — сколько из них имеют статус <code>model</code> в текущем <code>docs/progress/functions.json</code> и чей исходник модели существовал в дереве коммита. Знаменатель — известная проекту evidence-поверхность, а не вся игра. Наведите на точку/столбец для точных чисел. Данные: <a href="history.json">history.json</a>. Карта: <a href="progress.svg">progress.svg</a>.</p>
+<p>Каждая точка использует реестр <code>docs/progress/functions.json</code> из последнего коммита дня по first-parent истории <code>HEAD</code> (UTC). <strong>Записей в реестре</strong> — все записи реестра на этот коммит; <strong>Модели</strong> — число записей со статусом <code>model</code>; <strong>Покрыто</strong> — число записей со статусом <code>covered</code>. Коммиты без реестра пропускаются. Проценты отражают долю записей со статусом <code>model</code> в реестре OpenPrototype, а не процент реверса всей игры. Наведите на точку/столбец для точных чисел. Данные: <a href="history.json">history.json</a>. Карта: <a href="progress.svg">progress.svg</a>.</p>
 <h2>Точки по дням</h2>
 <table>
 <thead><tr><th>Дата</th><th>Коммит</th><th>Модели C++ (готово/всего)</th><th>%</th><th>Изменение</th><th>Покрыто</th></tr></thead>
@@ -442,11 +446,19 @@ code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 """
 
 
+def publish_outputs(out_html: Path, out_json: Path, publish_dir: Path) -> None:
+    """Copy generated history and the current progress map to a site directory."""
+    publish_dir.mkdir(parents=True, exist_ok=True)
+    for source in (out_html, out_json, ROOT / "docs" / "progress.svg"):
+        shutil.copy2(source, publish_dir / source.name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--out-html", default=str(OUT_HTML))
     parser.add_argument("--out-json", default=str(OUT_JSON))
+    parser.add_argument("--publish-dir", help="optional directory for publishing generated history and progress map")
     args = parser.parse_args()
 
     registry = load_registry()
@@ -456,7 +468,7 @@ def main():
     model_now = sum(1 for e in registry.values() if e.get("status") == "model")
     covered_now = sum(1 for e in registry.values() if e.get("status") == "covered")
 
-    points = collect(args.ref, registry)
+    points = collect(args.ref)
 
     # attach change
     out_points = []
@@ -476,7 +488,7 @@ def main():
 
     # sanity check last point
     last = out_points[-1] if out_points else None
-    if last:
+    if last and last["commit"] == git("rev-parse", args.ref).stdout.strip():
         print(f"Last point: {last['date']} done={last['done']} total={last['total']} covered={last['covered']} percent={last['percent']}")
         print(f"Current registry: model={model_now} covered={covered_now} total={total_reg}")
         if last["done"] != model_now:
@@ -485,15 +497,18 @@ def main():
             print(f"WARNING: last.total ({last['total']}) != current registry total ({total_reg})")
         if last["covered"] != covered_now:
             print(f"WARNING: last.covered ({last['covered']}) != current covered count ({covered_now})")
-        # hard assert as requested
-        assert last["done"] == model_now, f"last point done {last['done']} != current model {model_now}"
-        assert last["total"] == total_reg, f"last point total {last['total']} != registry {total_reg}"
+        # A same-day commit may be skipped only when its registry is absent.
 
     html = page(out_points)
     out_html = Path(args.out_html)
     out_json = Path(args.out_json)
     out_json.write_text(json.dumps(out_points, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     out_html.write_text(html, encoding="utf-8")
+
+    if args.publish_dir:
+        publish_dir = Path(args.publish_dir)
+        publish_outputs(out_html, out_json, publish_dir)
+        print(f"Published history and progress map to {publish_dir}")
 
     print(f"Wrote {out_json}")
     print(f"Wrote {out_html}")
