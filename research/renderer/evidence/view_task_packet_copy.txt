@@ -19,6 +19,11 @@ incoming ECX object pointer. Earlier instructions zero eight buffer DWORDs.
 10B7F5AD  8B 4F 10          mov ecx, dword ptr [edi + 0x10]
 10B7F5B0  89 4E 14          mov dword ptr [esi + 0x14], ecx
 10B7F5B3  8B 57 14          mov edx, dword ptr [edi + 0x14]
+10B7F5B6  80 26 01          and byte ptr [esi], 1
+10B7F5B9  8B CA             mov ecx, edx
+10B7F5BB  3B C8             cmp ecx, eax
+10B7F5BD  89 56 18          mov dword ptr [esi + 0x18], edx
+10B7F5C0  74 14             je 0x10B7F5D6
 
 In the calling path described by view_task_setup_args.txt, the nested
 object's +8 field was conditionally assigned the slot-record pointer.

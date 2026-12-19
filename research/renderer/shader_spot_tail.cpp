@@ -41,7 +41,7 @@ struct SpotShaderConstants {
 struct SpotShaderServices {
     virtual ~SpotShaderServices() = default;
     virtual float angle_120() = 0;      // 0x10758400
-    virtual float angle_124() = 0;      // 0x10758E50
+    virtual float derived_angle() = 0;  // 0x10758E50, computed from +0x120/+0x124
     virtual float cone_range() = 0;     // 0x10758470 / 0x10758480
     virtual bool has_shadow() = 0;      // 0x10758610
     virtual std::uint32_t shadow_word() = 0; // shadow +0x10
@@ -57,7 +57,7 @@ SpotShaderConstants compute_spot_constants(const SpotShaderGlobals& globals,
     SpotShaderConstants out;
     const float scaled = services.angle_120() * globals.angle_scale;
     const float cos_scaled = std::cos(scaled);
-    out.angle2 = services.angle_124() + scaled + globals.angle_offset;
+    out.angle2 = services.derived_angle() + scaled + globals.angle_offset;
     const float cos2 = std::cos(out.angle2);
     out.cos2 = cos2;
     out.cone_a = globals.coefficient / (cos2 - cos_scaled);

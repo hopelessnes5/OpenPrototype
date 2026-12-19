@@ -21,6 +21,8 @@ struct ViewTaskPacketPrefix {
 // Models only zeroing and field copies, not the subsequent pointer writes,
 // list handling or dispatch. The byte-slot observation assumes little-endian
 // host representation; these semantic types are not a runtime ABI layout.
+// The semantic input and output are distinct objects: overlapping memory,
+// which the DLL zeroes before reading the source, is not represented.
 inline void copy_view_task_packet_prefix(ViewTaskPacketPrefix& out,
                                          const ViewTaskPacketSource& src) {
     out.dwords.fill(0);

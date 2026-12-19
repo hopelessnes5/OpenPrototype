@@ -15,7 +15,7 @@ struct RecordingSpot : SpotShaderServices {
     float range = 2.0f;
 
     float angle_120() override { return angle_a; }
-    float angle_124() override { return angle_b; }
+    float derived_angle() override { return angle_b; }
     float cone_range() override { return range; }
     bool has_shadow() override { return shadow; }
     std::uint32_t shadow_word() override { return 0x77u; }

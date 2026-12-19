@@ -602,6 +602,14 @@
       "status": "model",
       "source": "research/renderer/view_task_setup.cpp",
       "note": "Модель записей и ветвей отказа по инструкциям DLL; поиск ID непрозрачен, выполнение callback не подтверждено."
+    },
+    {
+      "address": "0x10758E50",
+      "name": "Derived shader angle getter",
+      "subsystem": "Шейдерный путь",
+      "status": "model",
+      "source": "research/renderer/spot_shader_angles.cpp",
+      "note": "Модель ветвлений по инструкциям DLL; промежуточная точность x87 и незамаскированные исключения не воспроизведены."
     }
   ]
 }

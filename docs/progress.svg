@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1044" width="1000" height="1044" role="img">
-<title>Изученные адреса рендера — Модель 45 · Покрыто 7 · Evidence 23 / 75</title>
+<title>Изученные адреса рендера — Модель 46 · Покрыто 7 · Evidence 23 / 76</title>
 <style>text{font-family:Arial,sans-serif;font-weight:600;fill:white;stroke:#0d1117;stroke-width:3;paint-order:stroke}</style>
 <rect width="100%" height="100%" fill="#0d1117"/>
-<text x="16.00" y="28.00" font-size="20" fill="#ffffff" text-anchor="start">Модели C++*: 60,0% (45/75)</text>
+<text x="16.00" y="28.00" font-size="20" fill="#ffffff" text-anchor="start">Модели C++*: 60,5% (46/76)</text>
 <rect x="560" y="13" width="14" height="14" fill="#2ea043"/>
 <text x="578.00" y="24.00" font-size="13" fill="#ffffff" text-anchor="start">Модель</text>
 <rect x="640" y="13" width="14" height="14" fill="#58a6ff"/>
@@ -132,56 +132,60 @@
 <rect x="915.15" y="245.00" width="65.85" height="78.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758D10  Spot cone coefficients — Модель (C++) · research/renderer/spot_cone.cpp</title></rect>
 <text x="917.15" y="257.00" font-size="12" fill="#ffffff" text-anchor="start">cone</text>
 </g>
-<text x="20.00" y="364.00" font-size="15" fill="#ffffff" text-anchor="start">Загрузка констант: 50,0% (4/8)</text>
-<g><title>vertex_lights — Модель 2 · Покрыто 1 · Evidence 1 / 4</title>
-<rect x="16.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="19.00" y="375.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10717C60  UploadLight — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="47.38" y="375.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10718170  UploadVertexLights — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="75.75" y="375.00" width="26.38" height="42.00" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x107179D0  Vertex-light scale B — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
-<rect x="104.12" y="375.00" width="26.38" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717BB0  Vertex light sort helper — Только evidence · research/renderer/evidence/vertex_lights.txt</title></rect>
-<text x="21.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">vertex</text>
-</g>
-<g><title>vertex_light_scales — Модель 0 · Evidence 2 / 2</title>
-<rect x="137.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="140.50" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717950  Vertex-light scale source getter — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
-<rect x="197.25" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717990  Vertex-light scale A — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
-</g>
-<g><title>pddi_light_batch — Модель 1 / 1</title>
-<rect x="259.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="262.00" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10766470  pddi light batch submission — Модель (C++) · research/renderer/pddi_light_batch.cpp</title></rect>
-<text x="264.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">pddi batch</text>
-</g>
-<g><title>pddi_light_upload — Модель 1 / 1</title>
-<rect x="380.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="383.50" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1076B040  pddi light upload — Модель (C++) · research/renderer/pddi_light_upload.cpp</title></rect>
-<text x="385.50" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">pddi upload</text>
-</g>
-<text x="20.00" y="454.00" font-size="15" fill="#ffffff" text-anchor="start">Шейдерный путь: 62,5% (5/8)</text>
+<text x="20.00" y="364.00" font-size="15" fill="#ffffff" text-anchor="start">Шейдерный путь: 66,7% (6/9)</text>
 <g><title>shader_matrix_build — Модель 3 / 3</title>
-<rect x="16.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="19.00" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CEC80  Rotation matrix build — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="56.83" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1D0  Matrix vector store — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<rect x="94.67" y="465.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1F0  Spot matrix init — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
-<text x="21.00" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">matrix</text>
+<rect x="16.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="375.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CEC80  Rotation matrix build — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="56.83" y="375.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1D0  Matrix vector store — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<rect x="94.67" y="375.00" width="35.83" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107CF1F0  Spot matrix init — Модель (C++) · research/renderer/shader_matrix_build.cpp</title></rect>
+<text x="21.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">matrix</text>
 </g>
 <g><title>shader_light_factors — Модель 0 · Evidence 2 / 2</title>
-<rect x="137.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="140.50" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758760  Light::GetFactor — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
-<rect x="197.25" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1076B020  Shadow flag getter — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
+<rect x="137.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10758760  Light::GetFactor — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
+<rect x="197.25" y="375.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x1076B020  Shadow flag getter — Только evidence · research/renderer/evidence/shader_light_factors.txt</title></rect>
 </g>
 <g><title>shader_constant_upload — Модель 0 · Evidence 1 / 1</title>
-<rect x="259.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="262.00" y="465.00" width="111.50" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10754810  Shadow setup (pddi path) — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
+<rect x="259.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="262.00" y="375.00" width="111.50" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10754810  Shadow setup (pddi path) — Только evidence · research/renderer/evidence/shader_constant_upload.txt</title></rect>
 </g>
 <g><title>shader_light_constants — Модель 1 / 1</title>
-<rect x="380.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="383.50" y="465.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107A7400  Shader light constants — Модель (C++) · research/renderer/shader_light_constants.cpp</title></rect>
-<text x="385.50" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">constants</text>
+<rect x="380.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="383.50" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107A7400  Shader light constants — Модель (C++) · research/renderer/shader_light_constants.cpp</title></rect>
+<text x="385.50" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">constants</text>
 </g>
 <g><title>shadow_state — Модель 1 / 1</title>
-<rect x="502.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
-<rect x="505.00" y="465.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107A8E20  Shadow finish/upload helper — Модель (C++) · research/renderer/shadow_state.cpp</title></rect>
-<text x="507.00" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">shadow state</text>
+<rect x="502.00" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="505.00" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107A8E20  Shadow finish/upload helper — Модель (C++) · research/renderer/shadow_state.cpp</title></rect>
+<text x="507.00" y="386.00" font-size="11" fill="#ffffff" text-anchor="start">shadow state</text>
+</g>
+<g><title>spot_shader_angles — Модель 1 / 1</title>
+<rect x="623.50" y="372.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="626.50" y="375.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10758E50  Derived shader angle getter — Модель (C++) · research/renderer/spot_shader_angles.cpp</title></rect>
+</g>
+<text x="20.00" y="454.00" font-size="15" fill="#ffffff" text-anchor="start">Загрузка констант: 50,0% (4/8)</text>
+<g><title>vertex_lights — Модель 2 · Покрыто 1 · Evidence 1 / 4</title>
+<rect x="16.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="19.00" y="465.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10717C60  UploadLight — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="47.38" y="465.00" width="26.38" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10718170  UploadVertexLights — Модель (C++) · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="75.75" y="465.00" width="26.38" height="42.00" fill="#58a6ff" stroke="#0d1117" stroke-width="0.5"><title>0x107179D0  Vertex-light scale B — Покрыто другой моделью · research/renderer/vertex_lights.cpp</title></rect>
+<rect x="104.12" y="465.00" width="26.38" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717BB0  Vertex light sort helper — Только evidence · research/renderer/evidence/vertex_lights.txt</title></rect>
+<text x="21.00" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">vertex</text>
+</g>
+<g><title>vertex_light_scales — Модель 0 · Evidence 2 / 2</title>
+<rect x="137.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="140.50" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717950  Vertex-light scale source getter — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
+<rect x="197.25" y="465.00" width="54.75" height="42.00" fill="#6e7681" stroke="#0d1117" stroke-width="0.5"><title>0x10717990  Vertex-light scale A — Только evidence · research/renderer/evidence/vertex_light_scales.txt</title></rect>
+</g>
+<g><title>pddi_light_batch — Модель 1 / 1</title>
+<rect x="259.00" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="262.00" y="465.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x10766470  pddi light batch submission — Модель (C++) · research/renderer/pddi_light_batch.cpp</title></rect>
+<text x="264.00" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">pddi batch</text>
+</g>
+<g><title>pddi_light_upload — Модель 1 / 1</title>
+<rect x="380.50" y="462.00" width="117.50" height="48.00" fill="none" stroke="#0d1117" stroke-width="2"/>
+<rect x="383.50" y="465.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x1076B040  pddi light upload — Модель (C++) · research/renderer/pddi_light_upload.cpp</title></rect>
+<text x="385.50" y="476.00" font-size="11" fill="#ffffff" text-anchor="start">pddi upload</text>
 </g>
 <text x="20.00" y="544.00" font-size="15" fill="#ffffff" text-anchor="start">Загрузка ресурсов: 85,7% (6/7)</text>
 <g><title>inventory_texture — Модель 5 / 5</title>
@@ -243,7 +247,7 @@
 <rect x="19.00" y="915.00" width="111.50" height="42.00" fill="#2ea043" stroke="#0d1117" stroke-width="0.5"><title>0x107283A0  visibility::RunTest — Модель (C++) · research/renderer/visibility_frustum.cpp</title></rect>
 <text x="21.00" y="926.00" font-size="11" fill="#ffffff" text-anchor="start">visibility</text>
 </g>
-<text x="16.00" y="988.00" font-size="13" fill="#ffffff" text-anchor="start">Модель (C++) — 45   ·   Покрыто другой моделью — 7   ·   Только evidence — 23   ·   Всего в реестре — 75</text>
+<text x="16.00" y="988.00" font-size="13" fill="#ffffff" text-anchor="start">Модель (C++) — 46   ·   Покрыто другой моделью — 7   ·   Только evidence — 23   ·   Всего в реестре — 76</text>
 <text x="16.00" y="1010.00" font-size="12" fill="#ffffff" text-anchor="start">* Доля считается от адресов из evidence этого проекта (70 записей), а не от всего реверса игры.</text>
 <text x="16.00" y="1028.00" font-size="12" fill="#ffffff" text-anchor="start">Одна ячейка — один адрес реестра. Карта не оценивает работоспособность в игре.</text>
 </svg>
