@@ -1,0 +1,28 @@
+prototypeenginef.dll D331; PE32 x86; image base 0x10000000.
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+Read-only extraction from the original DLL; PE section mapping, Capstone x86-32.
+
+The following is a bounded excerpt from 0x10B7F570. Following its prologue,
+ESI is loaded from a stack argument and denotes an output buffer; EDI is the
+incoming ECX object pointer. Earlier instructions zero eight buffer DWORDs.
+
+10B7F593  57                push edi
+10B7F594  8B F9             mov edi, ecx
+10B7F596  8A 0F             mov cl, byte ptr [edi]
+10B7F598  88 4E 02          mov byte ptr [esi + 2], cl
+10B7F59B  8B 57 08          mov edx, dword ptr [edi + 8]
+10B7F59E  89 56 04          mov dword ptr [esi + 4], edx
+10B7F5A1  8B 4F 04          mov ecx, dword ptr [edi + 4]
+10B7F5A4  89 4E 08          mov dword ptr [esi + 8], ecx
+10B7F5A7  8B 57 0C          mov edx, dword ptr [edi + 0x0C]
+10B7F5AA  89 56 10          mov dword ptr [esi + 0x10], edx
+10B7F5AD  8B 4F 10          mov ecx, dword ptr [edi + 0x10]
+10B7F5B0  89 4E 14          mov dword ptr [esi + 0x14], ecx
+10B7F5B3  8B 57 14          mov edx, dword ptr [edi + 0x14]
+
+In the calling path described by view_task_setup_args.txt, the nested
+object's +8 field was conditionally assigned the slot-record pointer.
+The excerpt above copies the current +8 field into output-buffer +4 without
+changing its value. This does not establish that the conditional setup
+succeeded, identify later consumers of the output buffer, prove execution in
+game, or resolve the independently observed +0x18/+0x20 layout difference.

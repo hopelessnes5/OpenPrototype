@@ -37,7 +37,8 @@ struct ConeCoefficients {
 
 // 0x10758D10. The original always returns light+0x218; this model fills the
 // caller's coefficient object and leaves it untouched when the dirty bit is
-// not set. The x87 intermediate precision of the binary is not reproduced.
+// not set. The x87 intermediate precision of the binary is not reproduced;
+// near cancellation or a near-zero denominator results may differ materially.
 void refresh_spot_cone(LightFieldState& light, const DecayRange& decay,
                        const SpotConeGlobals& globals, ConeCoefficients& out) {
     if ((light.flags_174 & 0x20u) == 0) return;
