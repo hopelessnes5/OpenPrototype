@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "artifact": "prototypef.exe",
+  "sha256": "6d5b92b9dfcdf5edfdee9b63c1eb8a3ac8369ca5622b71fc2e44c11bc21fd548",
+  "image_base": "0x00400000",
+  "note": "Отдельный реестр EXE. Реестр docs/progress/functions.json относится к prototypeenginef.dll D331 и сюда не входит. Статусы: covered — есть декомпиляция/описание в project evidence, но отдельной C++-модели нет; model — есть читаемая C++-модель и тест; planned — адрес или роль известны, модель ещё не написана. Присутствие в реестре не доказывает выполнение ветви в игре.",
+  "evidence_sources": [
+    "analysis/ghidra/exe-functions.txt",
+    "analysis/ghidra/exe-startup.txt",
+    "analysis/rea/prototypef-rea-evidence.json",
+    "docs/EXE_STARTUP_RESEARCH.ru.md"
+  ],
+  "functions": [
+    {
+      "address": "0x004025B7",
+      "name": "entry",
+      "subsystem": "EXE startup",
+      "status": "covered",
+      "source": "analysis/ghidra/exe-functions.txt:4-16",
+      "note": "Вызывает ___security_init_cookie и ___tmainCRTStartup."
+    },
+    {
+      "address": "0x004022F6",
+      "name": "___tmainCRTStartup",
+      "subsystem": "EXE startup",
+      "status": "covered",
+      "source": "analysis/ghidra/exe-functions.txt:20-118",
+      "note": "Библиотечная CRT-функция; передаёт FUN_004012D0 аргументы из командной строки и wShowWindow."
+    },
+    {
+      "address": "0x004012D0",
+      "name": "FUN_004012D0 (engine loader / main)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-startup.txt:4-265",
+      "note": "Формирует имя DLL, вызывает LoadLibraryA, разрешает шесть экспортов, создаёт окно и запускает цикл. Модель и тест готовятся отдельной задачей."
+    },
+    {
+      "address": "0x00401E10",
+      "name": "FUN_00401E10 (command line processing)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-startup.txt:79",
+      "note": "Обрабатывает param_3 перед передачей в FUN_004012D0; тело отдельно не выгружено."
+    },
+    {
+      "address": "0x00401F30",
+      "name": "FUN_00401F30 (command line processing)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-startup.txt:80",
+      "note": "Второй обработчик командной строки; назначение уточняется."
+    },
+    {
+      "address": "0x00401C80",
+      "name": "FUN_00401C80 (allocation helper)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-startup.txt:83-89",
+      "note": "Вызывается после operator_new(4); результат проверяется на ноль."
+    },
+    {
+      "address": "0x00401CC0",
+      "name": "FUN_00401CC0 (rating check)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-startup.txt:90-128",
+      "note": "Проверка родительского контроля; при отказе MessageBox и возврат 0xFFFFFFFF."
+    },
+    {
+      "address": "0x004010D0",
+      "name": "FUN_004010D0 (system parameters)",
+      "subsystem": "EXE startup",
+      "status": "planned",
+      "source": "analysis/ghidra/exe-functions.txt:122-160",
+      "note": "SystemParametersInfoA для трёх категорий; ветвление по входному флагу."
+    }
+  ],
+  "export_resolution": {
+    "source": "analysis/ghidra/exe-startup.txt, FUN_004012D0; analysis/rea/prototypef-rea-evidence.json",
+    "method": "GetProcAddress на HMODULE, полученный от LoadLibraryA",
+    "exports": [
+      "EngineInitialize",
+      "EngineTerminate",
+      "EngineService",
+      "EngineKeyboardService",
+      "EngineMouseService",
+      "EngineWindowFocus"
+    ],
+    "last_proven_boundary": "Псевдокод фиксирует косвенный вызов через FARPROC; соглашение вызова и точная раскладка аргумента не подтверждены инструкциями."
+  },
+  "open_questions": [
+    "Назначение loopback-обмена 127.0.0.1:0x6987.",
+    "ABI и раскладка контекста EngineInitialize.",
+    "Фактические значения DAT_00403240 / DAT_00403230 без просмотра данных EXE.",
+    "Соответствие локальных переменных local_fb4/local_fb0/local_fac(stack offsets) полям по смещениям."
+  ]
+}
