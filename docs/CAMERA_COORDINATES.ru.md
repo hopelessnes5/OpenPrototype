@@ -42,6 +42,8 @@ image base `0x10000000`). Модельные тесты не подтвержд�
 шести float4 с D3D9 viewport/projection **не доказана и не опровергнута**, а
 последняя доказанная граница — запись записи view и идентификатора слота в global.
 
+Дополнительные точечные выгрузки нашли **consumer идентификатора слота**, а не данных planes: `0x1040DA90` сохраняет результат `0x10728E30` по `+0x510`; `0x10754E60` читает `DAT_111B8EC4` и вызывает `0x10728350`, который очищает in-use байт по `camera+slot+0x1F4` и снимает cleanup по `camera+0xC04+slot*0xC`. `0x10768670` проверяет `DAT_11282ABC` перед созданием view и затем вызывает `0x10754E60`. Это подтверждённый producer→consumer только для lifecycle слота; read данных `+0x4C0/+0x548` по-прежнему не найден. Модель: [`view_record_consumer.cpp`](../research/renderer/view_record_consumer.cpp), тест [view_record_consumer_test.cpp](../research/renderer/tests/view_record_consumer_test.cpp) добавлен в общий runner.
+
 Непроверенные кандидаты на продолжение цепочки: `0x10B7F9D0` и `0x10B7FA80`
 (возможная publication record), функция после `0x10754E53` с xref на
 `0x10710B40` по `0x10754E68`, и второй caller `0x1040DB63`. Попытка выгрузить

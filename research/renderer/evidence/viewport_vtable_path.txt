@@ -1,0 +1,43 @@
+﻿Evidence: static, read-only Capstone disassembly of F:\\Prototype\\prototypeenginef.dll
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+PE32 x86, ImageBase 0x10000000; target VAs are in .text or .rdata, VA-to-file mapping uses RVA = VA - base and section PointerToRawData (here both relevant sections have matching RVA/raw starts).
+
+Observed vptr setup:
+- 0x1061F410 constructor stores immediate 0x10E3417C to [this] at 0x1061F46B.
+- Constructor returns at 0x1061F48E; no later vptr write appears in the decoded constructor body.
+- Vtable slot address: 0x10E3417C + 0x10C = 0x10E34288 (.rdata, raw offset 0xE34288).
+- DWORD at 0x10E34288 is 0x10620C90 (.text, raw offset 0x620C90).
+
+Slot target bounded facts:
+- 0x10620C90 is a nontrivial function, not a short forwarding thunk. It has branches and returns at 0x10621057.
+- At 0x10620E16, it reads [eax+0x2C]; at 0x10620E1D it reads [eax+0x10] into ECX.
+- Conditional guard chain:
+  0x10620E24 sub ecx, 0
+  0x10620E27 je 0x10620F51 (value 0 branch)
+  0x10620E2D sub ecx, 1
+  0x10620E30 je 0x10620EC2 (value 1 branch)
+  0x10620E36 sub ecx, 1
+  0x10620E39 jne 0x1062103F (original value neither 0/1/2 branch)
+  Original value 2 falls through to 0x10620E3F.
+- Corrected shared tail listing:
+  0x10621020 movups xmmword ptr [esp + 8], xmm4
+  0x10621025 mulss xmm0, xmm2
+  0x10621029 movss dword ptr [esp + 4], xmm0
+  0x1062102F mulss xmm1, xmm3
+  0x10621033 movss dword ptr [esp], xmm1
+  0x10621038 mov ecx, edi
+  0x1062103A call 0x1061F950
+  0x1062103F or dword ptr [edi + 0x14c], 0x20
+  0x10621046 lea edx, [esp + 0x1c]
+  0x1062104A push edx
+  0x1062104B mov ecx, edi
+  0x1062104D call 0x106147E0
+  0x10621052 pop edi
+  0x10621053 pop esi
+  0x10621054 add esp, 0x54
+  0x10621057 ret
+The 0x1061F950 call is at 0x1062103A and returns to 0x1062103F. Branches reaching the tail call it before entering the post-call instructions at 0x1062103F; the jne destination 0x1062103F is the post-call continuation, not a destination before the call. The call is conditional on the earlier guard path, not unconditional for all executions of the function.
+- No direct call to 0x1061FA50 appears in this tail.
+
+Caveats:
+This is not proof of an unconditional call path from every caller/object. The vptr store is observed in constructor 0x1061F410 and the slot pointer in that table. The actual object accessed via global 0x1127F354 in 0x107B0AA0 may have a different dynamic type/vptr; its identity and construction path are not established here. The external repository's class/method names remain hypotheses; machine observations establish the vtable address, slot value, branch conditions, and calls only.

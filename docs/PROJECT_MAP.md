@@ -107,3 +107,12 @@ PassContext ──► GetLightingScene (0x10710B10: *(scene+0xE0))
 - Модель + тест ≠ хук в игре и ≠ подтверждённый runtime-результат.
 - Имена полей/слотов/тегов местами — внешние гипотезы; в файлах моделей они помечены.
 - SDK пока только разрешает сигнатуры офлайн; установка detour не реализована.
+
+
+### Light field copy 0x1075A7A0
+
+The bounded model in research/renderer/light_decay_copy.cpp and its test reproduce four word copies, a cleared destination slot, and a call to helper 0x10715B70. Original instructions for the helper are saved in research/renderer/evidence/func_10715b70_asm.txt. Concrete field types remain unconfirmed.
+
+### Spot-light shadow state 0x107A8E20
+
+`research/renderer/shadow_state.cpp` models the confirmed cache and branch behavior of `FUN_107A8E20` from `research/renderer/evidence/shader_constant_upload.txt`; helper calls remain opaque. The external `prototype_decomp` project names it `LightingInputs::SetSpotLight` but provides only a declaration. `shadow_state_test.cpp` checks selected state transitions. This is a static bounded model, not runtime validation.

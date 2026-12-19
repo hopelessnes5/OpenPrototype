@@ -60,6 +60,7 @@ struct FakeServices : StartupServices {
     std::size_t msg_index = 0;
     bool load_ok = true;
     bool missing_export = false;
+    bool existing_window = false;
     const char* missing_export_name = "EngineService";
     void* fake_module = reinterpret_cast<void*>(0x1111);
     void* fake_hwnd = reinterpret_cast<void*>(0x2222);
@@ -90,7 +91,7 @@ struct FakeServices : StartupServices {
     }
     void* find_existing_window(const char* class_name, const char* title) override {
         log.add(std::string("FindWindowExA class=") + class_name + " title=" + title);
-        return nullptr;
+        return existing_window ? fake_hwnd : nullptr;
     }
     void show_window(void* hwnd, int cmd) override {
         log.add(std::string("ShowWindow cmd=") + std::to_string(cmd));
@@ -282,6 +283,27 @@ void test_missing_export() {
     assert(!saw_init);
 }
 
+void test_existing_window_reuse() {
+    FakeServices svc;
+    StartupState state;
+    svc.existing_window = true;
+    const StartupResult r = exe_entry(svc, state);
+    assert(r == StartupResult::Ok);
+    assert(state.result == StartupResult::Ok);
+    assert(contains_in_order(svc.log.calls, {
+        "FindWindowExA class=C:\\Prototype\\prototypeWindowClass title=C:\\Prototype\\prototype",
+        "ShowWindow cmd=5",
+        "SetForegroundWindow",
+    }));
+    for (const auto& c : svc.log.calls) {
+        assert(c.rfind("SetCurrentDirectoryA", 0) != 0);
+        assert(c.rfind("LoadLibraryA", 0) != 0);
+        assert(c.rfind("RegisterClassA", 0) != 0);
+        assert(c.rfind("CreateWindowExA", 0) != 0);
+        assert(c != "EngineInitialize");
+    }
+}
+
 void test_load_library_failure() {
     FakeServices svc;
     StartupState state;
@@ -339,6 +361,7 @@ void test_loop_iteration_mouse_and_quit() {
 
 int main() {
     test_success_path_and_loop_iteration();
+    test_existing_window_reuse();
     test_missing_export();
     test_load_library_failure();
     test_loop_iteration_mouse_and_quit();

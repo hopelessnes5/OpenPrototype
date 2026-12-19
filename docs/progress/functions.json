@@ -140,6 +140,22 @@
       "note": "8 слотов; view содержит 6 float4 с шагом 0x10."
     },
     {
+      "address": "0x10754E60",
+      "name": "End view frame / consume slot id",
+      "subsystem": "Камера и виды",
+      "status": "model",
+      "source": "research/renderer/view_record_consumer.cpp",
+      "note": "Читает DAT_111B8EC4 и вызывает 0x10728350; данные planes не читает."
+    },
+    {
+      "address": "0x10728350",
+      "name": "Release view slot",
+      "subsystem": "Камера и виды",
+      "status": "model",
+      "source": "research/renderer/view_record_consumer.cpp",
+      "note": "Очищает in-use byte по slot+0x1F4 и cleanup по 0xC04+slot*0xC; данные planes не читает."
+    },
+    {
       "address": "0x10710B40",
       "name": "Camera getter (+0xD8)",
       "subsystem": "Камера и виды",
@@ -519,9 +535,9 @@
       "address": "0x1075A7A0",
       "name": "Light block copy/assign",
       "subsystem": "Поля света",
-      "status": "planned",
-      "source": "research/renderer/evidence/light-field-methods.txt",
-      "note": "Копирование блока полей света; отдельной модели нет."
+      "status": "model",
+      "source": "research/renderer/light_decay_copy.cpp",
+      "note": "Bounded pseudocode model with opaque callback and sequencing test."
     },
     {
       "address": "0x1075A900",
@@ -567,9 +583,17 @@
       "address": "0x107A8E20",
       "name": "Shadow finish/upload helper",
       "subsystem": "Шейдерный путь",
-      "status": "planned",
-      "source": "research/renderer/evidence/shader_constant_upload.txt",
-      "note": "Хелпер завершения shadow/upload пути; отдельной модели нет."
+      "status": "model",
+      "source": "research/renderer/shadow_state.cpp",
+      "note": "Ограниченная модель кэша пары light/flag по DLL evidence; helper calls opaque, тест есть."
+    },
+    {
+      "address": "0x1061DB20",
+      "name": "pddiViewRect::Set (four float copy)",
+      "subsystem": "?????? ? ????",
+      "status": "model",
+      "source": "research/renderer/float4_copy.cpp",
+      "note": "???????? 4 float ?? ???????; ????????? ???? ????????? ???????? ? ???????."
     }
   ]
 }

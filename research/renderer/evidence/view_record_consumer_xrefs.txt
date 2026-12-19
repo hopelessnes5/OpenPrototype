@@ -1,0 +1,155 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 0x1040db63 ---
+Function: FUN_1040da90 entry=1040da90 body=[[1040da90, 1040dad7] [1040dae0, 1040db87]]
+References to entry (max 30):
+10021634 UNCONDITIONAL_JUMP
+
+void __thiscall FUN_1040da90(int param_1,int param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  uint uStack_10;
+  undefined4 uStack_c;
+  int iStack_8;
+  undefined4 uStack_4;
+  
+  FUN_1063aad0(0xa1);
+  iVar1 = *(int *)(DAT_11267764 + 0x48);
+  uStack_10 = *(uint *)(iVar1 + 0x40);
+  uStack_c = *(undefined4 *)(iVar1 + 0x44);
+  iStack_8 = *(int *)(iVar1 + 0x48);
+  uStack_4 = *(undefined4 *)(iVar1 + 0x4c);
+  uVar2 = 0;
+  if (uStack_10 >> 5 != 0) {
+    do {
+      *(undefined4 *)(iStack_8 + uVar2 * 4) = 0xffffffff;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < uStack_10 >> 5);
+  }
+  FUN_10726d50(&uStack_10);
+  uStack_1c = *(undefined4 *)(param_2 + 0xc0);
+  uStack_18 = *(undefined4 *)(param_2 + 0xc4);
+  uStack_14 = *(undefined4 *)(param_2 + 200);
+  uVar3 = FUN_10728e30(*(int *)(DAT_11267764 + 0x48) + 0x70,*(undefined4 *)(DAT_11267764 + 0xbc),
+                       param_1 + 0x36c,6,&uStack_1c,DAT_11267764,DAT_10d94ff8,0,0,0);
+  *(undefined4 *)(param_1 + 0x510) = uVar3;
+  thunk_FUN_1060f5c0();
+  FUN_1063aaf0();
+  return;
+}
+
+
+
+--- requested 0x10767f02 ---
+Function: FUN_10767e90 entry=10767e90 body=[[10767e90, 10767fa7]]
+References to entry (max 30):
+107681a1 UNCONDITIONAL_CALL
+
+void __thiscall FUN_10767e90(int param_1,int param_2,int param_3)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  undefined4 uStack_c;
+  undefined4 uStack_8;
+  undefined4 uStack_4;
+  
+  uVar1 = *(undefined4 *)(param_3 + 0xc);
+  iVar2 = FUN_10710b40();
+  FUN_1060f670(*(int *)(iVar2 + 0x48) + 0x10);
+  for (iVar2 = (*(int *)(param_2 + 0x324) - *(int *)(param_2 + 800)) / 0x140 + -2; -1 < iVar2;
+      iVar2 = iVar2 + -1) {
+    FUN_10767a90(iVar2,param_2,uVar1);
+  }
+  if (*(char *)(param_1 + 0x1b0) == '\0') {
+    FUN_10754d50(param_3,0);
+    *(undefined1 *)(param_1 + 0x1b0) = 1;
+  }
+  iVar2 = (*(int *)(param_2 + 0x324) - *(int *)(param_2 + 800)) / 0x140 + -1;
+  if (-1 < iVar2) {
+    uStack_c = 0;
+    uStack_8 = 0;
+    uStack_4 = 0;
+    iVar3 = FUN_1074f3c0(iVar2);
+    FUN_10727490(iVar3 + 0x2c,*(int *)(iVar3 + 0xbc) - (iVar3 + 0x2c) >> 4,&uStack_c,
+                 *(undefined4 *)(iVar3 + 0x28),1);
+    for (iVar3 = iVar2; -1 < iVar3; iVar3 = iVar3 + -1) {
+      if (iVar3 != iVar2) {
+        FUN_10767b10(iVar3,uVar1);
+      }
+      FUN_10767b60(param_2,iVar3,uVar1);
+    }
+  }
+  return;
+}
+
+
+
+--- requested 0x1076874f ---
+Function: FUN_10768670 entry=10768670 body=[[10768670, 10768832]]
+References to entry (max 30):
+10e5f6cc DATA
+
+int __thiscall FUN_10768670(int *param_1,int param_2)
+
+{
+  undefined4 *puVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 unaff_ESI;
+  undefined4 unaff_EDI;
+  undefined8 uVar5;
+  
+  uVar5 = CONCAT44(unaff_ESI,unaff_EDI);
+  FUN_1073a340(param_1[0x30],param_1[0x31],param_1[0x32],param_1[0x33]);
+  puVar1 = (undefined4 *)(param_2 + 0x24);
+  iVar3 = *(int *)(param_2 + 0x84) - (int)puVar1;
+  iVar4 = iVar3 >> 0x1f;
+  bVar2 = false;
+  if (iVar3 / 0xc + iVar4 != iVar4) {
+    iVar4 = *(int *)(param_2 + 0x84) - (int)puVar1;
+    if ((uint)(iVar4 / 0xc) <= (uint)param_1[0x34]) {
+      return iVar4 * 0x2aaaaaab;
+    }
+    *(undefined4 *)(param_2 + 4) = *(undefined4 *)(param_2 + (param_1[0x34] + 3) * 0xc);
+    *(undefined4 *)(param_2 + 8) = *(undefined4 *)(param_2 + 0x28 + param_1[0x34] * 0xc);
+    bVar2 = true;
+    *(undefined4 *)(param_2 + 0xc) = *(undefined4 *)(param_2 + 0x2c + param_1[0x34] * 0xc);
+  }
+  FUN_107545a0(param_1[0x2f],*(undefined4 *)(param_2 + 4));
+  if ((char)param_1[0x37] != '\0') {
+    if (DAT_11282abc == '\0') {
+      FUN_10754d50(param_2,1);
+    }
+    FUN_10754e60(param_2);
+  }
+  if ((char)param_1[0x2e] != '\0') {
+    (**(code **)(*param_1 + 0x34))(0x10,uVar5);
+  }
+  FUN_10754b60(param_2);
+  if ((char)param_1[0x35] != '\0') {
+    (**(code **)(*DAT_1127f354 + 0x94))(0,0,0,1);
+    FUN_10614c30((int)(longlong)ROUND((float)param_1[0x36] * DAT_10da57a4) << 0x18 | 0xffffff);
+    (**(code **)*DAT_1127f354)(1);
+    (**(code **)(*DAT_1127f354 + 0x94))(1,1,1,1);
+  }
+  iVar4 = FUN_107545d0(param_1[0x2f]);
+  if (bVar2) {
+    *(undefined4 *)(param_2 + 4) = *puVar1;
+    iVar4 = *(int *)(param_2 + 0x28);
+    *(int *)(param_2 + 8) = iVar4;
+    *(undefined4 *)(param_2 + 0xc) = *(undefined4 *)(param_2 + 0x2c);
+  }
+  return iVar4;
+}
+
+

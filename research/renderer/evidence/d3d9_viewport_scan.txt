@@ -1,0 +1,87 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+Mode: read-only scan of saved project, no analysis pass
+Cancelled: false
+Instructions scanned: 2400287
+CALLs with bracketed low (<=0x400) displacement: 225
+CALLs at D3D9-candidate displacements: 0
+
+=== Offset histogram (CALL [reg + disp], disp <= 0x400, top 60) ===
+0x02C : 45
+0x024 : 26
+0x004 : 19
+0x008 : 14
+0x018 : 10
+0x014 : 9
+0x01C : 9
+0x00C : 7
+0x010 : 7
+0x1B0 : 7
+0x1D0 : 7
+0x1E0 : 7
+0x020 : 5
+0x028 : 5
+0x030 : 5
+0x038 : 5
+0x034 : 4
+0x078 : 4
+0x0D4 : 4
+0x06C : 3
+0x088 : 3
+0x03C : 2
+0x040 : 2
+0x044 : 2
+0x048 : 2
+0x04C : 2
+0x070 : 2
+0x124 : 2
+0x050 : 1
+0x058 : 1
+0x064 : 1
+0x0A0 : 1
+0x0CC : 1
+0x0EC : 1
+
+=== Candidate displacement detail (D3D9 vtable hypothesis) ===
+SetTransform=0xB0(44) GetTransform=0xB4(45) MultiplyTransform=0xB8(46) SetViewport=0xBC(47) GetViewport=0xC0(48) SetMaterial=0xC4(49)
+
+--- 0x0B0 : 0 sample CALLs ---
+
+--- 0x0B4 : 0 sample CALLs ---
+
+--- 0x0B8 : 0 sample CALLs ---
+
+--- 0x0BC : 0 sample CALLs ---
+
+--- 0x0C0 : 0 sample CALLs ---
+
+--- 0x0C4 : 0 sample CALLs ---
+
+=== Functions with >=2 distinct candidate displacements ===
+
+Functions with >=2 candidate offsets: 0
+
+=== Functions referencing our key addresses OR with candidate vtable CALLs ===
+Function unknown offsets=[] keys=[10728e30] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40, 10728e30] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40, 10754d50] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10754d50] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+Function unknown offsets=[] keys=[10710b40] candidateCalls=0
+
+Functions listed: 21

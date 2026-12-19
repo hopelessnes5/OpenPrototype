@@ -1,0 +1,177 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 10418160 ---
+Function: FUN_10418160 entry=10418160 body=[[10418160, 104182d7] [104182e0, 1041847e]]
+References to entry (max 30):
+10037713 UNCONDITIONAL_JUMP
+
+void __fastcall FUN_10418160(int param_1)
+
+{
+  bool bVar1;
+  char cVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  int iVar6;
+  int *piVar7;
+  int iVar8;
+  int iVar9;
+  float fStack_2c;
+  int iStack_28;
+  int iStack_24;
+  uint uStack_20;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  undefined4 uStack_8;
+  
+  FUN_10728350(*(undefined4 *)(param_1 + 0x510));
+  if ((*(char *)(param_1 + 0x2a8) != '\0') &&
+     (piVar7 = (int *)(*(int *)(param_1 + 0x224) + -4),
+     piVar7 != (int *)(*(int *)(param_1 + 0x220) + -4))) {
+    do {
+      cVar2 = (**(code **)(*(int *)*piVar7 + 0x24))();
+      if ((cVar2 != '\0') && (cVar2 = thunk_FUN_10433360(), cVar2 != '\0')) {
+        thunk_FUN_10433380();
+        cVar2 = FUN_1071abe0(2);
+        if (cVar2 == '\0') {
+          iVar9 = *(int *)(*(int *)(*piVar7 + 4) + 0x1c);
+          cVar2 = thunk_FUN_1040e250(*piVar7,*(undefined4 *)(iVar9 + 0x34),
+                                     *(undefined4 *)(iVar9 + 0x38),*(undefined4 *)(iVar9 + 0x3c));
+          if (cVar2 != '\0') {
+            thunk_FUN_10411ad0(*piVar7);
+          }
+        }
+      }
+      piVar7 = piVar7 + -1;
+    } while (piVar7 != (int *)(*(int *)(param_1 + 0x220) + -4));
+  }
+  iVar9 = *(int *)(param_1 + 0x230);
+  if (iVar9 != *(int *)(param_1 + 0x234)) {
+    do {
+      cVar2 = FUN_1071abe0(2);
+      iVar8 = iVar9;
+      if (cVar2 == '\0') {
+        if (*(char *)(param_1 + 0x2a8) == '\0') goto LAB_10418261;
+        *(undefined4 *)(iVar9 + 0x10) = 0;
+      }
+      else {
+        if (*(char *)(param_1 + 0x2a8) != '\0') {
+          *(int *)(iVar9 + 0x10) = *(int *)(iVar9 + 0x10) + 1;
+        }
+LAB_10418261:
+        cVar2 = FUN_1071abe0(0);
+        if ((cVar2 == '\0') && (cVar2 = FUN_1071abe0(3), cVar2 == '\0')) {
+          cVar2 = thunk_FUN_1040eb70();
+          bVar1 = false;
+          if (cVar2 == '\0') {
+            if (*(int *)(iVar9 + 0x10) < 10) {
+              uStack_10 = 0;
+              uStack_c = 0;
+              uStack_8 = 0;
+              FUN_1071aae0(&uStack_10);
+              iVar5 = 0;
+              iVar6 = *(int *)(param_1 + 0x534) - *(int *)(param_1 + 0x530) >> 3;
+              if (0 < iVar6) {
+                do {
+                  cVar2 = FUN_107d4630(&uStack_10);
+                  if (cVar2 != '\0') {
+                    bVar1 = true;
+                    break;
+                  }
+                  iVar5 = iVar5 + 1;
+                } while (iVar5 < iVar6);
+              }
+              uVar3 = thunk_FUN_10424680(*(undefined1 *)(param_1 + 0x43),0);
+              fStack_2c = DAT_10e01818;
+              uStack_1c = DAT_11283234;
+              uStack_18 = DAT_11283238;
+              uStack_14 = DAT_1128323c;
+              uStack_20 = uStack_20 & 0xffffff00;
+              uVar4 = thunk_FUN_10414340(uStack_10,uStack_c,uStack_8,1,
+                                         *(undefined1 *)(param_1 + 0x600),&uStack_20,&fStack_2c,
+                                         &uStack_1c);
+              if ((!bVar1) && ((uVar3 & uVar4) != 0)) {
+                iStack_28 = CONCAT31(iStack_28._1_3_,1);
+                if (DAT_10e01818 <= fStack_2c) {
+                  iStack_28 = (uint)iStack_28._1_3_ << 8;
+                }
+                iStack_24 = CONCAT31(iStack_24._1_3_,1);
+                if (DAT_10d9586c <= fStack_2c) {
+                  iStack_24 = (uint)iStack_24._1_3_ << 8;
+                }
+                thunk_FUN_10412530(*(undefined4 *)(iVar9 + 0xc),&uStack_10,
+                                   pure3d::visibility::Client::vftable,*(undefined4 *)(iVar9 + 4),
+                                   *(undefined4 *)(iVar9 + 8),uVar4,uStack_1c,uStack_18,uStack_14,
+                                   uStack_20,iStack_24,iStack_28,0);
+                goto LAB_10418468;
+              }
+              goto LAB_1041844e;
+            }
+          }
+          else {
+LAB_1041844e:
+            if ((*(int *)(iVar9 + 0x10) < 10) && (!bVar1)) goto LAB_10418468;
+          }
+          iVar8 = iVar9 + -0x14;
+          thunk_FUN_10417f00(iVar9);
+        }
+      }
+LAB_10418468:
+      iVar9 = iVar8 + 0x14;
+    } while (iVar9 != *(int *)(param_1 + 0x234));
+  }
+  return;
+}
+
+
+
+--- requested 1040DA90 ---
+Function: FUN_1040da90 entry=1040da90 body=[[1040da90, 1040dad7] [1040dae0, 1040db87]]
+References to entry (max 30):
+10021634 UNCONDITIONAL_JUMP
+
+void __thiscall FUN_1040da90(int param_1,int param_2)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  uint uStack_10;
+  undefined4 uStack_c;
+  int iStack_8;
+  undefined4 uStack_4;
+  
+  FUN_1063aad0(0xa1);
+  iVar1 = *(int *)(DAT_11267764 + 0x48);
+  uStack_10 = *(uint *)(iVar1 + 0x40);
+  uStack_c = *(undefined4 *)(iVar1 + 0x44);
+  iStack_8 = *(int *)(iVar1 + 0x48);
+  uStack_4 = *(undefined4 *)(iVar1 + 0x4c);
+  uVar2 = 0;
+  if (uStack_10 >> 5 != 0) {
+    do {
+      *(undefined4 *)(iStack_8 + uVar2 * 4) = 0xffffffff;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < uStack_10 >> 5);
+  }
+  FUN_10726d50(&uStack_10);
+  uStack_1c = *(undefined4 *)(param_2 + 0xc0);
+  uStack_18 = *(undefined4 *)(param_2 + 0xc4);
+  uStack_14 = *(undefined4 *)(param_2 + 200);
+  uVar3 = FUN_10728e30(*(int *)(DAT_11267764 + 0x48) + 0x70,*(undefined4 *)(DAT_11267764 + 0xbc),
+                       param_1 + 0x36c,6,&uStack_1c,DAT_11267764,DAT_10d94ff8,0,0,0);
+  *(undefined4 *)(param_1 + 0x510) = uVar3;
+  thunk_FUN_1060f5c0();
+  FUN_1063aaf0();
+  return;
+}
+
+

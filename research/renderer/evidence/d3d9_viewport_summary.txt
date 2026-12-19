@@ -1,0 +1,97 @@
+D3D9 VIEWPORT / PROJECTION PATH -- TARGETED READ-ONLY EXPORT ACCOUNTING
+=======================================================================
+Target: prototypeenginef.dll D331, image base 0x10000000.
+Saved project: F:\repos\OpenPrototype\analysis\ghidra\projects\PrototypeEngine
+DLL on disk: F:\Prototype\prototypeenginef.dll (20,205,568 bytes).
+Date of exports: 19 December 2026.
+
+Budget honoured: exactly TWO Ghidra headless invocations, both with
+-noanalysis -readOnly. No full analysis pass, no project mutation (the
+helper scripts lived in %TEMP%\opencode\d3d9_scan, not in the repo).
+
+Invocation 1 (read-only scan):
+  analyzeHeadless <project dir> PrototypeEngine -process -noanalysis -readOnly
+    -max-cpu 2 -scriptPath <temp> -postScript D3D9Scan.java
+    <evidence>\d3d9_viewport_scan.txt
+  Exit code 0. Output: research/renderer/evidence/d3d9_viewport_scan.txt
+Invocation 2 (read-only context + decompile, same flags):
+  -postScript D3D9Context.java <evidence>\d3d9_viewport_context.txt
+  Exit code 0. Output: research/renderer/evidence/d3d9_viewport_context.txt
+
+Companion read-only check (not a Ghidra invocation): MSVC dumpbin /imports on
+the DLL shows d3d9.dll with a single import, Direct3DCreate9 (ordinal 9).
+
+-----------------------------------------------------------------------
+OBSERVATION -- what the instructions actually show
+-----------------------------------------------------------------------
+O1. 0x10710B40 (body [10710b40,10710b46]) is `return *(undefined4 *)(param_1
+    + 0xd8);` -- camera_view.txt lines 200-229. This is the view-owner
+    accessor used by 0x10754D50.
+O2. 0x10754D50 (body [10754d50,10754e53]) calls 0x10710B40 at 0x10754D5D,
+    conditionally calls 0x1060F670, fetches six float4s via 0x106DCC00 with
+    ids 0x10, 0x20, 8, 4, 1, 2, reads the eye at source+0xC0/+0xC4/+0xC8,
+    calls 0x10728E30 at 0x10754E3A, stores the return in DAT_111B8EC4 and
+    sets DAT_11282ABC = 1 -- camera_view.txt lines 4-46; call-site
+    instructions in d3d9_viewport_context.txt lines 3601-3614, 3631-3644.
+O3. 0x10728E30 reserves one of 8 slots (in-use flags at param_1+0x1F4),
+    writes the record at param_1 + slot*0xE0 + 0x4A0 (index, owner+0x48
+    state words, descriptors at +0xB0/+0xC0, camera word +0x18, pointer
+    count (+0x34 - +0x30)>>2, six float4s at +0x4C0 stride 0x10, count
+    +0x548, eye +0x554..+0x55C), and returns slot or 0xFFFFFFFF --
+    camera_view.txt lines 50-196.
+O4. A second 0x10728E30 call site is 0x1040DB63; its result is stored at
+    caller+0x510 (0x1040DB6C) -- d3d9_viewport_context.txt lines 3617-3630.
+O5. 0x107682D7 calls 0x10710B40 and the following instruction is
+    `MOV EDX,dword ptr [EAX + 0xbc]`; the next lines read [EDX+0x50], add
+    0x50 and shift the count right by 5 -- d3d9_viewport_context.txt lines
+    3601-3614. This is a pointer/list access on the returned owner object,
+    NOT a vtable slot load: there is no CALL through the loaded value in
+    the captured window, and the stride is 0x20.
+O6. Scan result: 2,400,287 decoded instructions; 225 CALLs with a bracketed
+    displacement <= 0x400; ZERO CALLs at 0xB0, 0xB4, 0xB8, 0xBC, 0xC0 or
+    0xC4 -- d3d9_viewport_scan.txt lines 1-9 and the zero-sample sections.
+    No decoded instruction text containing "Direct3DCreate9" was found;
+    the import itself is confirmed only by dumpbin.
+
+-----------------------------------------------------------------------
+INFERENCE -- readings whose semantic names are not proved by the bytes
+-----------------------------------------------------------------------
+I1. The eight 0x10728E30 slots are view records; the +0xE0 stride and
+    +0x4A0 base are directly observed (O3), but calling the float4 records
+    "planes" follows the existing camera_view.cpp research model, not an
+    instruction-level type.
+I2. The eye triple at +0x554/+0x558/+0x55C is the camera eye because
+    0x10754D50 passes source+0xC0/+0xC4/+0xC8 into 0x10728E30 (O2, O3).
+I3. The +0xB0/+0xC0 owner descriptors are "primary/secondary view
+    descriptors"; only their +8 words are observed being copied.
+
+-----------------------------------------------------------------------
+EXTERNAL HYPOTHESIS -- not established for this binary
+-----------------------------------------------------------------------
+H1. Public IDirect3DDevice9 vtable (d3d9helper.h, zero-based): SetTransform
+    = 44 (0xB0), GetTransform = 45 (0xB4), MultiplyTransform = 46 (0xB8),
+    SetViewport = 47 (0xBC), GetViewport = 48 (0xC0). Verified against
+    public sources (Microsoft Learn d3d9helper.h, BinaryBacktrace vtable
+    indices, ThirteenAG d3dvtbl.h). No call through any of these slots is
+    present in our exports.
+H2. D3DTS_VIEW = 2, D3DTS_PROJECTION = 3; D3DVIEWPORT9 = {X,Y,Width,Height,
+    MinZ,MaxZ}. Used only by the injectable model interface.
+H3. The d3d9.dll wrapper/hook projects could be calling these methods at
+    runtime; that lives outside our Ghidra project and is not evidence here.
+
+-----------------------------------------------------------------------
+CONCLUSION / PROVEN BOUNDARY
+-----------------------------------------------------------------------
+The D3D9 SetViewport / GetViewport / SetTransform projection path is NOT
+provable from these two targeted exports. We found no vtable call, no
+viewport-width/height computation linked to the 0x10728E30 record, and no
+decoded Direct3DCreate9 call site. The DLL's auto-analysis is documented as
+incomplete, so this is an unresolved boundary, not a claim of absence.
+
+The last proven boundary is the view record produced by 0x10728E30, its
+slot return, and DAT_111B8EC4 / DAT_11282ABC. research/renderer/
+d3d9_viewport_path.cpp models exactly that path and exposes D3D9 only as
+an injectable, explicitly unproven service boundary (kD3D9CallPathProven
+is false). The tests exercise the observed branches (source selection,
+six-plane order, slot exhaustion, second call-site store) and the injected
+boundaries (null device, zero size, vtable slot indices, GetViewport).

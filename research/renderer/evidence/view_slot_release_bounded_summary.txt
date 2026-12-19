@@ -1,0 +1,46 @@
+Bounded evidence summary: candidate view-slot release path
+==========================================================
+
+Artifact: prototypeenginef.dll D331, image base 0x10000000.
+Source exports (Ghidra saved project, read-only/noanalysis):
+  view_slot_candidate_10418160.txt
+  view_slot_release_asm.txt
+
+Observed instructions at 0x10418160:
+  10418166  MOV ESI,ECX
+  10418168  MOV EAX,dword ptr [ESI + 0x510]
+  1041816E  MOV ECX,dword ptr [0x11267764]
+  10418174  PUSH EDI
+  10418175  PUSH EAX
+  10418176  CALL 0x10728350
+
+Observed helper instructions at 0x10728350:
+  10728352  MOV EDI,dword ptr [ESP + 0xc] ; slot argument after saved regs
+  10728356  CMP EDI,-1
+  10728359  MOV ESI,ECX                 ; helper this
+  1072835B  JZ 0x1072838c
+  10728360  LEA ECX,[ESI + EAX*4 + 0xc04] ; per-slot helper object
+  10728369  CALL 0x1063d400
+  1072836E  LEA EBX,[ESI + 0x1fc]
+  1072837B  MOV byte ptr [EDI + ESI + 0x1f4],0
+  1072838E  RET 0x4
+
+The caller consumes its own incoming ECX as ESI and loads [ESI+0x510].
+It then overwrites ECX with the global value at 0x11267764 immediately before
+the call. Thus the callee's `this` is that global-loaded pointer, while the
+slot argument is the dword loaded from caller-object +0x510. The helper uses
+its own `this` for the slot bitmap and cleanup-object array. This proves the
+argument/receiver split at this callsite; it does not prove that the caller
+object is the same allocation/type as the object passed to producer
+FUN_1040DA90.
+
+The decompile of FUN_10418160 has one entry reference, an unconditional jump
+at 0x10037713. FUN_1040DA90 likewise has an entry reference at 0x10021634.
+The available exports do not establish a direct call path between these
+functions or aliasing between their `param_1` values. Therefore this is a
+candidate slot consumer, not a proven producer-consumer lifecycle pairing.
+
+Scope/limitations: extraction only covered 0x10418160..0x104181a0 and
+0x10728350..0x107283a0, plus the saved decompile of FUN_10418160 and
+FUN_1040DA90. No full-program xref was performed. No runtime behavior or
+semantic type names are asserted.

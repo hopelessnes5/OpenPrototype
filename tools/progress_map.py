@@ -54,6 +54,20 @@ def load_register():
     return entries
 
 
+def address_sort_key(address):
+    """Sort an address or inclusive hexadecimal range by its start, then end."""
+    parts = address.lower().split("..")
+    if len(parts) == 1:
+        start = end = int(parts[0], 16)
+    elif len(parts) == 2:
+        start, end = (int(part, 16) for part in parts)
+        if end < start:
+            raise ValueError(f"Invalid address range: {address}")
+    else:
+        raise ValueError(f"Invalid address: {address}")
+    return start, end
+
+
 def module_key(entry):
     src = entry.get("source", "")
     stem = Path(src.split("#")[0]).stem
@@ -244,7 +258,7 @@ def render_cells(entries, x, y, w, h, gap=2):
     if not entries or w <= 0 or h <= 0:
         return []
     rank = {s: i for i, s in enumerate(STATUS_ORDER)}
-    ordered = sorted(entries, key=lambda e: (rank.get(e["status"], 99), int(e["address"], 16)))
+    ordered = sorted(entries, key=lambda e: (rank.get(e["status"], 99), address_sort_key(e["address"])))
     n = len(ordered)
     # choose rows so cells are as square as possible
     rows = max(1, min(n, round((n * h / w) ** 0.5)))

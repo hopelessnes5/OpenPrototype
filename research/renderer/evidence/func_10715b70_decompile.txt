@@ -1,0 +1,32 @@
+Program: prototypeenginef.dll
+Image base: 10000000
+
+--- requested 10715b70 ---
+Function: FUN_10715b70 entry=10715b70 body=[[10715b70, 10715b97]]
+References to entry (max 30):
+10715e5e UNCONDITIONAL_CALL
+10764e6c UNCONDITIONAL_CALL
+107654cc UNCONDITIONAL_CALL
+1075af8c UNCONDITIONAL_CALL
+10758eaf UNCONDITIONAL_CALL
+1075a7cb UNCONDITIONAL_CALL
+1077383c UNCONDITIONAL_CALL
+1077385d UNCONDITIONAL_CALL
+1075428d UNCONDITIONAL_CALL
+1075a83c UNCONDITIONAL_CALL
+10758f5c UNCONDITIONAL_CALL
+
+void FUN_10715b70(int *param_1,undefined4 *param_2)
+
+{
+  if (param_2 != (undefined4 *)0x0) {
+    (**(code **)*param_2)();
+  }
+  if ((int *)*param_1 != (int *)0x0) {
+    (**(code **)(*(int *)*param_1 + 4))();
+  }
+  *param_1 = (int)param_2;
+  return;
+}
+
+

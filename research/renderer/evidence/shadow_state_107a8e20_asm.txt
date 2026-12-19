@@ -1,0 +1,56 @@
+Static read-only Capstone disassembly
+Image: F:\\Prototype\\prototypeenginef.dll
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+PE32 x86, image base 0x10000000. VA 0x107A8E20 maps to RVA 0x7A8E20 and raw offset 0x7A8E20 in .text (PointerToRawData matches RVA for this section).
+
+Function body observed: 0x107A8E20–0x107A8E8D (ret 0xC). Nearby code at 0x107A8E90 is separate, ending ret 4 at 0x107A8EAB.
+
+0x107A8E20–0x107A8E8D:
+107A8E20 push ebx
+107A8E21 push esi
+107A8E22 mov ebx, 1
+107A8E27 cmp byte ptr [esp + 0x14], bl
+107A8E2B push edi
+107A8E2C mov edi, dword ptr [esp + 0x10]
+107A8E30 mov esi, ecx
+107A8E32 je 0x107A8E64
+107A8E34 test edi, edi
+107A8E36 je 0x107A8E8A
+107A8E38 cmp byte ptr [esp + 0x14], bl
+107A8E3C jne 0x107A8E8A
+107A8E3E mov ecx, edi
+107A8E40 call 0x10758560
+107A8E45 cmp al, bl
+107A8E47 jne 0x107A8E8A
+107A8E49 cmp edi, dword ptr [esi + 0x10]
+107A8E4C jne 0x107A8E53
+107A8E4E cmp byte ptr [esi + 0x14], bl
+107A8E51 je 0x107A8E57
+107A8E53 mov ecx, esi
+107A8E55 jmp 0x107A8E68
+107A8E57 mov ecx, esi
+107A8E59 call 0x107A6B90
+107A8E5E pop edi
+107A8E5F pop esi
+107A8E60 pop ebx
+107A8E61 ret 0xC
+107A8E64 mov ebx, dword ptr [esp + 0x14]
+107A8E68 push ebx
+107A8E69 push edi
+107A8E6A call 0x107A8A10
+107A8E6F test al, al
+107A8E71 je 0x107A8E7F
+107A8E73 mov dword ptr [esi + 0x10], edi
+107A8E76 pop edi
+107A8E77 mov byte ptr [esi + 0x14], bl
+107A8E7A pop esi
+107A8E7B pop ebx
+107A8E7C ret 0xC
+107A8E7F mov byte ptr [esi + 0x14], 0
+107A8E83 mov dword ptr [esi + 0x10], 0
+107A8E8A pop edi
+107A8E8B pop esi
+107A8E8C pop ebx
+107A8E8D ret 0xC
+
+Comparison: saved shader_constant_upload.txt contains a separate requested section for FUN_107A8E20 (body [[0x107A8E20,0x107A8E8F]]) and its decompilation. The boundaries, call targets (0x10758560, 0x107A6B90, 0x107A8A10), early-return checks, and updates to [this+0x10]/[this+0x14] agree with the machine instructions above. This body contains no visible shader constant upload or viewport device call. Function naming/semantic interpretation is intentionally left open.

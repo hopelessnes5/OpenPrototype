@@ -1,0 +1,44 @@
+﻿Evidence: static, read-only disassembly of F:\\Prototype\\prototypeenginef.dll
+SHA-256: d331be205bdde99897952ee88261ab7e63c5c65e36a4660e2a367886a3537071
+PE32 x86; ImageBase 0x10000000. Target instructions are in .text (RVA 0x1000, raw pointer 0x1000), thus file offset = RVA = VA - 0x10000000.
+External repository notes are leads only; this file does not establish a semantic link between the targets or resolve virtual slot identity.
+
+0x1061DB20 complete body:
+1061DB20 movss xmm0, dword ptr [esp + 4]
+1061DB26 movss dword ptr [ecx], xmm0
+1061DB2A movss xmm0, dword ptr [esp + 8]
+1061DB30 movss dword ptr [ecx + 4], xmm0
+1061DB35 movss xmm0, dword ptr [esp + 0xc]
+1061DB3B movss dword ptr [ecx + 8], xmm0
+1061DB40 movss xmm0, dword ptr [esp + 0x10]
+1061DB46 movss dword ptr [ecx + 0xc], xmm0
+1061DB4B ret 0x10
+
+0x107B0AA0 complete body:
+107B0AA0 push ecx
+107B0AA1 mov eax, dword ptr [esp + 8]
+107B0AA5 movss xmm0, dword ptr [eax + 0x6c]
+107B0AAA movss xmm2, dword ptr [eax + 0x74]
+107B0AAF movss xmm1, dword ptr [eax + 0x68]
+107B0AB4 mov ecx, dword ptr [0x1127f354]
+107B0ABA sub esp, 0x10
+107B0ABD movss dword ptr [esp + 0x18], xmm0
+107B0AC3 fld dword ptr [esp + 0x18]
+107B0AC7 addss xmm2, xmm0
+107B0ACB movss xmm0, dword ptr [eax + 0x70]
+107B0AD0 movss dword ptr [esp + 0xc], xmm2
+107B0AD6 addss xmm0, xmm1
+107B0ADA movss dword ptr [esp + 8], xmm0
+107B0AE0 fstp dword ptr [esp + 4]
+107B0AE4 movss dword ptr [esp + 0x10], xmm1
+107B0AEA fld dword ptr [esp + 0x10]
+107B0AEE fstp dword ptr [esp]
+107B0AF1 call 0x10614cd0
+107B0AF6 pop ecx
+107B0AF7 ret 4
+
+Bounded corroboration:
+0x10614CD0 prepares four scalar args, calls 0x1061DB20 with ECX=[ESI+0x2c]+0x14, then calls indirect vtable slot +0x10c; ret 0x10. Slot identity/call chain unresolved.
+0x1061F950: GetViewport indirect slot +0xc0 into [this+0x638]; converts four float args to DWORD rectangle fields +638/+63c/+640/+644, writes depth fields +648/+64c, then indirect SetViewport slot +0xbc; ret 0x10.
+0x1061FA50: indirect SetViewport slot +0xbc with [this+0x638]; ret.
+These are bounded instruction facts, not proof that 0x107B0AA0 reaches either 0x1061F950 or 0x1061FA50.
