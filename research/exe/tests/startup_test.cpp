@@ -342,7 +342,6 @@ int main() {
     test_missing_export();
     test_load_library_failure();
     test_loop_iteration_mouse_and_quit();
-    std::printf("startup_test: PASS\n");
     return 0;
 }
 
