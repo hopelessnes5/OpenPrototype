@@ -543,9 +543,9 @@
       "address": "0x1075A900",
       "name": "Light constructor (default)",
       "subsystem": "Поля света",
-      "status": "planned",
-      "source": "research/renderer/evidence/light-state-functions.txt",
-      "note": "Конструктор/инициализация света; отдельной модели нет."
+      "status": "model",
+      "source": "research/renderer/light_default_ctor.cpp",
+      "note": "Ограниченная модель по псевдокоду; helper-вызовы opaque, instruction-level подтверждение этого адреса отсутствует."
     },
     {
       "address": "0x1075AC10",
