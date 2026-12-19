@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
+import sys
 from collections import Counter
 from datetime import date, datetime, timezone
 from html import escape
@@ -475,8 +477,26 @@ code{{background:#161b22;padding:1px 4px;border-radius:4px}}
 """
 
 
-def publish_outputs(out_html: Path, out_json: Path, publish_dir: Path) -> None:
-    """Publish the page; the data and map stay in OpenPrototype."""
+def publish_outputs(
+    out_html: Path, out_json: Path, publish_dir: Path,
+    site_builder: Path | None = None,
+) -> None:
+    """Publish HTML directly, or ask an explicitly selected site builder to embed it."""
+    if site_builder is not None:
+        builder = Path(site_builder).resolve()
+        if not builder.is_file():
+            raise FileNotFoundError(f"Site builder does not exist: {builder}")
+        env = dict(os.environ)
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
+        subprocess.run(
+            [sys.executable, str(builder), "--history-html", str(Path(out_html).resolve())],
+            cwd=builder.parent,
+            env=env,
+            check=True,
+        )
+        return
+
     publish_dir.mkdir(parents=True, exist_ok=True)
     target = publish_dir / out_html.name
     if out_html.resolve() != target.resolve():
@@ -489,6 +509,7 @@ def main():
     parser.add_argument("--out-html", default=str(OUT_HTML))
     parser.add_argument("--out-json", default=str(OUT_JSON))
     parser.add_argument("--publish-dir", help="optional directory for publishing generated history and progress map")
+    parser.add_argument("--site-builder", type=Path, help="explicit site build.py to embed the generated history HTML")
     args = parser.parse_args()
 
     registry = load_registry()
@@ -537,7 +558,7 @@ def main():
 
     if args.publish_dir:
         publish_dir = Path(args.publish_dir)
-        publish_outputs(out_html, out_json, publish_dir)
+        publish_outputs(out_html, out_json, publish_dir, args.site_builder)
         print(f"Published history page to {publish_dir}")
 
     print(f"Wrote {out_json}")
