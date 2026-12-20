@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "project": "openprototype",
+  "metric": "cpp_model",
+  "registry": "docs/progress/functions.json",
+  "sampling": "last_first_parent_commit_per_utc_day",
+  "done_states": [
+    "model"
+  ],
+  "points": [
+    {
+      "date": "2026-12-18",
+      "commit": "7bfa5e1162a855e986ecf4955b6bb5d7b77beb52",
+      "total": 70,
+      "done": 37,
+      "counts": {
+        "model": 37,
+        "covered": 7,
+        "planned": 26
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "commit": "aec40b4fb6777c97b0b311e612515dc312a1843f",
+      "total": 76,
+      "done": 46,
+      "counts": {
+        "model": 46,
+        "covered": 7,
+        "planned": 23
+      }
+    }
+  ],
+  "archive": {
+    "metric": "legacy_evidence_intersection",
+    "points": [
+      {
+        "date": "2026-12-11",
+        "commit": "a08dff26a0",
+        "done": 7,
+        "total": 43,
+        "covered": 1
+      },
+      {
+        "date": "2026-12-12",
+        "commit": "076e7a510a",
+        "done": 18,
+        "total": 53,
+        "covered": 6
+      },
+      {
+        "date": "2026-12-13",
+        "commit": "a155a750f5",
+        "done": 22,
+        "total": 56,
+        "covered": 7
+      },
+      {
+        "date": "2026-12-17",
+        "commit": "8935138063",
+        "done": 36,
+        "total": 70,
+        "covered": 7
+      },
+      {
+        "date": "2026-12-18",
+        "commit": "de6773048a",
+        "done": 37,
+        "total": 70,
+        "covered": 7
+      }
+    ]
+  },
+  "map_snapshot": {
+    "done": 46,
+    "total": 76
+  }
+}

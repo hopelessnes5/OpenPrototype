@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>История прогресса — OpenPrototype</title><style>
+body{font:16px Arial,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;background:#0d1117;color:#e6edf3;line-height:1.5}
+svg{width:100%;height:auto} svg text{fill:#e6edf3;font:12px Arial,sans-serif}
+.scroll{overflow-x:auto} table{border-collapse:collapse;min-width:720px;width:100%} td,th{border:1px solid #30363d;padding:.5rem;text-align:left}
+a{color:#79c0ff} nav{display:flex;flex-wrap:wrap;gap:1.5rem} td{white-space:nowrap} th{color:#a5d6ff}
+</style></head><body><nav><a href="../index.html">← Все проекты</a><a href="map.svg">Карта функций</a><a href="history.json">JSON</a></nav><h1>История прогресса — OpenPrototype</h1>
+<p>Зелёная линия — модели C++ (<code>model</code>). Серая пунктирная линия показывает размер реестра.</p>
+<svg viewBox="0 0 800 300" role="img" aria-label="Количество записей по дням UTC">
+<path d="M70 50V250H720" stroke="#8b949e" fill="none"/><text x="62" y="54" text-anchor="end">76</text><text x="62" y="254" text-anchor="end">0</text>
+<polyline points="70.0,65.8 720.0,50.0" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="70.0,152.6 720.0,128.9" fill="none" stroke="#2ea043" stroke-width="3"/><circle cx="70.0" cy="65.8" r="3" fill="#8b949e"><title>2026-12-18: 37/70</title></circle><circle cx="70.0" cy="152.6" r="4" fill="#2ea043"><title>2026-12-18: 37/70</title></circle><circle cx="720.0" cy="50.0" r="3" fill="#8b949e"><title>2026-12-19: 46/76</title></circle><circle cx="720.0" cy="128.9" r="4" fill="#2ea043"><title>2026-12-19: 46/76</title></circle><text x="70" y="280">2026-12-18</text><text x="720" y="280" text-anchor="end">2026-12-19</text></svg>
+<p>Для каждого дня UTC выбран последний коммит по цепочке первых родителей. Используется реестр этого коммита. Дни без реестра пропущены. Изменение считается от предыдущей точки. Доля относится только к записям реестра. Незакоммиченные изменения видны только на карте рабочего дерева.</p>
+<div class="scroll"><table><thead><tr><th>Дата UTC</th><th>Коммит</th><th>Готово / всего</th><th>Доля</th><th>Изменение</th><th>Статусы</th></tr></thead><tbody><tr><td>2026-12-19</td><td><code>aec40b4fb6</code></td><td>46/76</td><td>60,5%</td><td>+9</td><td>model: 46 · covered: 7 · planned: 23</td></tr>
+<tr><td>2026-12-18</td><td><code>7bfa5e1162</code></td><td>37/70</td><td>52,9%</td><td>—</td><td>model: 37 · covered: 7 · planned: 26</td></tr></tbody></table></div>
+<h2>Архив прежней метрики OpenPrototype</h2>
+<p>В прежней публикации адреса из evidence на дату коммита сопоставлялись с реестром на момент публикации.
+Статус и наличие исходника модели определялись по этому более позднему реестру.
+Архив исключён из графика и расчёта изменений.</p>
+<div class="scroll"><table><thead><tr><th>Дата UTC</th><th>Коммит</th><th>Модели / адреса</th>
+<th>Доля</th><th>Покрыто</th></tr></thead><tbody><tr><td>2026-12-11</td><td><code>a08dff26a0</code></td><td>7/43</td><td>16,3%</td><td>1</td></tr><tr><td>2026-12-12</td><td><code>076e7a510a</code></td><td>18/53</td><td>34,0%</td><td>6</td></tr><tr><td>2026-12-13</td><td><code>a155a750f5</code></td><td>22/56</td><td>39,3%</td><td>7</td></tr><tr><td>2026-12-17</td><td><code>8935138063</code></td><td>36/70</td><td>51,4%</td><td>7</td></tr><tr><td>2026-12-18</td><td><code>de6773048a</code></td><td>37/70</td><td>52,9%</td><td>7</td></tr></tbody></table></div></body></html>
