@@ -29,6 +29,17 @@
         "covered": 7,
         "planned": 23
       }
+    },
+    {
+      "date": "2026-12-20",
+      "commit": "5ae1acfc10fdd43880029652ed7fe95bc87587af",
+      "total": 76,
+      "done": 46,
+      "counts": {
+        "model": 46,
+        "covered": 7,
+        "planned": 23
+      }
     }
   ],
   "archive": {

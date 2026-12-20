@@ -95,90 +95,93 @@ def module_name(entry):
     return source.stem if source.suffix in (".cpp", ".hpp") else "Заметки"
 
 
-def partition(modules, x, y, width, height):
-    """Bisect along the longer side, keeping each file family together."""
+CELL = 28
+
+
+def partition(modules, cells):
+    """Split discrete cells along the long axis without resizing a final row."""
     if len(modules) == 1:
-        yield (*modules[0], x, y, width, height)
+        yield (*modules[0], cells)
         return
-    total = sum(len(items) for _, items in modules)
-    prefix = 0
-    best = total
-    for index, (_, items) in enumerate(modules[:-1], 1):
-        prefix += len(items)
-        imbalance = abs(total - 2 * prefix)
-        if imbalance < best:
-            split, weight, best = index, prefix, imbalance
-    if width >= height:
-        cut = round(width * weight / total)
-        yield from partition(modules[:split], x, y, cut, height)
-        yield from partition(modules[split:], x + cut, y, width - cut, height)
+    counts = [len(items) for _, items in modules]
+    split = min(range(1, len(modules)), key=lambda i: abs(2 * sum(counts[:i]) - len(cells)))
+    limit = sum(counts[:split])
+    xs, ys = zip(*cells)
+    if max(xs) - min(xs) >= max(ys) - min(ys):
+        cells = sorted(cells)
     else:
-        cut = round(height * weight / total)
-        yield from partition(modules[:split], x, y, width, cut)
-        yield from partition(modules[split:], x, y + cut, width, height - cut)
+        cells = sorted(cells, key=lambda point: point[::-1])
+    yield from partition(modules[:split], cells[:limit])
+    yield from partition(modules[split:], cells[limit:])
 
 
-def module_block(name, entries, x, y, width, grid_height):
+def module_block(name, entries, cells):
     yield f'<g><title>{escape(name)} — {score(entries)}</title>'
     ordered = sorted(entries, key=lambda e: (not e["done"], e["key"]))
-    # Give every address one cell. Spread the remainder across rows to avoid blank cells.
-    rows = min(len(entries), round((len(entries) * grid_height / width) ** 0.5) or 1)
-    for row in range(rows):
-        top = y + row * grid_height // rows
-        bottom = y + (row + 1) * grid_height // rows
-        line = ordered[row * len(entries) // rows:(row + 1) * len(entries) // rows]
-        for col, entry in enumerate(line):
-            left = x + col * width // len(line)
-            right = x + (col + 1) * width // len(line)
-            colour = entry["colour"]
-            tip = (f'{entry["address"]}  {entry["name"]} — {entry["label"]}'
-                   f' · {entry["source"]}')
-            if entry["note"]:
-                tip += f' · {entry["note"]}'
-            yield (f'<rect x="{left}" y="{top}" '
-                   f'width="{right - left}" height="{bottom - top}" fill="{colour}">'
-                   f'<title>{escape(tip)}</title></rect>')
-    yield (f'<path d="M{x} {y}h{width}v{grid_height}h-{width}Z" fill="none" '
-           'stroke="#0d1117" stroke-width="3"/>')
-    label = name.removesuffix("_renderer").replace("_", " ")
-    size = 14 if width > 85 and grid_height >= 24 else 11
-    capacity = max(1, int((width - 7) / (size * 0.6)))
-    if len(label) > capacity:
-        short = {
-            "visual treatment": "visual", "directx": "DX", "anim scene": "anim",
-            "face pixelation": "FP", "targets": "RT", "particle": "FX",
-            "skid": "SK", "model": "MD", "frame pool": "frame", "slot pool": "slot",
-            "vehicle render conn": "cars", "camera": "cam", "renderer": "rnd",
-            "streak": "str", "world anims": "anims", "world anim": "WA", "props": "obj",
-        }
-        label = short.get(label, label[:capacity].rstrip())
-    label_baseline = min(size + 3, grid_height - 3)
-    yield (f'<text x="{x + 4}" y="{y + label_baseline}" font-size="{size}" '
-           f'pointer-events="none" style="stroke-width:3">{escape(label)}</text>')
+    occupied = set(cells)
+    edges = []
+    runs = []
+    for (x, y), entry in zip(sorted(cells, key=lambda point: point[::-1]), ordered):
+        tip = (f'{name} · {entry["address"]}  {entry["name"]} — {entry["label"]}'
+               f' · {entry["source"]}')
+        if entry["note"]:
+            tip += f' · {entry["note"]}'
+        yield (f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" fill="{entry["colour"]}">'
+               f'<title>{escape(tip)}</title></rect>')
+        if (x - CELL, y) not in occupied:
+            edges.append(f'M{x} {y}v{CELL}')
+            span = CELL
+            while (x + span, y) in occupied:
+                span += CELL
+            runs.append((span, x, y))
+        if (x + CELL, y) not in occupied:
+            edges.append(f'M{x + CELL} {y}v{CELL}')
+        if (x, y - CELL) not in occupied:
+            edges.append(f'M{x} {y}h{CELL}')
+        if (x, y + CELL) not in occupied:
+            edges.append(f'M{x} {y + CELL}h{CELL}')
+    yield (f'<path d="{"".join(edges)}" fill="none" stroke="#0d1117" '
+           'stroke-width="3" pointer-events="none"/>')
+    width, x, y = max(runs, key=lambda run: run[0])
+    label = name.removesuffix("_renderer").replace("_", " ").replace("-", " ")
+    size = 14 if width > 85 else 11
+    capacity = max(1, int((width - 6) / (size * .65)))
+    words = label.split()
+    if len(label) <= capacity:
+        lines = [label]
+    elif len(words) > 1:
+        # A two-line caption keeps narrow modules identifiable. The cell
+        # tooltip retains the complete name and source path.
+        size = 10
+        capacity = max(2, (width - 5) // 7)
+        lines = [words[0][:capacity], words[1][:capacity]]
+    else:
+        lines = [label[:capacity]]
+    for i, line in enumerate(lines):
+        baseline = y + (12 + 11 * i if len(lines) == 2 else size + 3)
+        yield (f'<text x="{x + 3}" y="{baseline}" font-size="{size}" '
+               f'pointer-events="none" style="stroke-width:3">{escape(line)}</text>')
     yield '</g>'
 
 
-def panel(name, entries, x, y, width, grid_height, large, project):
+def panel(name, entries, x, y, width, columns, large, project, stacked):
     size = 19 if large else 15
-    if project != "hyperlinked":
-        capacity = max(1, int(width / (size * .61)) - len(score(entries)) - 2)
-        if len(name) > capacity:
-            yield f'<g><title>{escape(name)}</title>'
-            yield caption(x, y + 21, name[:capacity - 1] + "…", size)
-            yield '</g>'
-        else:
-            yield caption(x, y + 21, name, size)
+    name = name.replace("_", " ")
+    yield caption(x, y + 21, name, size)
+    if stacked:
+        yield caption(x, y + 40, score(entries), 14)
+        y += 18
     else:
-        yield caption(x, y + 21, name, size)
-    yield caption(x + width, y + 21, score(entries), size, "end")
+        yield caption(x + width, y + 21, score(entries), size, "end")
     by_module = defaultdict(list)
     for entry in entries:
         by_module[entry["module"]].append(entry)
     modules = sorted(by_module.items(), key=lambda item: -len(item[1]))
-    for block in partition(modules, x, y + 30, width, grid_height):
-        module, items, *bounds = block
+    cells = [(x + i % columns * CELL, y + 30 + i // columns * CELL)
+             for i in range(len(entries))]
+    for module, items, positions in partition(modules, cells):
         label = Path(module).stem if project == "bfv" else module
-        yield from module_block(label or module, items, *bounds)
+        yield from module_block(label or module, items, positions)
 
 
 def render(groups, project="hyperlinked"):
@@ -203,22 +206,29 @@ def render(groups, project="hyperlinked"):
     offset = 0
     while offset < len(groups):
         large = offset == 0
-        band = groups[offset:offset + (2 if large else 3)]
-        # Reserve room for captions, then share the remaining width by address count.
-        available = 984 - 16 * len(band)
-        minimum = 365 if large else 272
+        remaining = len(groups) - offset
+        count = 2 if large else (4 if remaining == 4 else 3)
+        band = groups[offset:offset + count]
+        stacked = len(band) == 4 or (large and len(band) == 3)
+        gap = 16
+        available = 968 - gap * (len(band) - 1)
+        minimum = 175 if stacked else (330 if large else 266)
         extra = available - minimum * len(band)
         total = sum(len(items) for _, items in band)
-        grid_height = max(42, ceil(total * (30 if large else 27) ** 2 / available))
+        rows = 0
         x = 16
-        cumulative = 0
-        for index, (name, items) in enumerate(band, 1):
-            cumulative += len(items)
-            end = index * (minimum + 16) + extra * cumulative // total
-            body.extend(panel(name, items, x, y, end - x, grid_height, large, project))
-            x = end + 16
+        for name, items in band:
+            width = minimum + round(extra * len(items) / total)
+            # Balance line lengths within each panel, keeping small groups
+            # on a single line when the complete group fits.
+            depth = max(ceil(len(items) / (width // CELL)),
+                        round((len(items) / 4) ** .5) if len(items) > 9 else 1)
+            columns = ceil(len(items) / depth)
+            rows = max(rows, depth)
+            body.extend(panel(name, items, x, y, width, columns, large, project, stacked))
+            x += width + gap
         offset += len(band)
-        y += 43 + grid_height
+        y += 43 + rows * CELL + (18 if stacked else 0)
 
     counts = Counter(item["status"] for item in entries)
     if external:
