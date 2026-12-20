@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "project": "openprototype",
+  "name": "OpenPrototype",
+  "repo": "OpenPrototype",
+  "metrics": [
+    {
+      "id": "renderer",
+      "name": "Адреса в моделях",
+      "rule": "Уникальные точки входа DLL из заголовков Function с полем entry в research/renderer/evidence/*.txt. Зелёная ячейка означает, что адрес встречается в файле модели .cpp с одноимённым тестом. Учитываются комментарии и упоминания вызываемых функций. Это связь с кодом, без гарантии отдельной реализации. Группа определяется первым по алфавиту файлом с этим адресом."
+    },
+    {
+      "id": "tests",
+      "name": "Модели с тестами",
+      "rule": "Для каждого research/renderer/X.cpp ищем непустой tests/X_test.cpp. Присутствие файла не подтверждает прохождение теста."
+    },
+    {
+      "id": "exe",
+      "name": "Модели EXE",
+      "rule": "Записи docs/exe/functions.json со статусом model и существующим файлом модели C++ среди всех записей этого отдельного реестра EXE."
+    }
+  ],
+  "current": {
+    "renderer": [
+      72,
+      81
+    ],
+    "tests": [
+      32,
+      32
+    ],
+    "exe": [
+      1,
+      8
+    ]
+  },
+  "groups": {
+    "tests": {
+      "camera": [
+        1,
+        1
+      ],
+      "collect": [
+        1,
+        1
+      ],
+      "d3d9": [
+        1,
+        1
+      ],
+      "float4": [
+        1,
+        1
+      ],
+      "inventory": [
+        1,
+        1
+      ],
+      "light": [
+        11,
+        11
+      ],
+      "opaque": [
+        1,
+        1
+      ],
+      "pddi": [
+        2,
+        2
+      ],
+      "shader": [
+        3,
+        3
+      ],
+      "shadow": [
+        1,
+        1
+      ],
+      "spot": [
+        2,
+        2
+      ],
+      "userdata": [
+        1,
+        1
+      ],
+      "vertex": [
+        1,
+        1
+      ],
+      "view": [
+        4,
+        4
+      ],
+      "visibility": [
+        1,
+        1
+      ]
+    },
+    "renderer": {
+      "camera view": [
+        3,
+        3
+      ],
+      "collect lights": [
+        3,
+        3
+      ],
+      "func 10715b70 decompile": [
+        1,
+        1
+      ],
+      "inventory helpers": [
+        5,
+        6
+      ],
+      "light field methods": [
+        11,
+        11
+      ],
+      "light helpers": [
+        7,
+        8
+      ],
+      "light large sort": [
+        5,
+        6
+      ],
+      "light order camera": [
+        1,
+        1
+      ],
+      "light sort": [
+        2,
+        2
+      ],
+      "light state callers": [
+        3,
+        3
+      ],
+      "light state functions": [
+        5,
+        7
+      ],
+      "light frame driver": [
+        1,
+        1
+      ],
+      "pddi light batch": [
+        2,
+        2
+      ],
+      "shader constant upload": [
+        3,
+        3
+      ],
+      "shader light factors": [
+        2,
+        2
+      ],
+      "shader matrix build": [
+        3,
+        3
+      ],
+      "spot cone": [
+        2,
+        2
+      ],
+      "vertex light scales": [
+        3,
+        3
+      ],
+      "vertex lights": [
+        3,
+        3
+      ],
+      "view record consumer 10728350": [
+        2,
+        2
+      ],
+      "view record consumer decompile": [
+        2,
+        5
+      ],
+      "view record consumer xrefs": [
+        3,
+        3
+      ],
+      "view slot candidate 10418160": [
+        0,
+        1
+      ]
+    },
+    "exe": {
+      "EXE startup": [
+        1,
+        8
+      ]
+    }
+  },
+  "pending": {
+    "inventory helpers": [
+      "0x1072D520"
+    ],
+    "light helpers": [
+      "0x10710B10"
+    ],
+    "light large sort": [
+      "0x10718070"
+    ],
+    "light state functions": [
+      "0x1075A900",
+      "0x1075AC10"
+    ],
+    "view record consumer decompile": [
+      "0x107545A0",
+      "0x107545D0",
+      "0x10727490"
+    ],
+    "view slot candidate 10418160": [
+      "0x10418160"
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-11",
+      "commit": "a08dff26a0dde065154829c44a52b6a3e57dae5d",
+      "values": {
+        "renderer": [
+          12,
+          43
+        ],
+        "tests": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "commit": "076e7a510a5778f1a5800c1ed4ee8af3c95db4de",
+      "values": {
+        "renderer": [
+          34,
+          53
+        ],
+        "tests": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "commit": "a155a750f568ef1753c258b4c007f2a7cb8e9bbc",
+      "values": {
+        "renderer": [
+          42,
+          56
+        ],
+        "tests": [
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "commit": "8935138063a67ce44579fb691ac429267a3020a2",
+      "values": {
+        "renderer": [
+          62,
+          70
+        ],
+        "tests": [
+          19,
+          19
+        ]
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "commit": "7bfa5e1162a855e986ecf4955b6bb5d7b77beb52",
+      "values": {
+        "renderer": [
+          63,
+          70
+        ],
+        "tests": [
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "commit": "aec40b4fb6777c97b0b311e612515dc312a1843f",
+      "values": {
+        "renderer": [
+          72,
+          81
+        ],
+        "tests": [
+          32,
+          32
+        ],
+        "exe": [
+          1,
+          8
+        ]
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "commit": "8fe317f14fe1a83b054de56601f1f71f866feb14",
+      "values": {
+        "renderer": [
+          72,
+          81
+        ],
+        "tests": [
+          32,
+          32
+        ],
+        "exe": [
+          1,
+          8
+        ]
+      }
+    }
+  ]
+}
