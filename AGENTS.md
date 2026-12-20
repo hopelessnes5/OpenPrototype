@@ -30,4 +30,4 @@
 - Verify with `research/renderer/tests/run_tests.cmd` (MSVC) and record its
   output in the journal when a new model lands.
 - Subagents must not create Git commits without the orchestrator first reviewing the changes and verification results. The orchestrator decides when related work is ready for a substantial thematic commit.
-- Whenever docs/progress/functions.json changes, run python tools/progress_map.py from the repository root and verify that docs/progress.svg reflects the updated register. Include both files together in review.
+- Refresh the working map and first-parent daily history with `rtk python -B tools/coverage/dashboard.py` after changes to the measured sources and after committing. Include `docs/coverage/` in review.

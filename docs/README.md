@@ -21,10 +21,7 @@
   и порты; их выводы не переносятся без проверки по нашей DLL.
 - [HOOK_PATTERNS.md](HOOK_PATTERNS.md) — контракт SDK перевода моделей в
   перехваты оригинального бинарника по сигнатурам; реализованная часть ограничена офлайн-сканером и описанием RVA.
-- [progress.svg](progress.svg) — карта реестра адресов
-  ([functions.json](progress/functions.json)); обновление:
-  `python tools/progress_map.py`.
-- [history.html](history.html) — история по дням ([history.json](history.json)); обновляется: `python tools/progress_history.py`.
+- [Карта](coverage/map.svg) и [история](coverage/history.html) · [JSON](coverage/history.json). Для обновления выполните `rtk python -B tools/coverage/dashboard.py`.
 
 ## Исследования и исходные данные
 

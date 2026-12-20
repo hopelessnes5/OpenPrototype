@@ -4,7 +4,7 @@
 
 Этот разбор основан на сохранённом декомпиляторном экспорте Ghidra, а не на запуске игры. Для исследованного `prototypef.exe` указаны архитектура x86, PE, image base `0x00400000`, SHA-256 `6d5b92b9dfcdf5edfdee9b63c1eb8a3ac8369ca5622b71fc2e44c11bc21fd548`, 159 процедур и шесть сегментов. REA связывает образ с `F:\Prototype\prototypef.exe`; локальная проверка `Test-Path F:\Prototype\prototypef.exe` вернула `True`, а повторное чтение файла подтвердило тот же SHA-256. RAW PE содержит **5 секций**; число «6 segments» в REA объясняется синтетическим блоком `Headers` плюс пять секций.
 
-Материалы в `analysis/` доступны только локально и отсутствуют в чистом клоне. [Реестр рендера](progress/functions.json) охватывает DLL и не учитывает процедуры EXE; для EXE выделен отдельный [реестр](exe/functions.json) с хешем `6d5b…d548`, image base `0x00400000` и явной границей косвенных вызовов.
+Материалы в `analysis/` доступны только локально и отсутствуют в чистом клоне. На [карте](coverage/map.svg) адреса DLL и EXE учтены раздельно. Для EXE ведётся [реестр](exe/functions.json) с хешем `6d5b…d548`, image base `0x00400000` и явной границей косвенных вызовов.
 
 Первичные для этого описания артефакты: [REA evidence](../analysis/rea/prototypef-rea-evidence.json), [Ghidra startup export](../analysis/ghidra/exe-startup.txt), [Ghidra адресные функции](../analysis/ghidra/exe-functions.txt), [RAW-байты](research/exe/evidence/startup_raw_asm.txt) и [README Ghidra-материалов](../analysis/ghidra/README.ru.md). REA evidence помечает наблюдения как `shipped-artifact`, `observed`; его ограничения включают неполноту инвентаризации строк и возможное отсутствие оригинальных имён/типов. Декомпиляция ниже — реконструкция потока управления, а не исходный код.
 

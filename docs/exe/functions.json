@@ -3,7 +3,7 @@
   "artifact": "prototypef.exe",
   "sha256": "6d5b92b9dfcdf5edfdee9b63c1eb8a3ac8369ca5622b71fc2e44c11bc21fd548",
   "image_base": "0x00400000",
-  "note": "Отдельный реестр EXE. Реестр docs/progress/functions.json относится к prototypeenginef.dll D331 и сюда не входит. Статусы: covered — есть декомпиляция/описание в project evidence, но отдельной C++-модели нет; model — есть читаемая C++-модель и тест; planned — адрес или роль известны, модель ещё не написана. Присутствие в реестре не доказывает выполнение ветви в игре.",
+  "note": "Отдельный реестр EXE. Функции prototypeenginef.dll D331 сюда не входят. Статусы: covered — есть декомпиляция/описание в project evidence, но отдельной C++-модели нет; model — есть читаемая C++-модель и тест; planned — адрес или роль известны, модель ещё не написана. Присутствие в реестре не доказывает выполнение ветви в игре.",
   "evidence_sources": [
     "analysis/ghidra/exe-functions.txt",
     "analysis/ghidra/exe-startup.txt",

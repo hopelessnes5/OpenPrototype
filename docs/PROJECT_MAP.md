@@ -19,8 +19,7 @@ image base `0x10000000`.
 | `research/renderer/scripts/` | Скрипты Ghidra в Git — `ExportInstructionRanges.java`, `FindInstructionText.java`. |
 | `sdk/include/openprototype/` | SDK-заготовка: `pattern_scan.hpp` (уникальное совпадение сигнатуры), `engine_layout.hpp` (RVA-контракт). |
 | `sdk/tests/` | Офлайн-тест сканера на синтетическом образе. |
-| `docs/progress/functions.json` | Реестр адресов: статус `model` = есть C++-модель и тест. |
-| `docs/progress.svg` | Карта реестра, генерируется `tools/progress_map.py`. |
+| [Карта](coverage/map.svg) и [история](coverage/history.html) | Связь адресов DLL с моделями, наличие тестов и отдельный учёт EXE. [Правила](../tools/coverage/measure.py). |
 | `analysis/` | Локальные Ghidra/REA базы и журналы; в Git не входит, переносится отдельно. |
 | `docs/LIGHT_PIPELINE_RESEARCH.ru.md` | Рабочий журнал: наблюдения, модели, открытые вопросы. |
 
