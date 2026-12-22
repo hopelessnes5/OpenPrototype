@@ -12,6 +12,7 @@ from pathlib import Path
 
 import measure as project
 import history
+from reconstruction import LABELS
 
 ROOT = Path(__file__).resolve().parents[2]
 GREEN, GREY, BG = "#2ea043", "#6e7681", "#0d1117"
@@ -85,7 +86,8 @@ def counts(files, pending=None):
 
 def dataset():
     pending = {}
-    groups, now = counts(working_tree(), pending)
+    files = working_tree()
+    groups, now = counts(files, pending)
     primary = project.METRICS[0][0]
     if primary not in now:
         raise ValueError("Primary metric unavailable in working tree")
@@ -94,12 +96,17 @@ def dataset():
         raise ValueError("Outstanding records do not match primary counts")
     days, cache = [], {}
     for day, sha in revisions():
-        _, values = counts(snapshot(sha, cache))
-        days.append(dict(date=day, commit=sha, values=values))
+        files = snapshot(sha, cache)
+        sections, values = counts(files)
+        # A vanished DLL registry must not turn a combined percentage into EXE-only coverage.
+        if any(path not in files for _, path in project.TARGETS):
+            values = {}
+        days.append(dict(date=day, commit=sha, values=values, groups=sections))
     metrics = [dict(id=k, name=n, rule=r) for k, n, r in project.METRICS
                if k in now or any(k in day["values"] for day in days)]
     return dict(schema=1, project=project.SLUG, name=project.NAME, repo=project.REPO,
-                metrics=metrics, current=now, groups=groups, pending=pending, days=days)
+                metrics=metrics, current=now, groups=groups, pending=pending, days=days,
+                functions=project.records(files))
 
 
 def fmt(pair):
@@ -130,7 +137,10 @@ def partition(items, x, y, w, h):
         yield from partition(items[i:], x, y+cut, w, h-cut)
 
 
-def tile(item, x, y, w, h):
+COLORS = {"done": GREEN, "partial": "#d29922", "studied": "#388bfd", "unknown": GREY}
+
+
+def tile(item, x, y, w, h, records=None):
     label, (done, total) = item
     w, h = max(1, w-2), max(1, h-2)
     rows = min(total, max(1, round(math.sqrt(total * h/w))))
@@ -142,13 +152,21 @@ def tile(item, x, y, w, h):
         step, height = w/columns, h*columns/total
         top = h*start/total
         for col in range(columns):
-            color = GREEN if start+col < done else GREY
+            record = records[start+col] if records else None
+            color = COLORS[record["status"]] if record else (GREEN if start+col < done else GREY)
+            tip = ""
+            if record:
+                tip = escape(f'{record["image"]} · {record["address"]} · {record["name"]} · {LABELS[record["status"]]} · {record["source"]}')
             gap = min(.85, step*.16, height*.16)
-            out.append(f'<rect x="{col*step:.2f}" y="{top:.2f}" width="{step-gap:.2f}" height="{height-gap:.2f}" fill="{color}"/>')
+            out.append(f'<rect x="{col*step:.2f}" y="{top:.2f}" width="{step-gap:.2f}" height="{height-gap:.2f}" fill="{color}"><title>{tip}</title></rect>')
     size = min(14, h-4)
     if size >= 10 and w >= 22:
-        limit = int((w-7)/(size*.65))
-        title = label if len(label) <= limit else label[:max(1, limit-1)]+"…"
+        title = label.removesuffix(" renderer").replace(" renderer ", " ")
+        size = min(size, max(10, int((w-6)/(.60*len(title)))))
+        limit = max(2, int((w-6)/(size*.60)))
+        if len(title) > limit:
+            parts = title.split()
+            title = ("".join(p[0] for p in parts).upper() if len(parts)>1 else title)[:limit]
         out.append(f'<text x="4" y="{size+1}" font-size="{size}" class="label">{escape(title)}</text>')
     out.append("</g>")
     return "".join(out)
@@ -159,55 +177,43 @@ def progress_map(data):
     def text(x, y, title, size=17, fill="#f0f6fc"):
         out.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}">{escape(title)}</text>')
 
-    def panel(title, items, x, y, width, height):
-        pair = [sum(col) for col in zip(*(v for _, v in items))]
-        text(x, y+19, f"{title} · {fmt(pair)}", 17)
-        for block in partition(items, x, y+29, width, height):
-            out.append(tile(*block))
-        return y+height+40
-
-    def ordered(key):
-        return sorted(data["groups"][key].items(), key=lambda row: (-row[1][1], row[0]))
-
-    main, *others = [m for m in data["metrics"] if m["id"] in data["current"]]
+    main = data["metrics"][0]
     key = main["id"]
-    text(12, 27, main["name"]+" · "+fmt(data["current"][key]), 21)
-    for x, color, label in [(715, GREEN, "Учтено"), (845, GREY, "Осталось")]:
-        out.append(f'<rect x="{x}" y="14" width="13" height="13" fill="{color}"/>')
-        text(x+20, 26, label, 15)
-    rows = ordered(key)
-    y = 44
-    if len(rows) >= 12:
-        a, b = max(2, len(rows)//8), max(6, len(rows)//3)
-        panel("Крупные группы", rows[:a], 12, y, 484, 270)
-        y = panel("Средние группы", rows[a:b], 506, y, 484, 270)
-        y = panel("Малые группы", rows[b:], 12, y, 978, max(170, math.ceil((len(rows)-b)/9)*55))
-    else:
-        for block in partition(rows, 12, y, 978, 338):
-            out.append(tile(*block))
-        y += 350
-    for i in range(0, len(others), 2):
-        chunk = others[i:i+2]
-        width = 484 if len(chunk) == 2 else 978
-        for j, metric in enumerate(chunk):
-            bottom = panel(metric["name"], ordered(metric["id"]), 12+494*j, y, width, 185)
-        y = bottom
-    text(12, y+18, "Осталось по группам", 18)
-    text(506, y+18, "Покрытие", 18)
-    left = sorted(((b-a, name) for name, (a, b) in rows if b>a), reverse=True)[:8]
-    right = [(m["name"], *data["current"][m["id"]]) for m in [main]+others]
-    if not left:
-        text(12, y+46, "Все записи учтены", 15)
-    for col, entries in enumerate([[(n, v, sum(b-a for _, (a,b) in rows)) for v,n in left], right]):
-        x = 12+494*col
-        for i, (name, value, total) in enumerate(entries):
-            top = y+34+i*24
-            text(x, top+13, name if len(name)<=24 else name[:23]+"…", 14)
-            color = GREEN if col else "#d29922"
-            out.append(f'<rect x="{x+202}" y="{top}" width="190" height="14" fill="{GREY}"/>'
-                       f'<rect x="{x+202}" y="{top}" width="{190*value/total:.2f}" height="14" fill="{color}"/>')
-            text(x+400, top+13, f"{value}/{total}" if col else str(value), 14)
-    height = y+54+max(1,len(left),len(right))*24
+    text(12, 28, data["name"]+" · C++  "+fmt(data["current"][key]), 21)
+    for x, (state, label) in zip((480, 636, 758, 868), LABELS.items()):
+        out.append(f'<rect x="{x}" y="16" width="12" height="12" fill="{COLORS[state]}"/>')
+        text(x+16, 27, f"{label} {data['current'][state][0]}", 13)
+
+    sections = {}
+    for entry in data["functions"]:
+        sections.setdefault(entry["group"], {}).setdefault(entry["module"], []).append(entry)
+    totals = data["groups"][key]
+    names = sorted(sections, key=lambda name: (-totals[name][1], name))
+    y = 48
+    while names:
+        # Large subsystems get a wider panel. Titles always describe the subsystem.
+        columns = min(len(names), 2 if totals[names[0]][1] >= 40 else 3)
+        if len(names) == 4:
+            columns = 2
+        row, names = names[:columns], names[columns:]
+        width = (990 // columns) - 12
+        height = max(64, round(760 * totals[row[0]][1] / width), 23*math.ceil(max(len(sections[n]) for n in row)/5))
+        for index, name in enumerate(row):
+            x = 12 + (width+12)*index
+            score = fmt(totals[name])
+            size = min(18, max(11, int(width / (.59*(len(name)+len(score)+2)))))
+            text(x, y+18, name, size)
+            out.append(f'<text x="{x+width-2}" y="{y+18}" font-size="{size}" fill="#f0f6fc" text-anchor="end">{score}</text>')
+            modules = sections[name]
+            items = [(module, (sum(e["status"] == "done" for e in entries), len(entries)))
+                     for module, entries in modules.items()]
+            items.sort(key=lambda item: (-item[1][1], item[0]))
+            for item, bx, by, bw, bh in partition(items, x, y+26, width, height):
+                entries = sorted(modules[item[0]], key=lambda e: (list(LABELS).index(e["status"]), e["address"]))
+                out.append(tile(item, bx, by, bw, bh, entries))
+        y += height+44
+    text(12, y+12, "Одна ячейка — одна функция. В процент входят только зелёные ячейки. Объём ограничен реестром.", 15)
+    height = y+27
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{height}" viewBox="0 0 1000 {height}" role="img">'
             f'<title>{escape(data["name"])} · {escape(main["name"])} · {fmt(data["current"][key])}</title>'
             '<style>text{font-family:Arial,sans-serif}.label{font-weight:bold;fill:white;stroke:#0d1117;stroke-width:3;paint-order:stroke;stroke-linejoin:round}</style>'

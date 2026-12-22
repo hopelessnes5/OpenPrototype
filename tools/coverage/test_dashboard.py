@@ -37,10 +37,9 @@ class CoverageTests(unittest.TestCase):
         data = dashboard.dataset()
         root = ET.fromstring(dashboard.progress_map(data))
         cells = root.findall("{*}g/{*}rect")
-        self.assertEqual(len(cells), sum(v[1] for v in data["current"].values()))
-        self.assertEqual(sum(r.get("fill") == dashboard.GREEN for r in cells),
-                         sum(v[0] for v in data["current"].values()))
         done, total = data["current"][data["metrics"][0]["id"]]
+        self.assertEqual(len(cells), total)
+        self.assertEqual(sum(r.get("fill") == dashboard.GREEN for r in cells), done)
         self.assertEqual(sum(map(len, data["pending"].values())), total-done)
         html = history.render(data)
         self.assertEqual(html.count("<tr>"), len(data["days"])+1)

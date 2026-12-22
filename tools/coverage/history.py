@@ -63,7 +63,10 @@ def describe(day, key, change):
         return day["date"] + " · нет данных"
     a, b = value
     diff = "—" if change is None else f"{change:+d}"
-    return f'{day["date"]} · {a}/{b} · {100*a/b:.2f}% · Δ {diff}'
+    extra = ""
+    if "section" in day:
+        extra = f' · частично {day["values"]["partial"][0]} · изучено {day["values"]["studied"][0]}'
+    return f'{day["date"]} · {a}/{b} · {100*a/b:.2f}% · Δ {diff}{extra}'
 
 
 def panel(metric, days):
@@ -121,6 +124,18 @@ def panel(metric, days):
     return "".join(parts)
 
 
+def subsystem_history(data):
+    panels = []
+    for group in sorted(data["groups"]["done"]):
+        days = [dict(date=day["date"], section=group,
+                     values={key: rows[group] for key, rows in day["groups"].items() if group in rows})
+                for day in data["days"]]
+        chart = panel({"id": "done", "name": group}, days)
+        if chart:
+            panels.append(f'<details><summary>{h(group)}</summary>{chart}</details>')
+    return "".join(panels)
+
+
 def render(data):
     name, metrics, days = h(data["name"]), data["metrics"], data["days"]
     repo = "https://github.com/hopelessnes5/"+data["repo"]
@@ -156,13 +171,15 @@ def render(data):
 <header><strong>{name}</strong><nav><a href="#map">Карта</a><a href="history.json">JSON</a><a href="https://hopelessnes5.github.io/progress/">Все проекты</a><a href="{repo}">GitHub ↗</a></nav></header>
 <main><h1>История прогресса</h1>
 <p>Каждая точка показывает последний коммит дня по UTC в основной цепочке Git (first-parent). Коммиты, меняющие только файлы в <code>docs/coverage/</code>, пропущены. Все срезы пересчитаны по одним правилам.</p>
-<p>У каждого графика своя шкала. Столбцы показывают изменение числителя с предыдущей точки. Пропуск означает, что измерение недоступно. Выберите день мышью, касанием или стрелками ← →.</p>
+<p>Столбцы показывают изменение числителя с предыдущей точки. При отсутствии реестра одного из образов общая доля за день пропущена. Данные других подсистем сохранены. Выберите день мышью, касанием или стрелками ← →.</p>
 <div class="legend"><span>Учтено</span><span>Всего</span><span>Изменение за день</span></div>
 <details><summary>Что входит в подсчёт</summary>{rules}<p>Доли относятся к найденным записям. По ним нельзя судить о готовности игры в целом.</p></details>
-{''.join(panel(metric, days) for metric in metrics)}
+{panel(metrics[0], days)}
+<h2>Прогресс по подсистемам</h2>{subsystem_history(data)}
+<details><summary>Остальные статусы по дням</summary>{''.join(panel(metric, days) for metric in metrics[1:])}</details>
 <section><h2>По дням</h2><p>Дата ведёт к коммиту на GitHub. Δ показывает изменение числа учтённых записей.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Данные по дням"><table><thead><tr><th>Дата · UTC</th>{heads}</tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
-<section id="map"><h2>Карта рабочей копии</h2><p>В карту входят изменения до коммита. Одна ячейка соответствует одной записи внутри показателя. <a href="map.svg">Открыть SVG</a></p>
+<section id="map"><h2>Карта рабочей копии</h2><p>Одна ячейка соответствует одной функции. Разделы показывают подсистемы, внутри них выделены модули. В процент входят только зелёные ячейки. <a href="map.svg">Открыть SVG с подсказками</a></p>
 <a href="map.svg"><img src="map.svg" alt="Карта покрытия {name} по группам" loading="lazy"></a>{pending}</section></main>
 <script>{SCRIPT}</script></html>
 """
