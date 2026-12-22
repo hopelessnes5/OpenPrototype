@@ -5,328 +5,1730 @@
   "repo": "OpenPrototype",
   "metrics": [
     {
-      "id": "renderer",
-      "name": "Адреса в моделях",
-      "rule": "Уникальные точки входа DLL из заголовков Function с полем entry в research/renderer/evidence/*.txt. Зелёная ячейка означает, что адрес встречается в файле модели .cpp с одноимённым тестом. Учитываются комментарии и упоминания вызываемых функций. Это связь с кодом, без гарантии отдельной реализации. Группа определяется первым по алфавиту файлом с этим адресом."
+      "id": "done",
+      "name": "Восстановлено",
+      "rule": "Доля функций с самостоятельной реализацией C++ по реестру. Одна запись на образ и адрес. Подключение патча и упоминание адреса не дают зачёта."
     },
     {
-      "id": "tests",
-      "name": "Модели с тестами",
-      "rule": "Для каждого research/renderer/X.cpp ищем непустой tests/X_test.cpp. Присутствие файла не подтверждает прохождение теста."
+      "id": "partial",
+      "name": "Частично",
+      "rule": "Восстановлена часть логики, остаются известные пробелы или расхождения."
     },
     {
-      "id": "exe",
-      "name": "Модели EXE",
-      "rule": "Записи docs/exe/functions.json со статусом model и существующим файлом модели C++ среди всех записей этого отдельного реестра EXE."
+      "id": "studied",
+      "name": "Изучено",
+      "rule": "Есть разбор контракта или поведения без самостоятельной реализации."
+    },
+    {
+      "id": "unknown",
+      "name": "Только адрес",
+      "rule": "Точка входа известна, степень восстановления не установлена."
     }
   ],
   "current": {
-    "renderer": [
-      72,
-      81
+    "done": [
+      46,
+      96
     ],
-    "tests": [
-      32,
-      32
+    "partial": [
+      7,
+      96
     ],
-    "exe": [
-      1,
-      8
+    "studied": [
+      12,
+      96
+    ],
+    "unknown": [
+      31,
+      96
     ]
   },
   "groups": {
-    "tests": {
-      "camera": [
-        1,
-        1
-      ],
-      "collect": [
-        1,
-        1
-      ],
-      "d3d9": [
-        1,
-        1
-      ],
-      "float4": [
-        1,
-        1
-      ],
-      "inventory": [
-        1,
-        1
-      ],
-      "light": [
-        11,
-        11
-      ],
-      "opaque": [
-        1,
-        1
-      ],
-      "pddi": [
-        2,
-        2
-      ],
-      "shader": [
-        3,
-        3
-      ],
-      "shadow": [
-        1,
-        1
-      ],
-      "spot": [
-        2,
-        2
-      ],
-      "userdata": [
-        1,
-        1
-      ],
-      "vertex": [
-        1,
-        1
-      ],
-      "view": [
+    "done": {
+      "DLL · Камера и виды": [
         4,
-        4
+        14
       ],
-      "visibility": [
-        1,
-        1
-      ]
-    },
-    "renderer": {
-      "camera view": [
-        3,
-        3
-      ],
-      "collect lights": [
-        3,
-        3
-      ],
-      "func 10715b70 decompile": [
-        1,
-        1
-      ],
-      "inventory helpers": [
-        5,
-        6
-      ],
-      "light field methods": [
-        11,
-        11
-      ],
-      "light helpers": [
-        7,
-        8
-      ],
-      "light large sort": [
-        5,
-        6
-      ],
-      "light order camera": [
-        1,
-        1
-      ],
-      "light sort": [
-        2,
-        2
-      ],
-      "light state callers": [
-        3,
-        3
-      ],
-      "light state functions": [
-        5,
+      "DLL · Загрузка ресурсов": [
+        6,
         7
       ],
-      "light frame driver": [
+      "DLL · Камера и viewport": [
+        1,
+        2
+      ],
+      "DLL · Свет и отбор": [
+        9,
+        20
+      ],
+      "DLL · Поля света": [
+        11,
+        24
+      ],
+      "DLL · Загрузка констант": [
+        4,
+        8
+      ],
+      "DLL · Видимость": [
         1,
         1
       ],
-      "pddi light batch": [
+      "DLL · Шейдерный путь": [
+        7,
+        10
+      ],
+      "DLL · Анимация света": [
         2,
         2
       ],
-      "shader constant upload": [
-        3,
-        3
-      ],
-      "shader light factors": [
-        2,
-        2
-      ],
-      "shader matrix build": [
-        3,
-        3
-      ],
-      "spot cone": [
-        2,
-        2
-      ],
-      "vertex light scales": [
-        3,
-        3
-      ],
-      "vertex lights": [
-        3,
-        3
-      ],
-      "view record consumer 10728350": [
-        2,
-        2
-      ],
-      "view record consumer decompile": [
-        2,
-        5
-      ],
-      "view record consumer xrefs": [
-        3,
-        3
-      ],
-      "view slot candidate 10418160": [
-        0,
-        1
+      "EXE · startup": [
+        1,
+        8
       ]
     },
-    "exe": {
-      "EXE startup": [
+    "partial": {
+      "DLL · Камера и виды": [
+        4,
+        14
+      ],
+      "DLL · Загрузка ресурсов": [
+        0,
+        7
+      ],
+      "DLL · Камера и viewport": [
         1,
+        2
+      ],
+      "DLL · Свет и отбор": [
+        0,
+        20
+      ],
+      "DLL · Поля света": [
+        2,
+        24
+      ],
+      "DLL · Загрузка констант": [
+        0,
+        8
+      ],
+      "DLL · Видимость": [
+        0,
+        1
+      ],
+      "DLL · Шейдерный путь": [
+        0,
+        10
+      ],
+      "DLL · Анимация света": [
+        0,
+        2
+      ],
+      "EXE · startup": [
+        0,
+        8
+      ]
+    },
+    "studied": {
+      "DLL · Камера и виды": [
+        3,
+        14
+      ],
+      "DLL · Загрузка ресурсов": [
+        0,
+        7
+      ],
+      "DLL · Камера и viewport": [
+        0,
+        2
+      ],
+      "DLL · Свет и отбор": [
+        1,
+        20
+      ],
+      "DLL · Поля света": [
+        5,
+        24
+      ],
+      "DLL · Загрузка констант": [
+        1,
+        8
+      ],
+      "DLL · Видимость": [
+        0,
+        1
+      ],
+      "DLL · Шейдерный путь": [
+        0,
+        10
+      ],
+      "DLL · Анимация света": [
+        0,
+        2
+      ],
+      "EXE · startup": [
+        2,
+        8
+      ]
+    },
+    "unknown": {
+      "DLL · Камера и виды": [
+        3,
+        14
+      ],
+      "DLL · Загрузка ресурсов": [
+        1,
+        7
+      ],
+      "DLL · Камера и viewport": [
+        0,
+        2
+      ],
+      "DLL · Свет и отбор": [
+        10,
+        20
+      ],
+      "DLL · Поля света": [
+        6,
+        24
+      ],
+      "DLL · Загрузка констант": [
+        3,
+        8
+      ],
+      "DLL · Видимость": [
+        0,
+        1
+      ],
+      "DLL · Шейдерный путь": [
+        3,
+        10
+      ],
+      "DLL · Анимация света": [
+        0,
+        2
+      ],
+      "EXE · startup": [
+        5,
         8
       ]
     }
   },
   "pending": {
-    "inventory helpers": [
-      "0x1072D520"
+    "DLL · Камера и виды": [
+      "0x1040DA90 · create_view_and_store_slot · Частично",
+      "0x10418160 · release_initial_slot · Частично",
+      "0x10727490 · FUN_10727490 · Только адрес",
+      "0x10728E30 · create_or_update_view · Частично",
+      "0x107545A0 · FUN_107545A0 · Только адрес",
+      "0x107545D0 · FUN_107545D0 · Только адрес",
+      "0x10754B60 · clear_view · Изучено",
+      "0x10767E90 · conditional_render_main_view · Изучено",
+      "0x10768670 · render_and_end_view · Изучено",
+      "0x10B7F570 · copy_view_task_packet_prefix · Частично"
     ],
-    "light helpers": [
-      "0x10710B10"
+    "DLL · Свет и отбор": [
+      "0x10710B10 · Light scene getter (+0xE0) · Только адрес",
+      "0x10717920 · Selection/scene accessor · Только адрес",
+      "0x10718070 · Light sort helper (large) · Только адрес",
+      "0x10718200 · Light sort helper (partition) · Только адрес",
+      "0x10718290 · Light sort helper (median) · Только адрес",
+      "0x10718390 · Light sort helper (quick) · Только адрес",
+      "0x10718970 · Light sort helper (insert) · Только адрес",
+      "0x10718A00 · Light sort dispatcher · Только адрес",
+      "0x10718AF0 · Light sort entry · Только адрес",
+      "0x107545E0 · Shadow/light flag test · Изучено",
+      "0x1075B390 · Light sphere getter · Только адрес"
     ],
-    "light large sort": [
-      "0x10718070"
+    "DLL · Загрузка констант": [
+      "0x10717950 · Vertex-light scale source getter · Только адрес",
+      "0x10717990 · Vertex-light scale A · Только адрес",
+      "0x107179D0 · Vertex-light scale B · Изучено",
+      "0x10717BB0 · Vertex light sort helper · Только адрес"
     ],
-    "light state functions": [
-      "0x1075A900",
-      "0x1075AC10"
+    "DLL · Загрузка ресурсов": [
+      "0x1072D520 · Inventory thunk · Только адрес"
     ],
-    "view record consumer decompile": [
-      "0x107545A0",
-      "0x107545D0",
-      "0x10727490"
+    "DLL · Шейдерный путь": [
+      "0x10754810 · Shadow setup (pddi path) · Только адрес",
+      "0x10758760 · Light::GetFactor · Только адрес",
+      "0x1076B020 · Shadow flag getter · Только адрес"
     ],
-    "view slot candidate 10418160": [
-      "0x10418160"
+    "DLL · Поля света": [
+      "0x107582A0 · Light::GetUserData · Только адрес",
+      "0x107582B0 · Light::SetEnabled · Только адрес",
+      "0x10758340 · Light::GetPosition · Изучено",
+      "0x107584D0 · Light::GetDecay · Изучено",
+      "0x10758A40 · Light timestamp/counter setter · Только адрес",
+      "0x10758AC0 · Light decay block init · Только адрес",
+      "0x10758B00 · Light decay field setter · Только адрес",
+      "0x10758B10 · Light decay/range getter · Изучено",
+      "0x10758B20 · Spot decay getter A · Изучено",
+      "0x10758B50 · Spot decay getter B · Изучено",
+      "0x10758C10 · clear_user_data · Частично",
+      "0x10758C30 · clear_user_data · Частично",
+      "0x1075AC10 · Light constructor (from param) · Только адрес"
+    ],
+    "DLL · Камера и viewport": [
+      "0x10B7F3E0 · configure_view_task · Частично"
+    ],
+    "EXE · startup": [
+      "0x004025B7 · entry · Изучено",
+      "0x004022F6 · ___tmainCRTStartup · Изучено",
+      "0x00401E10 · FUN_00401E10 (command line processing) · Только адрес",
+      "0x00401F30 · FUN_00401F30 (command line processing) · Только адрес",
+      "0x00401C80 · FUN_00401C80 (allocation helper) · Только адрес",
+      "0x00401CC0 · FUN_00401CC0 (rating check) · Только адрес",
+      "0x004010D0 · FUN_004010D0 (system parameters) · Только адрес"
     ]
   },
   "days": [
     {
       "date": "2026-12-11",
       "commit": "a08dff26a0dde065154829c44a52b6a3e57dae5d",
-      "values": {
-        "renderer": [
-          12,
-          43
-        ],
-        "tests": [
-          2,
-          2
-        ]
-      }
+      "values": {},
+      "groups": {}
     },
     {
       "date": "2026-12-12",
       "commit": "076e7a510a5778f1a5800c1ed4ee8af3c95db4de",
-      "values": {
-        "renderer": [
-          34,
-          53
-        ],
-        "tests": [
-          8,
-          8
-        ]
-      }
+      "values": {},
+      "groups": {}
     },
     {
       "date": "2026-12-13",
       "commit": "a155a750f568ef1753c258b4c007f2a7cb8e9bbc",
-      "values": {
-        "renderer": [
-          42,
-          56
-        ],
-        "tests": [
-          10,
-          10
-        ]
-      }
+      "values": {},
+      "groups": {}
     },
     {
       "date": "2026-12-17",
       "commit": "8935138063a67ce44579fb691ac429267a3020a2",
-      "values": {
-        "renderer": [
-          62,
-          70
-        ],
-        "tests": [
-          19,
-          19
-        ]
-      }
+      "values": {},
+      "groups": {}
     },
     {
       "date": "2026-12-18",
       "commit": "7bfa5e1162a855e986ecf4955b6bb5d7b77beb52",
-      "values": {
-        "renderer": [
-          63,
-          70
-        ],
-        "tests": [
-          20,
-          20
-        ]
+      "values": {},
+      "groups": {
+        "done": {
+          "DLL · Свет и отбор": [
+            9,
+            20
+          ],
+          "DLL · Поля света": [
+            8,
+            21
+          ],
+          "DLL · Камера и виды": [
+            3,
+            3
+          ],
+          "DLL · Видимость": [
+            1,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            4,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            4,
+            8
+          ],
+          "DLL · Анимация света": [
+            2,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            6,
+            7
+          ]
+        },
+        "partial": {
+          "DLL · Свет и отбор": [
+            0,
+            20
+          ],
+          "DLL · Поля света": [
+            0,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            3
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            0,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            8
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ]
+        },
+        "studied": {
+          "DLL · Свет и отбор": [
+            1,
+            20
+          ],
+          "DLL · Поля света": [
+            5,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            3
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            1,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            8
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ]
+        },
+        "unknown": {
+          "DLL · Свет и отбор": [
+            10,
+            20
+          ],
+          "DLL · Поля света": [
+            8,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            3
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            3,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            4,
+            8
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            1,
+            7
+          ]
+        }
       }
     },
     {
       "date": "2026-12-19",
       "commit": "aec40b4fb6777c97b0b311e612515dc312a1843f",
       "values": {
-        "renderer": [
-          72,
-          81
+        "done": [
+          46,
+          83
         ],
-        "tests": [
-          32,
-          32
+        "partial": [
+          0,
+          83
         ],
-        "exe": [
-          1,
-          8
+        "studied": [
+          9,
+          83
+        ],
+        "unknown": [
+          28,
+          83
         ]
+      },
+      "groups": {
+        "done": {
+          "DLL · Свет и отбор": [
+            9,
+            20
+          ],
+          "DLL · Поля света": [
+            10,
+            21
+          ],
+          "DLL · Камера и виды": [
+            5,
+            5
+          ],
+          "DLL · Видимость": [
+            1,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            4,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            6,
+            9
+          ],
+          "DLL · Анимация света": [
+            2,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            6,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            2,
+            2
+          ],
+          "EXE · startup": [
+            1,
+            8
+          ]
+        },
+        "partial": {
+          "DLL · Свет и отбор": [
+            0,
+            20
+          ],
+          "DLL · Поля света": [
+            0,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            5
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            0,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            9
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            0,
+            8
+          ]
+        },
+        "studied": {
+          "DLL · Свет и отбор": [
+            1,
+            20
+          ],
+          "DLL · Поля света": [
+            5,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            5
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            1,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            9
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            2,
+            8
+          ]
+        },
+        "unknown": {
+          "DLL · Свет и отбор": [
+            10,
+            20
+          ],
+          "DLL · Поля света": [
+            6,
+            21
+          ],
+          "DLL · Камера и виды": [
+            0,
+            5
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Загрузка констант": [
+            3,
+            8
+          ],
+          "DLL · Шейдерный путь": [
+            3,
+            9
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "DLL · Загрузка ресурсов": [
+            1,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            5,
+            8
+          ]
+        }
       }
     },
     {
       "date": "2026-12-20",
       "commit": "8fe317f14fe1a83b054de56601f1f71f866feb14",
-      "values": {
-        "renderer": [
-          72,
-          81
-        ],
-        "tests": [
-          32,
-          32
-        ],
-        "exe": [
-          1,
-          8
-        ]
+      "values": {},
+      "groups": {
+        "done": {
+          "EXE · startup": [
+            1,
+            8
+          ]
+        },
+        "partial": {
+          "EXE · startup": [
+            0,
+            8
+          ]
+        },
+        "studied": {
+          "EXE · startup": [
+            2,
+            8
+          ]
+        },
+        "unknown": {
+          "EXE · startup": [
+            5,
+            8
+          ]
+        }
       }
+    },
+    {
+      "date": "2026-12-22",
+      "commit": "73e6fa703dcc241994616fc3fe0a4fce48a1e33a",
+      "values": {
+        "done": [
+          46,
+          96
+        ],
+        "partial": [
+          7,
+          96
+        ],
+        "studied": [
+          12,
+          96
+        ],
+        "unknown": [
+          31,
+          96
+        ]
+      },
+      "groups": {
+        "done": {
+          "DLL · Камера и виды": [
+            4,
+            14
+          ],
+          "DLL · Загрузка ресурсов": [
+            6,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            1,
+            2
+          ],
+          "DLL · Свет и отбор": [
+            9,
+            20
+          ],
+          "DLL · Поля света": [
+            11,
+            24
+          ],
+          "DLL · Загрузка констант": [
+            4,
+            8
+          ],
+          "DLL · Видимость": [
+            1,
+            1
+          ],
+          "DLL · Шейдерный путь": [
+            7,
+            10
+          ],
+          "DLL · Анимация света": [
+            2,
+            2
+          ],
+          "EXE · startup": [
+            1,
+            8
+          ]
+        },
+        "partial": {
+          "DLL · Камера и виды": [
+            4,
+            14
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            1,
+            2
+          ],
+          "DLL · Свет и отбор": [
+            0,
+            20
+          ],
+          "DLL · Поля света": [
+            2,
+            24
+          ],
+          "DLL · Загрузка констант": [
+            0,
+            8
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            10
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            0,
+            8
+          ]
+        },
+        "studied": {
+          "DLL · Камера и виды": [
+            3,
+            14
+          ],
+          "DLL · Загрузка ресурсов": [
+            0,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            0,
+            2
+          ],
+          "DLL · Свет и отбор": [
+            1,
+            20
+          ],
+          "DLL · Поля света": [
+            5,
+            24
+          ],
+          "DLL · Загрузка констант": [
+            1,
+            8
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Шейдерный путь": [
+            0,
+            10
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            2,
+            8
+          ]
+        },
+        "unknown": {
+          "DLL · Камера и виды": [
+            3,
+            14
+          ],
+          "DLL · Загрузка ресурсов": [
+            1,
+            7
+          ],
+          "DLL · Камера и viewport": [
+            0,
+            2
+          ],
+          "DLL · Свет и отбор": [
+            10,
+            20
+          ],
+          "DLL · Поля света": [
+            6,
+            24
+          ],
+          "DLL · Загрузка констант": [
+            3,
+            8
+          ],
+          "DLL · Видимость": [
+            0,
+            1
+          ],
+          "DLL · Шейдерный путь": [
+            3,
+            10
+          ],
+          "DLL · Анимация света": [
+            0,
+            2
+          ],
+          "EXE · startup": [
+            5,
+            8
+          ]
+        }
+      }
+    }
+  ],
+  "functions": [
+    {
+      "image": "DLL",
+      "address": "0x1040DA90",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer",
+      "name": "create_view_and_store_slot",
+      "status": "partial",
+      "source": "research/renderer/view_record_consumer.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10418160",
+      "group": "DLL · Камера и виды",
+      "module": "view slot release call",
+      "name": "release_initial_slot",
+      "status": "partial",
+      "source": "research/renderer/view_slot_release_call.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1060B260",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory texture",
+      "name": "Inventory read_value",
+      "status": "done",
+      "source": "research/renderer/inventory_texture.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1060B8A0",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory texture",
+      "name": "Inventory has_next",
+      "status": "done",
+      "source": "research/renderer/inventory_texture.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1060B8E0",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory texture",
+      "name": "Inventory advance",
+      "status": "done",
+      "source": "research/renderer/inventory_texture.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1060BA90",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory texture",
+      "name": "Inventory end_property",
+      "status": "done",
+      "source": "research/renderer/inventory_texture.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1060BAE0",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory texture",
+      "name": "Inventory read_tag",
+      "status": "done",
+      "source": "research/renderer/inventory_texture.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1061DB20",
+      "group": "DLL · Камера и viewport",
+      "module": "float4 copy",
+      "name": "pddiViewRect::Set (four float copy)",
+      "status": "done",
+      "source": "research/renderer/float4_copy.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10710B10",
+      "group": "DLL · Свет и отбор",
+      "module": "light-helpers",
+      "name": "Light scene getter (+0xE0)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-helpers.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10710B40",
+      "group": "DLL · Камера и виды",
+      "module": "camera view",
+      "name": "Camera getter (+0xD8)",
+      "status": "done",
+      "source": "research/renderer/camera_view.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10715B70",
+      "group": "DLL · Поля света",
+      "module": "opaque pointer replace",
+      "name": "replace_opaque_pointer",
+      "status": "done",
+      "source": "research/renderer/opaque_pointer_replace.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10717920",
+      "group": "DLL · Свет и отбор",
+      "module": "light-sort",
+      "name": "Selection/scene accessor",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10717950",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex light scales",
+      "name": "Vertex-light scale source getter",
+      "status": "unknown",
+      "source": "research/renderer/evidence/vertex_light_scales.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10717990",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex light scales",
+      "name": "Vertex-light scale A",
+      "status": "unknown",
+      "source": "research/renderer/evidence/vertex_light_scales.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107179D0",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex lights",
+      "name": "Vertex-light scale B",
+      "status": "studied",
+      "source": "research/renderer/vertex_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10717BB0",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex lights",
+      "name": "Vertex light sort helper",
+      "status": "unknown",
+      "source": "research/renderer/evidence/vertex_lights.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10717C60",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex lights",
+      "name": "UploadLight",
+      "status": "done",
+      "source": "research/renderer/vertex_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718070",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort helper (large)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718170",
+      "group": "DLL · Загрузка констант",
+      "module": "vertex lights",
+      "name": "UploadVertexLights",
+      "status": "done",
+      "source": "research/renderer/vertex_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718200",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort helper (partition)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718290",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort helper (median)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718390",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort helper (quick)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718740",
+      "group": "DLL · Свет и отбор",
+      "module": "light collection",
+      "name": "std::_Insertion_sort1 (LightDistance)",
+      "status": "done",
+      "source": "research/renderer/light_collection.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718970",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort helper (insert)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718A00",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort dispatcher",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718AF0",
+      "group": "DLL · Свет и отбор",
+      "module": "light-large-sort",
+      "name": "Light sort entry",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-large-sort.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10718B30",
+      "group": "DLL · Свет и отбор",
+      "module": "light selection",
+      "name": "LightSelection::Fill",
+      "status": "done",
+      "source": "research/renderer/light_selection.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10727490",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer decompile",
+      "name": "FUN_10727490",
+      "status": "unknown",
+      "source": "research/renderer/evidence/view_record_consumer_decompile.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10728350",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer",
+      "name": "Release view slot",
+      "status": "done",
+      "source": "research/renderer/view_record_consumer.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107283A0",
+      "group": "DLL · Видимость",
+      "module": "visibility frustum",
+      "name": "visibility::RunTest",
+      "status": "done",
+      "source": "research/renderer/visibility_frustum.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10728E30",
+      "group": "DLL · Камера и виды",
+      "module": "camera view",
+      "name": "create_or_update_view",
+      "status": "partial",
+      "source": "research/renderer/camera_view.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1072D520",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "inventory helpers",
+      "name": "Inventory thunk",
+      "status": "unknown",
+      "source": "research/renderer/evidence/inventory_helpers.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107545A0",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer decompile",
+      "name": "FUN_107545A0",
+      "status": "unknown",
+      "source": "research/renderer/evidence/view_record_consumer_decompile.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107545D0",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer decompile",
+      "name": "FUN_107545D0",
+      "status": "unknown",
+      "source": "research/renderer/evidence/view_record_consumer_decompile.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107545E0",
+      "group": "DLL · Свет и отбор",
+      "module": "light frame driver",
+      "name": "Shadow/light flag test",
+      "status": "studied",
+      "source": "research/renderer/light_frame_driver.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10754690",
+      "group": "DLL · Свет и отбор",
+      "module": "light frame driver",
+      "name": "Context node walk",
+      "status": "done",
+      "source": "research/renderer/light_frame_driver.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10754810",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader constant upload",
+      "name": "Shadow setup (pddi path)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/shader_constant_upload.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10754B60",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer decompile",
+      "name": "clear_view",
+      "status": "studied",
+      "source": "research/renderer/evidence/view_record_consumer_decompile.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10754D50",
+      "group": "DLL · Камера и виды",
+      "module": "camera view",
+      "name": "render_main_view",
+      "status": "done",
+      "source": "research/renderer/camera_view.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10754E60",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer",
+      "name": "End view frame / consume slot id",
+      "status": "done",
+      "source": "research/renderer/view_record_consumer.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107565C0",
+      "group": "DLL · Свет и отбор",
+      "module": "collect lights",
+      "name": "CollectLights pass +0x18",
+      "status": "done",
+      "source": "research/renderer/collect_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10756630",
+      "group": "DLL · Свет и отбор",
+      "module": "collect lights",
+      "name": "CollectLights (+0x08)",
+      "status": "done",
+      "source": "research/renderer/collect_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107582A0",
+      "group": "DLL · Поля света",
+      "module": "light-helpers",
+      "name": "Light::GetUserData",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-helpers.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107582B0",
+      "group": "DLL · Поля света",
+      "module": "light-state-functions",
+      "name": "Light::SetEnabled",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-state-functions.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107582C0",
+      "group": "DLL · Свет и отбор",
+      "module": "collect lights",
+      "name": "Light enable getter (+0x158)",
+      "status": "done",
+      "source": "research/renderer/collect_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107582D0",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light::SetColour",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758310",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light::SetPosition",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758340",
+      "group": "DLL · Поля света",
+      "module": "light collection",
+      "name": "Light::GetPosition",
+      "status": "studied",
+      "source": "research/renderer/light_collection.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758350",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light::SetDirection",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107583C0",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light cone setter 120",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758410",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light cone setter 124",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107584D0",
+      "group": "DLL · Поля света",
+      "module": "light selection",
+      "name": "Light::GetDecay",
+      "status": "studied",
+      "source": "research/renderer/light_selection.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107584F0",
+      "group": "DLL · Поля света",
+      "module": "light fields",
+      "name": "Light values 194",
+      "status": "done",
+      "source": "research/renderer/light_fields.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758760",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader light factors",
+      "name": "Light::GetFactor",
+      "status": "unknown",
+      "source": "research/renderer/evidence/shader_light_factors.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758A40",
+      "group": "DLL · Поля света",
+      "module": "light-field-methods",
+      "name": "Light timestamp/counter setter",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-field-methods.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758AC0",
+      "group": "DLL · Поля света",
+      "module": "light-field-methods",
+      "name": "Light decay block init",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-field-methods.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758B00",
+      "group": "DLL · Поля света",
+      "module": "light-field-methods",
+      "name": "Light decay field setter",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-field-methods.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758B10",
+      "group": "DLL · Поля света",
+      "module": "vertex lights",
+      "name": "Light decay/range getter",
+      "status": "studied",
+      "source": "research/renderer/vertex_lights.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758B20",
+      "group": "DLL · Поля света",
+      "module": "spot cone",
+      "name": "Spot decay getter A",
+      "status": "studied",
+      "source": "research/renderer/spot_cone.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758B50",
+      "group": "DLL · Поля света",
+      "module": "spot cone",
+      "name": "Spot decay getter B",
+      "status": "studied",
+      "source": "research/renderer/spot_cone.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758BE0",
+      "group": "DLL · Поля света",
+      "module": "userdata assignment",
+      "name": "User data assignment",
+      "status": "done",
+      "source": "research/renderer/userdata_assignment.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758C10",
+      "group": "DLL · Поля света",
+      "module": "userdata assignment",
+      "name": "clear_user_data",
+      "status": "partial",
+      "source": "research/renderer/userdata_assignment.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758C30",
+      "group": "DLL · Поля света",
+      "module": "userdata assignment",
+      "name": "clear_user_data",
+      "status": "partial",
+      "source": "research/renderer/userdata_assignment.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758D10",
+      "group": "DLL · Свет и отбор",
+      "module": "spot cone",
+      "name": "Spot cone coefficients",
+      "status": "done",
+      "source": "research/renderer/spot_cone.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10758E50",
+      "group": "DLL · Шейдерный путь",
+      "module": "spot shader angles",
+      "name": "Derived shader angle getter",
+      "status": "done",
+      "source": "research/renderer/spot_shader_angles.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1075A7A0",
+      "group": "DLL · Поля света",
+      "module": "light decay copy",
+      "name": "Light block copy/assign",
+      "status": "done",
+      "source": "research/renderer/light_decay_copy.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1075A900",
+      "group": "DLL · Поля света",
+      "module": "light default ctor",
+      "name": "Light constructor (default)",
+      "status": "done",
+      "source": "research/renderer/light_default_ctor.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1075AC10",
+      "group": "DLL · Поля света",
+      "module": "light-state-functions",
+      "name": "Light constructor (from param)",
+      "status": "unknown",
+      "source": "research/renderer/evidence/light-state-functions.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1075AFB0",
+      "group": "DLL · Поля света",
+      "module": "light ctor",
+      "name": "Light constructor (copy/init)",
+      "status": "done",
+      "source": "research/renderer/light_ctor.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1075B390",
+      "group": "DLL · Свет и отбор",
+      "module": "pddi light batch",
+      "name": "Light sphere getter",
+      "status": "unknown",
+      "source": "research/renderer/evidence/pddi_light_batch.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10766470",
+      "group": "DLL · Загрузка констант",
+      "module": "pddi light batch",
+      "name": "pddi light batch submission",
+      "status": "done",
+      "source": "research/renderer/pddi_light_batch.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10767E90",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer xrefs",
+      "name": "conditional_render_main_view",
+      "status": "studied",
+      "source": "research/renderer/evidence/view_record_consumer_xrefs.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10768670",
+      "group": "DLL · Камера и виды",
+      "module": "view record consumer xrefs",
+      "name": "render_and_end_view",
+      "status": "studied",
+      "source": "research/renderer/evidence/view_record_consumer_xrefs.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1076B020",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader light factors",
+      "name": "Shadow flag getter",
+      "status": "unknown",
+      "source": "research/renderer/evidence/shader_light_factors.txt"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1076B040",
+      "group": "DLL · Загрузка констант",
+      "module": "pddi light upload",
+      "name": "pddi light upload",
+      "status": "done",
+      "source": "research/renderer/pddi_light_upload.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1076E5A0",
+      "group": "DLL · Свет и отбор",
+      "module": "light frame driver",
+      "name": "Conditional light preparation",
+      "status": "done",
+      "source": "research/renderer/light_frame_driver.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x1076E5C0",
+      "group": "DLL · Свет и отбор",
+      "module": "light frame driver",
+      "name": "Light frame driver",
+      "status": "done",
+      "source": "research/renderer/light_frame_driver.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107A7400",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader light constants",
+      "name": "Shader light constants",
+      "status": "done",
+      "source": "research/renderer/shader_light_constants.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107A8E20",
+      "group": "DLL · Шейдерный путь",
+      "module": "shadow state",
+      "name": "Shadow finish/upload helper",
+      "status": "done",
+      "source": "research/renderer/shadow_state.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107B2FD0",
+      "group": "DLL · Анимация света",
+      "module": "light animation",
+      "name": "LightAnimationController update",
+      "status": "done",
+      "source": "research/renderer/light_animation.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107B3320",
+      "group": "DLL · Анимация света",
+      "module": "light blend controller",
+      "name": "Blending light animation controller",
+      "status": "done",
+      "source": "research/renderer/light_blend_controller.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107CEC80",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader matrix build",
+      "name": "Rotation matrix build",
+      "status": "done",
+      "source": "research/renderer/shader_matrix_build.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107CF1D0",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader matrix build",
+      "name": "Matrix vector store",
+      "status": "done",
+      "source": "research/renderer/shader_matrix_build.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107CF1F0",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader matrix build",
+      "name": "Spot matrix init",
+      "status": "done",
+      "source": "research/renderer/shader_matrix_build.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x107CF240",
+      "group": "DLL · Шейдерный путь",
+      "module": "shader matrix build",
+      "name": "build_diagonal_matrix",
+      "status": "done",
+      "source": "research/renderer/shader_matrix_build.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10B7F3E0",
+      "group": "DLL · Камера и viewport",
+      "module": "view task setup",
+      "name": "configure_view_task",
+      "status": "partial",
+      "source": "research/renderer/view_task_setup.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10B7F570",
+      "group": "DLL · Камера и виды",
+      "module": "view task packet",
+      "name": "copy_view_task_packet_prefix",
+      "status": "partial",
+      "source": "research/renderer/view_task_packet.cpp"
+    },
+    {
+      "image": "DLL",
+      "address": "0x10B9ACD0",
+      "group": "DLL · Загрузка ресурсов",
+      "module": "light loader",
+      "name": "Light loader property dispatch",
+      "status": "done",
+      "source": "research/renderer/light_loader.cpp"
+    },
+    {
+      "image": "EXE",
+      "address": "0x004025B7",
+      "group": "EXE · startup",
+      "module": "exe-functions",
+      "name": "entry",
+      "status": "studied",
+      "source": "analysis/ghidra/exe-functions.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x004022F6",
+      "group": "EXE · startup",
+      "module": "exe-functions",
+      "name": "___tmainCRTStartup",
+      "status": "studied",
+      "source": "analysis/ghidra/exe-functions.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x004012D0",
+      "group": "EXE · startup",
+      "module": "startup",
+      "name": "FUN_004012D0 (engine loader / main)",
+      "status": "done",
+      "source": "research/exe/startup.cpp"
+    },
+    {
+      "image": "EXE",
+      "address": "0x00401E10",
+      "group": "EXE · startup",
+      "module": "exe-startup",
+      "name": "FUN_00401E10 (command line processing)",
+      "status": "unknown",
+      "source": "analysis/ghidra/exe-startup.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x00401F30",
+      "group": "EXE · startup",
+      "module": "exe-startup",
+      "name": "FUN_00401F30 (command line processing)",
+      "status": "unknown",
+      "source": "analysis/ghidra/exe-startup.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x00401C80",
+      "group": "EXE · startup",
+      "module": "exe-startup",
+      "name": "FUN_00401C80 (allocation helper)",
+      "status": "unknown",
+      "source": "analysis/ghidra/exe-startup.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x00401CC0",
+      "group": "EXE · startup",
+      "module": "exe-startup",
+      "name": "FUN_00401CC0 (rating check)",
+      "status": "unknown",
+      "source": "analysis/ghidra/exe-startup.txt"
+    },
+    {
+      "image": "EXE",
+      "address": "0x004010D0",
+      "group": "EXE · startup",
+      "module": "exe-functions",
+      "name": "FUN_004010D0 (system parameters)",
+      "status": "unknown",
+      "source": "analysis/ghidra/exe-functions.txt"
     }
   ]
 }
