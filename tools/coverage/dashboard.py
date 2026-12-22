@@ -86,8 +86,10 @@ def counts(files, pending=None):
 
 def dataset():
     pending = {}
-    files = working_tree()
-    groups, now = counts(files, pending)
+    working_files = working_tree()
+    groups, now = counts(working_files, pending)
+    functions = project.records(working_files)
+    del working_files
     primary = project.METRICS[0][0]
     if primary not in now:
         raise ValueError("Primary metric unavailable in working tree")
@@ -106,7 +108,7 @@ def dataset():
                if k in now or any(k in day["values"] for day in days)]
     return dict(schema=1, project=project.SLUG, name=project.NAME, repo=project.REPO,
                 metrics=metrics, current=now, groups=groups, pending=pending, days=days,
-                functions=project.records(files))
+                functions=functions)
 
 
 def fmt(pair):
